@@ -1721,6 +1721,15 @@ label{font-size:.82rem}
     einladen();
     entwurfOeffnen();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+    /* Besuchszaehler: meldet nur den Seitenaufruf, keine Ziele. Eigene Geraete einmal mit ?ich oeffnen, dann zaehlen sie nicht mit. */
+    try {
+      const url = new URL(location.href);
+      if (url.searchParams.has('ich')) localStorage.setItem('bingo_2027_ich', '1');
+      if (!localStorage.getItem('bingo_2027_ich')) {
+        fetch('https://bingo-2027-stats.paulchen123.workers.dev/hit', { mode: 'no-cors' }).catch(() => {});
+      }
+    } catch (e) { /* Speicher gesperrt: nicht zaehlen */ }
   </script>
 </body>
 </html>
