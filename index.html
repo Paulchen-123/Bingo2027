@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="feuerwerk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b132b">
+<title>Bingo 2027</title>
+<style>
+:root{--nacht:#0b132b;--creme:#fdf0cc;--a1:#fde68a;--a2:#f59e0b;--a3:#d97706;--glow:#1b2a55;--feld:#111d40;--tinte:#3b1d02;color-scheme:dark}
+/* Saison: nur Akzente wechseln, Nachtblau und Aufbau bleiben */
+[data-theme=karneval]{--a1:#fff0a8;--a2:#ff9ccb;--a3:#c07bff;--glow:#5a2482;--nacht:#1a0f33;--feld:#281a4c;--tinte:#2f0a3c}
+[data-theme=ostern]{--a1:#fdf7cf;--a2:#b8e6a6;--a3:#a994ea;--glow:#3a4f86;--nacht:#141b38;--feld:#1f2a55;--tinte:#1f2140}
+[data-theme=fruehling]{--a1:#ffe6ee;--a2:#ff9fba;--a3:#ea6b95;--glow:#2d6a63;--nacht:#0e2130;--feld:#15323f;--tinte:#40091f}
+[data-theme=sommer]{--a1:#fff3b0;--a2:#ffcb47;--a3:#ff9440;--glow:#1f86a3;--nacht:#0a2744;--feld:#103a5c;--tinte:#3d1c00}
+[data-theme=herbst]{--a1:#ffdca6;--a2:#f09a3e;--a3:#cf5a24;--glow:#633022;--nacht:#1e1220;--feld:#2f1c2b;--tinte:#2e1000}
+[data-theme=weihnachten]{--a1:#fff0b8;--a2:#f2c14e;--a3:#c8922e;--glow:#7a1f2b;--nacht:#1c0d16;--feld:#143328;--tinte:#3a1604}
+[data-theme=winter]{--a1:#ffffff;--a2:#b4ddf4;--a3:#6fa9d6;--glow:#2c5a8c;--nacht:#0b1a33;--feld:#132c50;--tinte:#0c2744}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--nacht)}
+body{position:relative;min-height:100vh;min-height:100dvh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0,var(--glow),var(--nacht) 640px);color:var(--creme);font-family:Georgia,"Palatino Linotype",serif;line-height:1.4;padding:calc(12px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+.is-hidden{display:none!important}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+#luft{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#buehne{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2}
+#boden{position:absolute;left:0;bottom:0;width:100%;height:150px;pointer-events:none;z-index:0}
+[data-theme=feuerwerk] #buehne,[data-theme=feuerwerk] #boden{display:none}
+html:not([data-theme=feuerwerk]) header{margin-top:84px;background:color-mix(in srgb,var(--nacht) 55%,transparent)}
+html:not([data-theme=feuerwerk]) body{padding-bottom:158px}
+header{position:relative}
+#hilfeBtn{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:2px solid var(--a3);background:var(--nacht);color:var(--a1);font-size:1.25rem;font-weight:700}
+#einladung{display:flex;align-items:center;border:1px solid var(--a2);border-radius:16px;background:color-mix(in srgb,var(--a2) 16%,var(--nacht))}
+#einladungAuf{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;border:0;background:transparent;color:var(--creme);font-size:.88rem;text-align:left}
+.modal:focus{outline:none}
+#hilfeModal .m-fuss{flex-wrap:nowrap}
+@media (max-width:350px){.punkte button{width:24px}#hilfeModal .m-fuss .btn{padding:6px 11px;font-size:.8rem}}
+.schritt{display:flex;flex-direction:column;gap:10px;font-size:.92rem;line-height:1.45}
+.schritt h3{font-size:1.1rem;font-weight:400;color:var(--a1)}
+.schritt ul{padding-left:18px}.schritt li+li{margin-top:5px}
+.muster{display:grid;grid-template-columns:repeat(3,74px);gap:7px;justify-content:center;padding:12px;border-radius:14px;background:var(--nacht)}
+.muster.breit{grid-template-columns:1fr 1fr}
+.muster .wahl{padding:8px;border-radius:12px;border:2px solid var(--a2);text-align:center;font-size:.8rem}
+.muster .nein{border:2px dashed #e8786a;color:#ffc2b8}
+.muster .codezeile{grid-column:1/-1;font:.8rem ui-monospace,Menlo,monospace;overflow-wrap:anywhere;text-align:center}
+.punkte{display:flex}
+.punkte button{width:30px;height:44px;border:0;background:transparent;display:grid;place-items:center}
+.punkte button::before{content:"";width:10px;height:10px;border-radius:50%;border:1px solid var(--a2)}
+.punkte button[aria-current]::before{background:var(--a2);transform:scale(1.25)}
+#speicherInfo{font-size:.72rem;text-align:center;opacity:.6;margin-top:-8px}
+#sicherInfo{font-size:.82rem;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--a2) 45%,transparent)}
+#sicherInfo.offen{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 18%,transparent);font-weight:700}
+#sicherMini{font-size:.68rem;text-align:center;opacity:.75;margin-top:-8px}
+#speicherInfo.warn{opacity:1;color:#ffc2b8;font-weight:700}
+button,input,select,textarea,.btn{font-family:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{text-align:center;padding:18px 10px 12px;border:2px solid var(--a3);border-radius:50% 50% 16px 16px/36px 36px 16px 16px;box-shadow:0 0 30px color-mix(in srgb,var(--a3) 30%,transparent),inset 0 0 30px #000a;margin-top:8px}
+h1{font-size:clamp(1.9rem,10vw,2.8rem);font-weight:400;line-height:1.15;color:var(--a2);background:linear-gradient(var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#subtitleText{font-style:italic;font-size:1rem;opacity:.9;margin-top:2px}
+.leiste{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.seg{display:inline-flex;padding:3px;gap:3px;border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:30px;background:color-mix(in srgb,var(--nacht) 80%,transparent)}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:30px;background:transparent;color:var(--creme);font-weight:700;font-size:.85rem}
+.seg button[aria-pressed=true],.btn.gold{color:var(--tinte);background:linear-gradient(var(--a1),var(--a2) 45%,var(--a3))}
+.karte{border:2px solid var(--a3);border-radius:20px;background:var(--feld);box-shadow:0 0 24px color-mix(in srgb,var(--a3) 22%,transparent),inset 0 0 26px #0009;padding:12px}
+.waben{background:var(--feld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cpath d='M14 0l14 8v16l-14 8L0 24V8zM14 24v24M0 40l14 8 14-8' fill='none' stroke='%23fbbf24' stroke-opacity='.12'/%3E%3C/svg%3E");padding:8px}
+#bingoGrid{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#bingoGrid.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feld{position:relative;aspect-ratio:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px;border-radius:14px;border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);background:color-mix(in srgb,var(--nacht) 88%,transparent);color:var(--creme)}
+.feld.leer{border-style:dashed}
+.feld.erledigt{border:2px solid var(--a2);background:color-mix(in srgb,var(--feld) 80%,var(--a3))}
+.feld.bingo{border:1px solid #fff8;color:var(--tinte);background:linear-gradient(160deg,var(--a1),var(--a2) 55%,var(--a3));box-shadow:inset 0 2px 3px #fff9,0 0 12px color-mix(in srgb,var(--a2) 60%,transparent)}
+.kopf{width:100%;display:flex;justify-content:space-between;font-size:.56rem;font-weight:700;line-height:1;font-family:"Trebuchet MS",system-ui,sans-serif}
+.kopf span:first-child{opacity:.6}
+.titel{width:100%;font:700 .64rem/1.2 "Trebuchet MS",system-ui,sans-serif;text-align:center;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;hyphens:auto}
+.g3 .titel{font-size:.76rem}
+.leer .titel{color:var(--a2)}
+.frist{max-width:100%;min-height:11px;font-size:.52rem;line-height:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8}
+.siegel{position:absolute;left:3px;right:3px;bottom:3px;transform:rotate(-4deg);border:2px solid var(--a3);border-radius:8px;background:#fdf0ccf0;color:#7c3a06;text-align:center;font-weight:700;font-size:.56rem;line-height:1.2;padding:3px 0;pointer-events:none}
+.g3 .siegel{font-size:.72rem}
+.siegel.neu{animation:stempel .28s ease-out}
+@keyframes stempel{from{transform:scale(1.5) rotate(-14deg);opacity:0}}
+.siegel~*,.feld:has(.siegel) .frist{display:none}
+.feld:has(.siegel) .titel{-webkit-line-clamp:2;margin-bottom:auto;margin-top:3px}
+.hinweis{font-size:.78rem;font-style:italic;text-align:center;opacity:.8;padding:0 6px}
+.werte{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.werte div{border:1px solid color-mix(in srgb,var(--a2) 35%,transparent);border-radius:14px;padding:6px 2px;font-size:.7rem}
+.werte b{display:block;font-size:1.15rem;color:var(--a1)}
+.balken{height:9px;border-radius:9px;background:var(--nacht);overflow:hidden;margin:10px 0}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--a3),var(--a2),var(--a1));transition:width .3s}
+#bingoBanner{font-size:.82rem;text-align:center}
+h2{font-size:1.05rem;font-weight:400;color:var(--a1)}
+.stapel{display:flex;flex-direction:column;gap:9px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 16px;border-radius:30px;border:2px solid var(--a3);background:transparent;color:var(--creme);font-weight:700;font-size:.92rem;cursor:pointer}
+.btn.gefahr{border-color:#e8786a;color:#ffc2b8}
+.klein{font-size:.76rem;opacity:.82}
+input[type=text],input[type=date],select,textarea{width:100%;min-width:0;min-height:44px;font-size:16px;padding:9px 11px;border-radius:12px;border:1px solid color-mix(in srgb,var(--a2) 55%,transparent);background:var(--nacht);color:var(--creme)}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+textarea{resize:none}
+footer{text-align:center;font-size:.72rem;opacity:.6}
+.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#050a18cc;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.modal{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;border:2px solid var(--a3);border-radius:20px;background:var(--feld)}
+.m-kopf,.m-fuss{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 12px}
+.m-kopf{border-bottom:1px solid #fbbf2433}.m-fuss{border-top:1px solid #fbbf2433}
+.m-fuss .btn{font-size:.85rem;padding:6px 14px}
+.m-inhalt{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:12px}
+.zu{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--creme);font-size:1.1rem}
+label{font-size:.82rem}
+.haken{display:flex;gap:10px;align-items:center;min-height:44px}
+.haken input{flex:none;width:22px;height:22px;accent-color:var(--a2)}
+#smartBadgesRow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.smart{border-radius:10px;text-align:center;padding:4px 0;font-weight:700;border:1px solid #e8786a;color:#ffc2b8}
+.smart.ok{border-color:var(--a2);color:var(--tinte);background:var(--a1)}
+.tipp{font-size:.76rem;border-left:3px solid var(--a2);padding:2px 8px;margin-top:4px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;margin:0 auto;max-width:440px;padding:11px 16px;border-radius:16px;background:var(--creme);color:#3b1d02;text-align:center;font-size:.85rem;font-weight:700;box-shadow:0 8px 24px #000a;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.siegel.neu{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="buehne" aria-hidden="true"></canvas>
+<canvas id="boden" aria-hidden="true"></canvas>
+<canvas id="luft" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1>Bingo 2027</h1>
+    <p id="subtitleText">3×3-Karte</p>
+    <button id="hilfeBtn" type="button" aria-label="Hilfe: So funktioniert’s">?</button>
+  </header>
+  <div id="einladung" class="is-hidden"><button id="einladungAuf" type="button">👋 <span><strong>Neu hier?</strong> So funktioniert’s in 4 Schritten</span></button><button id="einladungZu" type="button" class="zu" aria-label="Hinweis ausblenden">✕</button></div>
+  <div class="leiste">
+    <div class="seg" role="group" aria-label="Rastergröße"><button id="size3Btn" type="button">3×3</button><button id="size4Btn" type="button">4×4</button></div>
+    <div class="seg" role="group" aria-label="Modus"><button id="modeEditBtn" type="button">Erstellen</button><button id="modeStampBtn" type="button">Abstempeln</button></div>
+  </div>
+  <section class="karte waben" aria-label="Bingo-Raster"><div id="bingoGrid"></div></section>
+  <p id="modeHint" class="hinweis"></p>
+  <button id="starterBtn" type="button" class="btn">Starter-Ziele laden</button>
+  <section class="karte" aria-label="Fortschritt">
+    <div class="werte">
+      <div><b id="statDone">0 / 9</b>Erledigt</div>
+      <div><b id="statBingos">0</b>Bingos</div>
+      <div><b id="statFilled">0 / 9</b>Ausgefüllt</div>
+    </div>
+    <div class="balken"><div id="progressBar"></div></div>
+    <p id="bingoBanner" role="status"></p>
+  </section>
+  <section class="karte stapel" aria-label="Sichern und Laden">
+    <h2>Sichern &amp; Laden</h2>
+    <p id="sicherInfo" class="is-hidden"></p>
+    <button id="exportPngBtn" type="button" class="btn gold">PNG mit Schlüssel sichern</button>
+    <label for="importPngInput" class="btn" tabindex="0">Karte aus PNG laden</label>
+    <input id="importPngInput" type="file" accept="image/png" class="is-hidden">
+    <p class="klein">Das PNG enthält deinen Spielstand. Bewahre es <strong>als Datei</strong> auf (z. B. in „Dateien“). Messenger und Bildkompression löschen den Schlüssel.</p>
+    <button id="copyCodeBtn" type="button" class="btn">Backup-Code kopieren</button>
+    <p class="klein">Für Messenger oder Notizen: Der Code ist reiner Text. Er enthält alle deine Ziele, lesbar für jeden, der ihn entschlüsselt.</p>
+    <textarea id="codeInput" rows="2" aria-label="Backup-Code" placeholder="Backup-Code hier einfügen …" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <button id="applyCodeBtn" type="button" class="btn">Karte aus Code laden</button>
+  </section>
+  <footer>Neujahrs-Bingo 2027 · komplett lokal, ohne Login</footer>
+  <p id="speicherInfo" role="status"></p>
+  <p id="sicherMini" class="is-hidden"></p>
+</main>
+
+<div id="editModal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="modal">
+    <div class="m-kopf"><h2 id="editModalTitle">Feld bearbeiten</h2><button id="closeEditModal" type="button" class="zu" aria-label="Schließen">✕</button></div>
+    <div class="m-inhalt">
+      <div><label for="goalTextInput">Ziel-Text</label><textarea id="goalTextInput" rows="3" placeholder="z. B. Bis Juni 12 Bücher lesen"></textarea></div>
+      <div><label for="goalMetricInput">Messwert / Zahl (optional)</label><input id="goalMetricInput" type="text" placeholder="z. B. 12 Bücher, 10 km, 3x"></div>
+      <div><label for="goalDeadlineSelect">Ziel-Monat / Zeitraum</label><select id="goalDeadlineSelect">
+              <option value="custom">📅 Individuelles Datum wählen...</option>
+              <option value="">Kein Zeitraum gewählt</option>
+              <option value="Januar 2027">Januar 2027</option>
+              <option value="Februar 2027">Februar 2027</option>
+              <option value="März 2027">März 2027</option>
+              <option value="April 2027">April 2027</option>
+              <option value="Mai 2027">Mai 2027</option>
+              <option value="Juni 2027">Juni 2027</option>
+              <option value="Juli 2027">Juli 2027</option>
+              <option value="August 2027">August 2027</option>
+              <option value="September 2027">September 2027</option>
+              <option value="Oktober 2027">Oktober 2027</option>
+              <option value="November 2027">November 2027</option>
+              <option value="Dezember 2027">Dezember 2027</option>
+              <option value="Q1 2027">Q1 2027</option>
+              <option value="Q2 2027">Q2 2027</option>
+              <option value="Q3 2027">Q3 2027</option>
+              <option value="Q4 2027">Q4 2027</option>
+              <option value="Jahr 2027">Jahr 2027</option>
+      </select>
+      <div id="customDateWrapper" class="is-hidden" style="margin-top:8px"><input id="customDateInput" type="date" min="2027-01-01" max="2027-12-31" aria-label="Datum"></div></div>
+      <div>
+        <label class="haken"><input id="goalAttractiveCheck" type="checkbox"><span><strong>A – Attraktiv:</strong> Dieses Ziel motiviert mich wirklich.</span></label>
+        <label class="haken"><input id="goalRealisticCheck" type="checkbox"><span><strong>R – Realistisch:</strong> Es ist in meinem Alltag 2027 machbar.</span></label>
+      </div>
+      <div><strong>Live SMART-Check</strong> · <span id="smartScoreText">0 / 5</span><div id="smartBadgesRow"></div><div id="smartHintsList"></div></div>
+    </div>
+    <div class="m-fuss"><button id="clearTileBtn" type="button" class="btn gefahr">Feld leeren</button><button id="cancelEditBtn" type="button" class="btn">Abbrechen</button><button id="saveTileBtn" type="button" class="btn gold">Speichern</button></div>
+  </div>
+</div>
+
+<div id="resetModal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal">
+    <div class="m-inhalt"><h2 id="resetModalTitle"></h2><p id="resetModalText" class="klein"></p></div>
+    <div class="m-fuss"><button id="cancelResetBtn" type="button" class="btn">Abbrechen</button><button id="confirmResetBtn" type="button" class="btn gefahr"></button></div>
+  </div>
+</div>
+<div id="hilfeModal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="hilfeTitel">
+  <div class="modal">
+    <div class="m-kopf"><h2 id="hilfeTitel">So funktioniert’s</h2><button id="hilfeZu" type="button" class="zu" aria-label="Hilfe schließen">✕</button></div>
+    <div class="m-inhalt" id="hilfeInhalt" aria-live="polite">
+      <div class="schritt">
+        <h3>1. Ziele eintragen</h3>
+        <div class="muster" aria-hidden="true"><div class="feld leer"><div class="kopf"><span>01</span></div><div class="titel">+ Ziel</div><div class="frist"></div></div><div style="align-self:center;text-align:center;font-size:1.5rem">→</div><div class="feld"><div class="kopf"><span>01</span><span>5/5</span></div><div class="titel">12 Bücher lesen</div><div class="frist">Jahr 2027</div></div></div>
+        <ul><li>Wähle 3×3 oder 4×4 und tippe auf ein Feld.</li><li>Der <strong>SMART-Check</strong> zeigt, was noch fehlt: <strong>S</strong>pezifisch, <strong>M</strong>essbar, <strong>A</strong>ttraktiv, <strong>R</strong>ealistisch, <strong>T</strong>erminiert.</li><li>Beim Zeitraum geht ein Monat oder über „📅 Individuelles Datum“ ein genauer Tag.</li><li>Keine Idee? „Starter-Ziele laden“ füllt die Karte.</li></ul>
+      </div>
+      <div class="schritt">
+        <h3>2. Abstempeln &amp; Bingo</h3>
+        <div class="muster" aria-hidden="true"><div class="feld bingo"><div class="kopf"><span>01</span></div><div class="titel">5 km laufen</div><div class="siegel">ERLEDIGT</div></div><div class="feld bingo"><div class="kopf"><span>02</span></div><div class="titel">Sushi kochen</div><div class="siegel">ERLEDIGT</div></div><div class="feld bingo"><div class="kopf"><span>03</span></div><div class="titel">Konzert</div><div class="siegel neu">ERLEDIGT</div></div></div>
+        <ul><li>Ziel geschafft? Oben auf <strong>„Abstempeln“</strong> wechseln und das Feld antippen.</li><li>Eine volle Reihe, Spalte oder Diagonale ist ein <strong>Bingo</strong>.</li><li>Vertippt? Nochmal antippen entfernt den Stempel.</li></ul>
+      </div>
+      <div class="schritt">
+        <h3>3. PNG mit Schlüssel sichern</h3>
+        <div class="muster breit" aria-hidden="true"><div class="wahl">✓ Als Datei<br><strong>„Dateien“-App</strong></div><div class="wahl nein">✕ Messenger,<br>Screenshot, Fotos</div></div>
+        <ul><li>Deine Karte liegt nur in diesem Browser. Das PNG ist Erinnerungsbild und Sicherung in einem.</li><li><strong>Als Datei aufbewahren.</strong> Messenger und Foto-Apps können das Bild verkleinern, dann ist der Schlüssel weg.</li><li>Dein Spielstand wird über <strong>„Karte aus PNG laden“</strong> wiederhergestellt.</li></ul>
+      </div>
+      <div class="schritt">
+        <h3>4. Backup-Code als Sicherheitsnetz</h3>
+        <div class="muster" aria-hidden="true"><div class="codezeile">eyJ2ZXJzaW9uIjoxLCJncmlk…</div></div>
+        <ul><li>„Backup-Code kopieren“ und in Notizen oder an dich selbst schicken. Text übersteht jeden Messenger.</li><li>Neues Handy? Code dort einfügen und <strong>„Karte aus Code laden“</strong> tippen.</li><li>Die 🔔 erinnert dich, sobald es ungesicherte Änderungen gibt.</li></ul>
+      </div>
+    </div>
+    <div class="m-fuss"><button id="hilfeBack" type="button" class="btn">Zurück</button><div class="punkte" id="hilfePunkte"></div><button id="hilfeNext" type="button" class="btn gold">Weiter</button></div>
+  </div>
+</div>
+<div id="toast" class="is-hidden" role="status"></div>
+
+  <script>
+    /*************************************************************************
+     * KONSTANTEN & STATE
+     *************************************************************************/
+    const STORAGE_KEY = 'neujahrs_bingo_2027_v1';
+    const PNG_KEYWORD = 'Bingo2027Data';
+
+    const VAGUE_WORDS = [
+      'mehr', 'weniger', 'öfter', 'besser', 'irgendwann', 'vielleicht', 'versuchen', 'bisschen', 'mal'
+    ];
+    const ACTION_DONE_REGEX = /(bestehen|abschlie[ßs]en|besuchen|kaufen|lernen|kochen|bauen|laufen|wandern|lesen|malen|schreiben|sparen|schenken|erstellen|testen|machen|fahren)/i;
+    const DATE_REGEX = /(januar|februar|m[äa]rz|april|mai|juni|juli|august|september|oktober|november|dezember|q[1-4]|2027|\d{1,2}\.\d{1,2}\.)/i;
+
+    const STARTER_GOALS = [
+      { text: '3 neue Wanderungen in den Bergen machen', metric: '3 Wanderungen', deadline: 'August 2027', a: true, r: true },
+      { text: '12 Bücher lesen und kurz bewerten', metric: '12 Bücher', deadline: 'Jahr 2027', a: true, r: true },
+      { text: 'Selbstgemachtes Sushi für Freunde kochen', metric: '1 Abend', deadline: 'März 2027', a: true, r: true },
+      { text: '500 € extra für den Urlaub zurücklegen', metric: '500 €', deadline: 'Juni 2027', a: true, r: true },
+      { text: 'Ein Wochenende ohne Smartphone verreisen', metric: '2 Tage', deadline: 'September 2027', a: true, r: true },
+      { text: '5 km am Stück unter 32 Minuten laufen', metric: '5 km', deadline: 'Mai 2027', a: true, r: true },
+      { text: '1 neuen Kurs oder Workshop abschließen', metric: '1 Kurs', deadline: 'Q2 2027', a: true, r: true },
+      { text: 'Ein eigenes Fotobuch für 2027 erstellen', metric: '1 Fotobuch', deadline: 'Dezember 2027', a: true, r: true },
+      { text: '10 neue Rezepte ausprobieren', metric: '10 Rezepte', deadline: 'Q4 2027', a: true, r: true },
+      { text: 'Ein Konzert oder Theaterstück besuchen', metric: '1 Besuch', deadline: 'April 2027', a: true, r: true },
+      { text: 'Den Kleiderschrank komplett ausmisten', metric: '2 Kisten', deadline: 'Februar 2027', a: true, r: true },
+      { text: 'Einmal den Sonnenaufgang am See erleben', metric: '1x', deadline: 'Juli 2027', a: true, r: true },
+      { text: '20 Tage am Stück je 8.000 Schritte gehen', metric: '20 Tage', deadline: 'Oktober 2027', a: true, r: true },
+      { text: 'Einen Spieleabend mit alten Freunden organisieren', metric: '1 Abend', deadline: 'Q1 2027', a: true, r: true },
+      { text: '3 handgeschriebene Postkarten verschicken', metric: '3 Karten', deadline: 'November 2027', a: true, r: true },
+      { text: 'Ein kleines DIY-Projekt für zuhause bauen', metric: '1 Projekt', deadline: 'Q3 2027', a: true, r: true }
+    ];
+
+    function createEmptyTile() {
+      return { text: '', metric: '', deadline: '', a: true, r: true, done: false, doneDate: '' };
+    }
+
+    function createEmptyState(gridSize = 3) {
+      return {
+        version: 1,
+        gridSize,
+        tiles: Array.from({ length: 16 }, () => createEmptyTile())
+      };
+    }
+
+    let state = createEmptyState(3);
+    let currentMode = 'edit'; // 'edit' | 'stamp'
+    let editingIndex = null;
+    let toastTimer = null;
+    let neuGestempelt = null;
+
+    /*************************************************************************
+     * HELFER: TOAST & DATUM
+     *************************************************************************/
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('is-hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('is-hidden'), Math.max(3000, msg.length * 65));
+    }
+
+    function formatShortDateDE(dateObj = new Date()) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const yy = String(dateObj.getFullYear()).slice(-2);
+      return `${dd}.${mm}.${yy}`;
+    }
+
+    /*************************************************************************
+     * LOKALER SPEICHER
+     *************************************************************************/
+    const ENTWURF_KEY = STORAGE_KEY + '_entwurf';
+    function speicherInfo(ok) {
+      const el = document.getElementById('speicherInfo');
+      el.className = ok ? '' : 'warn';
+      el.textContent = ok
+        ? `✓ Automatisch gespeichert um ${new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`
+        : '⚠ Dieser Browser speichert nichts. Bitte vor dem Schließen den Backup-Code kopieren.';
+      if (!ok && !speicherInfo.gemeldet) { speicherInfo.gemeldet = true; showToast(el.textContent); }
+    }
+    /* Erinnerung: gibt es Aenderungen seit dem letzten PNG oder Backup-Code? */
+    const SICHER_KEY = STORAGE_KEY + '_gesichert';
+    function sicherungsInfo() {
+      let s = null;
+      try { s = JSON.parse(localStorage.getItem(SICHER_KEY)); } catch (e) { /* noch keine Sicherung */ }
+      const inhalt = state.tiles.some(t => t.text.trim() || t.done);
+      const offen = inhalt && (!s || s.stand !== JSON.stringify(state.tiles));
+      const info = document.getElementById('sicherInfo'), mini = document.getElementById('sicherMini');
+      if (inhalt) document.getElementById('einladung').classList.add('is-hidden');
+      info.classList.toggle('is-hidden', !inhalt);
+      info.classList.toggle('offen', offen);
+      info.textContent = !offen ? `✓ Aktueller Stand gesichert (${s ? s.datum : ''})`
+        : s ? `🔔 Es gibt Änderungen seit deiner letzten Sicherung vom ${s.datum}. Sichere am besten gleich den neuen Stand.`
+        : '🔔 Deine Karte liegt bisher nur in diesem Browser. Sichere sie am besten gleich als PNG oder Backup-Code.';
+      mini.classList.toggle('is-hidden', !offen);
+      mini.textContent = '🔔 Nur in diesem Browser. Denk ans Sichern als PNG oder Code.';
+    }
+    function gesichert() {
+      try { localStorage.setItem(SICHER_KEY, JSON.stringify({ stand: JSON.stringify(state.tiles), datum: formatShortDateDE() })); } catch (e) { /* Warnung zeigt speicherInfo */ }
+      sicherungsInfo();
+    }
+    function saveLocal() {
+      try {
+        const text = JSON.stringify(state);
+        localStorage.setItem(STORAGE_KEY, text);
+        speicherInfo(localStorage.getItem(STORAGE_KEY) === text);
+      } catch (e) {
+        console.warn('Speichern in localStorage fehlgeschlagen:', e);
+        speicherInfo(false);
+      }
+      sicherungsInfo();
+    }
+    /* Offener Editor: jede Eingabe wird zwischengespeichert */
+    function entwurfSichern() {
+      if (editingIndex === null) return;
+      try {
+        localStorage.setItem(ENTWURF_KEY, JSON.stringify({
+          i: editingIndex, text: goalTextInput.value, metric: goalMetricInput.value,
+          auswahl: goalDeadlineSelect.value, datum: customDateInput.value,
+          a: goalAttractiveCheck.checked, r: goalRealisticCheck.checked
+        }));
+      } catch (e) { /* Warnung zeigt speicherInfo */ }
+    }
+    function entwurfLoeschen() { try { localStorage.removeItem(ENTWURF_KEY); } catch (e) { /* egal */ } }
+    function entwurfOeffnen() {
+      let e = null;
+      try { e = JSON.parse(localStorage.getItem(ENTWURF_KEY)); } catch (_) { /* kein Entwurf */ }
+      if (!e || !Number.isInteger(e.i) || !state.tiles[e.i]) return;
+      openEditModal(e.i);
+      goalTextInput.value = e.text || ''; goalMetricInput.value = e.metric || '';
+      goalDeadlineSelect.value = e.auswahl || ''; customDateInput.value = e.datum || '';
+      goalAttractiveCheck.checked = !!e.a; goalRealisticCheck.checked = !!e.r;
+      syncCustomDateVisibility(false); updateLiveSmart();
+      showToast('Deine angefangene Eingabe ist wieder da.');
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        applyLoadedState(parsed, false);
+      } catch (e) {
+        console.warn('Laden aus localStorage fehlgeschlagen:', e);
+      }
+    }
+
+    function applyLoadedState(parsed, announce = true) {
+      if (!parsed || !Array.isArray(parsed.tiles)) {
+        throw new Error('Ungültiges Kartenformat.');
+      }
+      const gridSize = parsed.gridSize === 3 ? 3 : 4;
+      const tiles = Array.from({ length: 16 }, (_, i) => {
+        const src = parsed.tiles[i] || {};
+        return {
+          text: String(src.text || ''),
+          metric: String(src.metric || ''),
+          deadline: String(src.deadline || ''),
+          a: src.a !== false,
+          r: src.r !== false,
+          done: Boolean(src.done),
+          doneDate: String(src.doneDate || '')
+        };
+      });
+      state = { version: 1, gridSize, tiles };
+      saveLocal();
+      render();
+      if (announce) gesichert();
+      if (announce) showToast(`Bingo-Karte (${gridSize}×${gridSize}) erfolgreich geladen!`);
+    }
+
+    /*************************************************************************
+     * SMART-PRÜFUNG
+     *************************************************************************/
+    function evaluateSMART(tile) {
+      const text = (tile.text || '').trim();
+      const lower = text.toLowerCase();
+      const metric = (tile.metric || '').trim();
+      const deadline = (tile.deadline || '').trim();
+
+      // S – Spezifisch
+      const foundVague = VAGUE_WORDS.filter(w => new RegExp(`\\b${w}\\b`, 'i').test(lower));
+      const sOk = text.length >= 12 && foundVague.length === 0;
+      const sMsg = text.length < 12
+        ? 'Mindestens 12 Zeichen für ein konkretes Ziel.'
+        : (foundVague.length > 0 ? `Vage Wörter vermeiden: „${foundVague.join(', ')}“` : 'Spezifisch & klar formuliert.');
+
+      // M – Messbar
+      const hasNumber = /\d/.test(text) || /\d/.test(metric);
+      const hasActionDone = ACTION_DONE_REGEX.test(text);
+      const mOk = metric.length > 0 || hasNumber || hasActionDone;
+      const mMsg = mOk
+        ? 'Messbar über Zahl, Messwert oder klares Ergebnis.'
+        : 'Zahl ergänzen (z. B. 3x, 10 km) oder Messwert-Feld ausfüllen.';
+
+      // A – Attraktiv
+      const aOk = Boolean(tile.a);
+      const aMsg = aOk ? 'Aktiv & motivierend bestätigt.' : 'Bitte „A – Attraktiv“ bestätigen.';
+
+      // R – Realistisch
+      const rOk = Boolean(tile.r);
+      const rMsg = rOk ? 'Im Alltag 2027 machbar.' : 'Bitte „R – Realistisch“ bestätigen.';
+
+      // T – Terminiert
+      const tOk = deadline.length > 0 || DATE_REGEX.test(text);
+      const tMsg = tOk
+        ? `Terminiert (${deadline || 'im Text erkannt'}).`
+        : 'Ziel-Monat / Zeitraum wählen oder im Text nennen.';
+
+      const items = [
+        { key: 'S', label: 'Spezifisch', ok: sOk, msg: sMsg },
+        { key: 'M', label: 'Messbar', ok: mOk, msg: mMsg },
+        { key: 'A', label: 'Attraktiv', ok: aOk, msg: aMsg },
+        { key: 'R', label: 'Realistisch', ok: rOk, msg: rMsg },
+        { key: 'T', label: 'Terminiert', ok: tOk, msg: tMsg }
+      ];
+      const score = items.filter(x => x.ok).length;
+      return { items, score };
+    }
+
+    /*************************************************************************
+     * BINGO-ERKENNUNG (3×3 & 4×4)
+     *************************************************************************/
+    function getLines(size) {
+      const lines = [];
+      // Reihen
+      for (let r = 0; r < size; r++) {
+        lines.push(Array.from({ length: size }, (_, c) => r * size + c));
+      }
+      // Spalten
+      for (let c = 0; c < size; c++) {
+        lines.push(Array.from({ length: size }, (_, r) => r * size + c));
+      }
+      // Diagonalen
+      lines.push(Array.from({ length: size }, (_, i) => i * size + i));
+      lines.push(Array.from({ length: size }, (_, i) => i * size + (size - 1 - i)));
+      return lines;
+    }
+
+    function analyzeBoard() {
+      const size = state.gridSize;
+      const total = size * size;
+      const lines = getLines(size);
+      const completedLines = [];
+      const bingoTileSet = new Set();
+      let almostCount = 0;
+
+      lines.forEach(line => {
+        const doneInLine = line.filter(idx => state.tiles[idx].done).length;
+        if (doneInLine === size) {
+          completedLines.push(line);
+          line.forEach(idx => bingoTileSet.add(idx));
+        } else if (doneInLine === size - 1) {
+          almostCount++;
+        }
+      });
+
+      const visibleTiles = state.tiles.slice(0, total);
+      const doneCount = visibleTiles.filter(t => t.done).length;
+      const filledCount = visibleTiles.filter(t => t.text.trim().length > 0).length;
+
+      return { total, doneCount, filledCount, completedLines, bingoTileSet, almostCount };
+    }
+
+    /*************************************************************************
+     * RENDERING
+     *************************************************************************/
+    function render() {
+      const size = state.gridSize;
+      const { total, doneCount, filledCount, completedLines, bingoTileSet, almostCount } = analyzeBoard();
+      const $ = id => document.getElementById(id);
+      $('subtitleText').textContent = `${size}×${size}-Karte`;
+      $('size3Btn').setAttribute('aria-pressed', size === 3);
+      $('size4Btn').setAttribute('aria-pressed', size === 4);
+      $('modeEditBtn').setAttribute('aria-pressed', currentMode === 'edit');
+      $('modeStampBtn').setAttribute('aria-pressed', currentMode === 'stamp');
+      $('modeHint').textContent = currentMode === 'edit'
+        ? 'Tippe auf ein Feld, um dein SMART-Ziel einzutragen.'
+        : 'Tippe auf ein Feld, um den Stempel zu setzen oder zu entfernen.';
+
+      const grid = $('bingoGrid');
+      grid.className = size === 3 ? 'g3' : '';
+      grid.innerHTML = '';
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        n.className = cls;
+        if (text !== undefined) n.textContent = text;
+        return n;
+      };
+      for (let i = 0; i < total; i++) {
+        const tile = state.tiles[i];
+        const hasText = tile.text.trim().length > 0;
+        const btn = el('button', 'feld' + (bingoTileSet.has(i) ? ' bingo' : tile.done ? ' erledigt' : hasText ? '' : ' leer'));
+        btn.type = 'button';
+        const kopf = el('div', 'kopf');
+        kopf.appendChild(el('span', '', String(i + 1).padStart(2, '0')));
+        if (hasText) kopf.appendChild(el('span', '', `${evaluateSMART(tile).score}/5`));
+        btn.appendChild(kopf);
+        btn.appendChild(el('div', 'titel', hasText ? tile.text.trim() : '+ Ziel'));
+        btn.appendChild(el('div', 'frist', tile.deadline || tile.metric));
+        if (tile.done) {
+          const siegel = el('div', 'siegel' + (neuGestempelt === i ? ' neu' : ''), 'ERLEDIGT');
+          siegel.appendChild(el('div', '', tile.doneDate));
+          btn.appendChild(siegel);
+        }
+        btn.addEventListener('click', () => currentMode === 'edit' ? openEditModal(i) : toggleStamp(i));
+        grid.appendChild(btn);
+      }
+      neuGestempelt = null;
+
+      $('statDone').textContent = `${doneCount} / ${total}`;
+      $('statBingos').textContent = String(completedLines.length);
+      $('statFilled').textContent = `${filledCount} / ${total}`;
+      $('progressBar').style.width = `${Math.round((doneCount / total) * 100)}%`;
+      $('bingoBanner').textContent =
+        completedLines.length === 1 ? '🎉 Bingo! Du hast eine vollständige Linie geschafft!'
+        : completedLines.length > 1 ? `🎉 ${completedLines.length}× Bingo! Starkes Jahr 2027!`
+        : almostCount > 0 ? `🔥 Fast-Bingo! Bei ${almostCount} Linie(n) fehlt dir nur noch 1 Feld.`
+        : filledCount === 0 ? 'Starte mit eigenen Zielen oder lade die Starter-Ziele.'
+        : 'Sammle Stück für Stück deine Stempel – kein Rückschlag setzt dich auf null.';
+    }
+
+    function toggleStamp(idx) {
+      const tile = state.tiles[idx];
+      if (!tile.done && !tile.text.trim()) {
+        showToast('Bitte erst im Modus „Erstellen“ ein Ziel eintragen.');
+        return;
+      }
+      const prevBingos = analyzeBoard().completedLines.length;
+      tile.done = !tile.done;
+      tile.doneDate = tile.done ? formatShortDateDE() : '';
+      if (tile.done) neuGestempelt = idx;
+      saveLocal();
+      render();
+      const newBingos = analyzeBoard().completedLines.length;
+      if (newBingos > prevBingos) {
+        showToast('🎉 BINGO! Linie komplett!');
+      }
+    }
+
+    /*************************************************************************
+     * SMART-EDITOR MODAL
+     *************************************************************************/
+    const editModal = document.getElementById('editModal');
+    const editModalTitle = document.getElementById('editModalTitle');
+    const goalTextInput = document.getElementById('goalTextInput');
+    const goalMetricInput = document.getElementById('goalMetricInput');
+    const goalDeadlineSelect = document.getElementById('goalDeadlineSelect');
+    const customDateWrapper = document.getElementById('customDateWrapper');
+    const customDateInput = document.getElementById('customDateInput');
+    const goalAttractiveCheck = document.getElementById('goalAttractiveCheck');
+    const goalRealisticCheck = document.getElementById('goalRealisticCheck');
+    const smartScoreText = document.getElementById('smartScoreText');
+    const smartBadgesRow = document.getElementById('smartBadgesRow');
+    const smartHintsList = document.getElementById('smartHintsList');
+
+    /**
+     * Formatiert ein ISO-Datum (YYYY-MM-DD) als "bis DD.MM.YYYY"
+     */
+    function formatIsoToGermanDeadline(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+      const [y, m, d] = iso.split('-');
+      return `bis ${d}.${m}.${y}`;
+    }
+
+    /**
+     * Wandelt ein gespeichertes "bis DD.MM.YYYY" zurück in ISO (YYYY-MM-DD)
+     */
+    function parseGermanDeadlineToIso(str) {
+      const m = /^bis (\d{2})\.(\d{2})\.(\d{4})$/.exec((str || '').trim());
+      if (!m) return '';
+      return `${m[3]}-${m[2]}-${m[1]}`;
+    }
+
+    /**
+     * Gibt den aktuellen Deadline-Text aus Dropdown oder Kalender zurück
+     */
+    function getSelectedDeadlineValue() {
+      if (goalDeadlineSelect.value === 'custom') {
+        return formatIsoToGermanDeadline(customDateInput.value);
+      }
+      return goalDeadlineSelect.value;
+    }
+
+    function syncCustomDateVisibility(autoFocus = false) {
+      const isCustom = goalDeadlineSelect.value === 'custom';
+      if (isCustom) {
+        customDateWrapper.classList.remove('is-hidden');
+        if (autoFocus) {
+          setTimeout(() => customDateInput.focus(), 50);
+        }
+      } else {
+        customDateWrapper.classList.add('is-hidden');
+      }
+    }
+
+    function openEditModal(idx) {
+      editingIndex = idx;
+      const t = state.tiles[idx];
+      editModalTitle.textContent = `Feld ${String(idx + 1).padStart(2, '0')} bearbeiten`;
+      goalTextInput.value = t.text;
+      goalMetricInput.value = t.metric;
+
+      const parsedIso = parseGermanDeadlineToIso(t.deadline);
+      if (parsedIso) {
+        goalDeadlineSelect.value = 'custom';
+        customDateInput.value = parsedIso;
+      } else {
+        goalDeadlineSelect.value = t.deadline;
+        customDateInput.value = '';
+      }
+      syncCustomDateVisibility(false);
+
+      goalAttractiveCheck.checked = t.a;
+      goalRealisticCheck.checked = t.r;
+      updateLiveSmart();
+      editModal.classList.remove('is-hidden');
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('is-hidden');
+      editingIndex = null;
+      entwurfLoeschen();
+    }
+
+    function updateLiveSmart() {
+      const { items, score } = evaluateSMART({
+        text: goalTextInput.value,
+        metric: goalMetricInput.value,
+        deadline: getSelectedDeadlineValue(),
+        a: goalAttractiveCheck.checked,
+        r: goalRealisticCheck.checked
+      });
+
+      smartScoreText.textContent = `${score} / 5`;
+
+      smartBadgesRow.innerHTML = '';
+      smartHintsList.innerHTML = '';
+
+      items.forEach(item => {
+        const badge = document.createElement('div');
+        badge.className = item.ok ? 'smart ok' : 'smart';
+        badge.textContent = item.key;
+        badge.title = `${item.label}: ${item.msg}`;
+        smartBadgesRow.appendChild(badge);
+
+        if (!item.ok) {
+          const hint = document.createElement('div');
+          hint.className = 'tipp';
+          hint.innerHTML = `<strong>${item.key}:</strong> ${item.msg}`;
+          smartHintsList.appendChild(hint);
+        }
+      });
+
+      if (score === 5) {
+        const okMsg = document.createElement('div');
+        okMsg.className = 'tipp';
+        okMsg.textContent = 'Stark! Alle 5 SMART-Kriterien sind erfüllt.';
+        smartHintsList.appendChild(okMsg);
+      }
+    }
+
+    [goalTextInput, goalMetricInput].forEach(el => el.addEventListener('input', updateLiveSmart));
+    goalDeadlineSelect.addEventListener('change', () => {
+      syncCustomDateVisibility(true);
+      updateLiveSmart();
+    });
+    customDateInput.addEventListener('input', updateLiveSmart);
+    customDateInput.addEventListener('change', updateLiveSmart);
+    [goalAttractiveCheck, goalRealisticCheck].forEach(el => el.addEventListener('change', updateLiveSmart));
+
+    ['input', 'change'].forEach(e => editModal.addEventListener(e, entwurfSichern));
+    document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+    document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', e => { if (e.target === editModal) closeEditModal(); });
+
+    document.getElementById('clearTileBtn').addEventListener('click', () => {
+      if (editingIndex === null) return;
+      state.tiles[editingIndex] = createEmptyTile();
+      saveLocal();
+      render();
+      closeEditModal();
+      showToast('Feld geleert.');
+    });
+
+    document.getElementById('saveTileBtn').addEventListener('click', () => {
+      if (editingIndex === null) return;
+      const t = state.tiles[editingIndex];
+      t.text = goalTextInput.value.trim();
+      t.metric = goalMetricInput.value.trim();
+      t.deadline = getSelectedDeadlineValue();
+      t.a = goalAttractiveCheck.checked;
+      t.r = goalRealisticCheck.checked;
+      saveLocal();
+      render();
+      closeEditModal();
+    });
+
+    /*************************************************************************
+     * HEADER-STEUERUNG & RESET
+     *************************************************************************/
+    document.getElementById('size3Btn').addEventListener('click', () => {
+      state.gridSize = 3;
+      saveLocal();
+      render();
+    });
+    document.getElementById('size4Btn').addEventListener('click', () => {
+      state.gridSize = 4;
+      saveLocal();
+      render();
+    });
+
+    document.getElementById('modeEditBtn').addEventListener('click', () => {
+      currentMode = 'edit';
+      render();
+    });
+    document.getElementById('modeStampBtn').addEventListener('click', () => {
+      currentMode = 'stamp';
+      render();
+    });
+
+    const resetModal = document.getElementById('resetModal');
+    let bestaetigt = null;
+    function frage(titel, text, knopf, aktion) {
+      document.getElementById('resetModalTitle').textContent = titel;
+      document.getElementById('resetModalText').textContent = text;
+      document.getElementById('confirmResetBtn').textContent = knopf;
+      bestaetigt = aktion;
+      resetModal.classList.remove('is-hidden');
+    }
+    const hatInhalt = () => state.tiles.some(t => t.text.trim() || t.done);
+    function ladenMitRueckfrage(parsed) {
+      if (!parsed || !Array.isArray(parsed.tiles)) throw new Error('Ungültiges Kartenformat.');
+      if (!hatInhalt()) return applyLoadedState(parsed, true);
+      frage('Aktuelle Karte ersetzen?', 'Deine jetzigen Ziele und Stempel werden durch den geladenen Stand überschrieben.', 'Ersetzen', () => applyLoadedState(parsed, true));
+    }
+    function starterLaden() {
+      const count = state.gridSize * state.gridSize;
+      for (let i = 0; i < count; i++) {
+        const g = STARTER_GOALS[i];
+        state.tiles[i] = { text: g.text, metric: g.metric, deadline: g.deadline, a: g.a, r: g.r, done: false, doneDate: '' };
+      }
+      saveLocal();
+      render();
+      showToast(`Starter-Ziele (${state.gridSize}×${state.gridSize}) geladen!`);
+    }
+    document.getElementById('starterBtn').addEventListener('click', () => {
+      if (!hatInhalt()) return starterLaden();
+      frage('Ziele überschreiben?', 'Die Starter-Ziele ersetzen deine Einträge und Stempel in den sichtbaren Feldern.', 'Überschreiben', starterLaden);
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.add('is-hidden'));
+    resetModal.addEventListener('click', e => { if (e.target === resetModal) resetModal.classList.add('is-hidden'); });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('is-hidden');
+      if (bestaetigt) bestaetigt();
+      bestaetigt = null;
+    });
+
+    /*************************************************************************
+     * CRC32 & PNG tEXt-CHUNK EINBETTEN / AUSLESEN
+     *************************************************************************/
+    const CRC_TABLE = (() => {
+      const tbl = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        tbl[n] = c >>> 0;
+      }
+      return tbl;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      }
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function uint32ToBytes(val) {
+      return new Uint8Array([(val >>> 24) & 0xFF, (val >>> 16) & 0xFF, (val >>> 8) & 0xFF, val & 0xFF]);
+    }
+
+    function bytesToUint32(bytes, offset) {
+      return ((bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3]) >>> 0;
+    }
+
+    function encodeBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function decodeBase64Utf8(b64) {
+      const bin = atob(b64.trim());
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function injectTextChunkIntoPng(pngBytes, keyword, textValue) {
+      const encoder = new TextEncoder();
+      const typeBytes = encoder.encode('tEXt');
+      const keyBytes = encoder.encode(keyword);
+      const valBytes = encoder.encode(textValue);
+
+      const data = new Uint8Array(keyBytes.length + 1 + valBytes.length);
+      data.set(keyBytes, 0);
+      data[keyBytes.length] = 0; // Null-Trenner
+      data.set(valBytes, keyBytes.length + 1);
+
+      const crcInput = new Uint8Array(typeBytes.length + data.length);
+      crcInput.set(typeBytes, 0);
+      crcInput.set(data, typeBytes.length);
+      const crc = uint32ToBytes(crc32(crcInput));
+      const len = uint32ToBytes(data.length);
+
+      // Suche IEND Chunk (Chunk fuer Chunk, auch wenn danach noch Bytes folgen)
+      let iendPos = 8;
+      while (iendPos + 12 <= pngBytes.length && String.fromCharCode(...pngBytes.subarray(iendPos + 4, iendPos + 8)) !== 'IEND') {
+        iendPos += 12 + bytesToUint32(pngBytes, iendPos);
+      }
+      if (iendPos + 12 > pngBytes.length) throw new Error('PNG ohne IEND-Chunk.');
+      const out = new Uint8Array(pngBytes.length + 12 + data.length);
+      out.set(pngBytes.subarray(0, iendPos), 0);
+      let pos = iendPos;
+      out.set(len, pos); pos += 4;
+      out.set(typeBytes, pos); pos += 4;
+      out.set(data, pos); pos += data.length;
+      out.set(crc, pos); pos += 4;
+      out.set(pngBytes.subarray(iendPos), pos);
+      return out;
+    }
+
+    function extractTextChunkFromPng(pngBytes, keyword) {
+      const pngSig = [137, 80, 78, 71, 13, 10, 26, 10];
+      for (let i = 0; i < 8; i++) {
+        if (pngBytes[i] !== pngSig[i]) throw new Error('Keine gültige PNG-Datei.');
+      }
+      const decoder = new TextDecoder();
+      let offset = 8;
+      while (offset + 8 <= pngBytes.length) {
+        const length = bytesToUint32(pngBytes, offset);
+        const type = decoder.decode(pngBytes.subarray(offset + 4, offset + 8));
+        if (type === 'tEXt') {
+          const chunkData = pngBytes.subarray(offset + 8, offset + 8 + length);
+          const sepIdx = chunkData.indexOf(0);
+          if (sepIdx > -1) {
+            const key = decoder.decode(chunkData.subarray(0, sepIdx));
+            if (key === keyword) {
+              return decoder.decode(chunkData.subarray(sepIdx + 1));
+            }
+          }
+        }
+        if (type === 'IEND') break;
+        offset += 12 + length;
+      }
+      return null;
+    }
+
+    /*************************************************************************
+     * CANVAS-PNG-EXPORT & IMPORT
+     *************************************************************************/
+    function wrapTextLines(ctx, text, maxWidth, maxLines) {
+      const lines = [''];
+      for (const word of text.split(/\s+/).filter(Boolean)) {
+        const n = lines.length - 1;
+        const test = lines[n] ? `${lines[n]} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) { lines[n] = test; continue; }
+        if (lines[n]) lines.push('');
+        for (const ch of word) {
+          const k = lines.length - 1;
+          if (ctx.measureText(lines[k] + ch + '-').width > maxWidth && lines[k]) { lines[k] += '-'; lines.push(''); }
+          lines[lines.length - 1] += ch;
+        }
+      }
+      if (lines.length > maxLines) {
+        lines.length = maxLines;
+        lines[maxLines - 1] = lines[maxLines - 1].slice(0, -2) + '…';
+      }
+      return lines;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function exportCardAsPng() {
+      const size = state.gridSize;
+      const { bingoTileSet, doneCount, total, completedLines } = analyzeBoard();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext('2d');
+      const css = getComputedStyle(document.documentElement);
+      const [a1, a2, a3, glow] = ['--a1', '--a2', '--a3', '--glow'].map(v => css.getPropertyValue(v).trim());
+      const verlauf = (y0, y1) => {
+        const g = ctx.createLinearGradient(0, y0, 0, y1);
+        g.addColorStop(0, a1); g.addColorStop(.5, a2); g.addColorStop(1, a3);
+        return g;
+      };
+      const text = (t, x, y, groesse, farbe, stil = '', breite = 960) => {
+        ctx.font = `${stil} ${groesse}px Georgia, serif`;
+        ctx.fillStyle = farbe;
+        ctx.fillText(t, x, y, breite);
+      };
+      const farbe = v => css.getPropertyValue(v).trim();
+      const nacht = farbe('--nacht'), feld = farbe('--feld'), tinte = farbe('--tinte');
+      const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+      bg.addColorStop(0, glow); bg.addColorStop(.6, nacht); bg.addColorStop(1, nacht);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+      streuen(ctx, thema, 1080, 1920);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      // Titelleiste mit Bogen wie in der App
+      const L = { x: 64, w: 952, y: 250, r: 96 };
+      ctx.beginPath();
+      ctx.moveTo(L.x, L.y + L.r);
+      ctx.ellipse(540, L.y + L.r, L.w / 2, L.r, 0, Math.PI, TAU);
+      ctx.lineTo(L.x + L.w, 465); ctx.arcTo(L.x + L.w, 505, L.x + L.w - 40, 505, 40);
+      ctx.lineTo(L.x + 40, 505); ctx.arcTo(L.x, 505, L.x, 465, 40);
+      ctx.closePath();
+      ctx.fillStyle = nacht; ctx.fill();
+      ctx.strokeStyle = a3; ctx.lineWidth = 6; ctx.stroke();
+      leiste(ctx, thema, L, 2.68, 99);
+      text('Bingo 2027', 540, 412, 112, verlauf(335, 415), '', 760);
+      text(`${size}×${size}-Karte`, 540, 469, 38, '#fdf0cc', 'italic');
+
+      const pad = 64, gap = size === 3 ? 22 : 16, startY = 535;
+      const cell = (1080 - pad * 2 - gap * (size - 1)) / size;
+      const schrift = size === 3 ? 32 : 24;
+      for (let i = 0; i < total; i++) {
+        const tile = state.tiles[i];
+        const x = pad + (i % size) * (cell + gap);
+        const y = startY + Math.floor(i / size) * (cell + gap);
+        const isBingo = bingoTileSet.has(i);
+        drawRoundRect(ctx, x, y, cell, cell, 30);
+        ctx.fillStyle = isBingo ? verlauf(y, y + cell) : feld;
+        ctx.fill();
+        ctx.lineWidth = tile.done ? 5 : 2;
+        ctx.strokeStyle = isBingo ? '#fff7e0' : a3;
+        ctx.stroke();
+        const schriftfarbe = isBingo ? tinte : '#fdf0cc';
+        ctx.textAlign = 'left';
+        text(String(i + 1).padStart(2, '0'), x + 18, y + 34, 20, schriftfarbe, 'bold');
+        ctx.textAlign = 'center';
+        ctx.font = `bold ${schrift}px Georgia, serif`;
+        const lines = wrapTextLines(ctx, tile.text.trim() || 'Freies Feld', cell - 28, tile.done ? 3 : 4);
+        const oben = tile.done ? y + 62 : y + cell / 2 - ((lines.length - 1) * schrift * 1.25) / 2 + 6;
+        lines.forEach((ln, n) => text(ln, x + cell / 2, oben + n * schrift * 1.25, schrift, schriftfarbe, 'bold', cell - 20));
+        if (tile.done) {
+          ctx.save();
+          ctx.translate(x + cell / 2, y + cell * .78);
+          ctx.rotate(-0.1);
+          drawRoundRect(ctx, -cell * .4, -34, cell * .8, 68, 14);
+          ctx.fillStyle = '#fdf0cc'; ctx.fill();
+          ctx.lineWidth = 4; ctx.strokeStyle = a3; ctx.stroke();
+          text('ERLEDIGT', 0, -2, 26, '#7c3a06', 'bold');
+          text(tile.doneDate || '', 0, 24, 19, '#7c3a06', 'bold');
+          ctx.restore();
+        }
+        if (tile.deadline && !tile.done) text(tile.deadline, x + cell / 2, y + cell - 14, 18, schriftfarbe, '', cell - 16);
+      }
+      boden(ctx, thema, 1080, 1920, 2.1, 99);
+      ctx.save();
+      ctx.shadowColor = nacht; ctx.shadowBlur = 14;
+      text(`Erledigt ${doneCount}/${total}  ·  Bingos ${completedLines.length}  ·  Stand ${formatShortDateDE()}`, 540, 1552, 36, a1);
+      text('Dieses Bild ist dein Schlüssel: als Datei aufbewahren,', 540, 1602, 25, '#fdf0cc', 'italic');
+      text('nicht per Messenger verschicken.', 540, 1636, 25, '#fdf0cc', 'italic');
+      ctx.restore();
+
+      canvas.toBlob(async blob => {
+        if (!blob) {
+          showToast('PNG konnte nicht erstellt werden.');
+          return;
+        }
+        try {
+          const buf = new Uint8Array(await blob.arrayBuffer());
+          const payloadB64 = encodeBase64Utf8(JSON.stringify(state));
+          const finalBytes = injectTextChunkIntoPng(buf, PNG_KEYWORD, payloadB64);
+          const outBlob = new Blob([finalBytes], { type: 'image/png' });
+          const url = URL.createObjectURL(outBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `neujahrs-bingo-2027-${size}x${size}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          gesichert();
+          showToast('Download gestartet. Prüfe „Dateien › Downloads“.');
+        } catch (err) {
+          console.error(err);
+          showToast('Fehler beim Einbetten der Daten.');
+        }
+      }, 'image/png');
+    }
+
+    document.getElementById('exportPngBtn').addEventListener('click', exportCardAsPng);
+
+    document.getElementById('importPngInput').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const b64 = extractTextChunkFromPng(bytes, PNG_KEYWORD);
+        if (!b64) {
+          showToast('Kein Schlüssel in diesem PNG. Vermutlich wurde es komprimiert oder ist ein Screenshot. Nimm die Originaldatei oder den Backup-Code.');
+          return;
+        }
+        const jsonStr = decodeBase64Utf8(b64);
+        ladenMitRueckfrage(JSON.parse(jsonStr));
+      } catch (err) {
+        console.error(err);
+        showToast('Diese Datei konnte nicht gelesen werden. Bitte das gesicherte PNG wählen.');
+      }
+    });
+
+    /*************************************************************************
+     * BACKUP-CODE (BASE64)
+     *************************************************************************/
+    document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+      const b64 = encodeBase64Utf8(JSON.stringify(state));
+      const input = document.getElementById('codeInput');
+      input.value = b64;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(b64);
+        ok = true;
+      } catch (_) {
+        input.focus();
+        input.setSelectionRange(0, b64.length);
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      }
+      if (ok) gesichert();
+      showToast(ok ? 'Backup-Code kopiert!' : 'Kopieren ging nicht. Der Code steht im Feld: markieren und kopieren.');
+    });
+    document.querySelector('label[for=importPngInput]').addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.getElementById('importPngInput').click(); }
+    });
+
+    document.getElementById('applyCodeBtn').addEventListener('click', () => {
+      const raw = document.getElementById('codeInput').value.trim();
+      if (!raw) {
+        showToast('Bitte zuerst einen Backup-Code einfügen.');
+        return;
+      }
+      try {
+        const jsonStr = decodeBase64Utf8(raw.replace(/\s+/g, ''));
+        ladenMitRueckfrage(JSON.parse(jsonStr));
+      } catch (err) {
+        console.error(err);
+        showToast('Ungültiger Backup-Code.');
+      }
+    });
+
+    /*************************************************************************
+     * START
+     *************************************************************************/
+    /*************************************************************************
+     * SAISON-SZENEN
+     * leiste() und boden() zeichnen in der App UND im Export-Bild,
+     * dadurch sieht beides gleich aus. s = Massstab, t = Sekunden seit Start.
+     *************************************************************************/
+    /* Gilt jeweils ab [Monat, Tag] bis zum naechsten Eintrag */
+    const KALENDER = [
+      [1, 1, 'feuerwerk'], [1, 3, 'winter'], [2, 1, 'karneval'], [2, 10, 'winter'], [3, 15, 'ostern'], [4, 5, 'fruehling'],
+      [6, 1, 'sommer'], [9, 1, 'herbst'], [11, 1, 'winter'], [11, 11, 'karneval'], [11, 12, 'winter'], [12, 15, 'weihnachten'], [12, 28, 'winter'], [12, 31, 'feuerwerk']
+    ];
+    function designFuer(d) {
+      if (d.getFullYear() === 2026) return 'feuerwerk'; // zum Verschenken: Feuerwerk bis 2. Januar 2027
+      const heute = (d.getMonth() + 1) * 100 + d.getDate();
+      return KALENDER.filter(([m, t]) => m * 100 + t <= heute).pop()[2];
+    }
+    const BUNT = {
+      feuerwerk: ['#fde68a', '#f59e0b', '#fff3c4', '#fbbf24'],
+      karneval: ['#ff4f8b', '#ffd23f', '#3ecf8e', '#4fb3ff', '#b57bff', '#ff8a3d'],
+      ostern: ['#ff9ec4', '#ffe07a', '#8fdcb0', '#8ec9ff', '#c3a5ff', '#ffb38a'],
+      fruehling: ['#ff5d7e', '#ffd84d', '#ff9ed0', '#b06be0', '#ff8552'],
+      sommer: ['#fff3b0', '#ffd23f', '#ffffff'],
+      herbst: ['#e2571e', '#f2a02c', '#b8321a', '#f6c445', '#8f4a1c', '#a9a13a'],
+      weihnachten: ['#e5383b', '#ffd166', '#4fb3ff', '#58c27d', '#ff8a3d'],
+      winter: ['#ffffff', '#e6f5ff', '#cfe9fb']
+    };
+    const TAU = Math.PI * 2;
+    const klemm = v => Math.max(0, Math.min(1, v));
+    const sanft = v => 1 - Math.pow(1 - klemm(v), 3);
+    const saat = n => () => (n = (n * 16807) % 2147483647) / 2147483647;
+
+    function oval(c, x, y, rx, ry, rot = 0) { c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, TAU); c.fill(); }
+
+    function ei(c, x, y, h, farben, muster, rot) {
+      const w = h * .76;
+      c.save();
+      c.translate(x, y - h / 2); c.rotate(rot); c.translate(0, h / 2);
+      c.beginPath();
+      c.moveTo(0, -h);
+      c.bezierCurveTo(w * .34, -h, w * .5, -h * .58, w * .5, -h * .38);
+      c.bezierCurveTo(w * .5, -h * .12, w * .28, 0, 0, 0);
+      c.bezierCurveTo(-w * .28, 0, -w * .5, -h * .12, -w * .5, -h * .38);
+      c.bezierCurveTo(-w * .5, -h * .58, -w * .34, -h, 0, -h);
+      c.fillStyle = farben[0]; c.fill();
+      c.save(); c.clip();
+      c.fillStyle = c.strokeStyle = farben[1];
+      if (muster === 0) {
+        for (let r = 0; r < 5; r++) for (let k = -2; k <= 2; k++) oval(c, (k + (r % 2) / 2) * w * .27, -h * (.12 + r * .2), h * .05, h * .05);
+      } else if (muster === 1) {
+        c.lineWidth = h * .07; c.lineJoin = 'round';
+        for (const [p, f] of [[.62, farben[1]], [.4, farben[2]], [.2, farben[1]]]) {
+          c.strokeStyle = f; c.beginPath();
+          for (let k = -5; k <= 5; k++) c.lineTo(k * w * .12, -h * p + (k % 2 ? h * .05 : -h * .05));
+          c.stroke();
+        }
+      } else {
+        c.fillRect(-w, -h * .72, w * 2, h * .13); c.fillRect(-w, -h * .3, w * 2, h * .13);
+        c.fillStyle = farben[2]; c.fillRect(-w, -h * .53, w * 2, h * .16);
+      }
+      c.fillStyle = '#0000001f'; oval(c, w * .34, -h * .2, w * .3, h * .5, .3);
+      c.fillStyle = '#ffffff80'; oval(c, -w * .2, -h * .7, w * .08, h * .13, .4);
+      c.restore(); c.restore();
+    }
+
+    function tulpe(c, x, y, h, farbe, neigung, wuchs) {
+      if (wuchs <= .02) return;
+      const hoch = h * wuchs, tx = neigung * h, k = h * .36 * Math.min(1, .3 + wuchs * .7);
+      c.save(); c.translate(x, y); c.lineCap = 'round';
+      c.fillStyle = '#2f8f4e';
+      for (const d of [-1, 1]) {
+        c.beginPath(); c.moveTo(0, 0);
+        c.quadraticCurveTo(d * h * .24, -hoch * .2, d * h * .2 + tx * .4, -hoch * (d < 0 ? .62 : .5));
+        c.quadraticCurveTo(d * h * .04, -hoch * .28, 0, 0); c.fill();
+        c.fillStyle = '#43ad62';
+      }
+      c.strokeStyle = '#3f9f58'; c.lineWidth = Math.max(1.5, h * .05);
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(0, -hoch * .55, tx, -hoch * .78); c.stroke();
+      c.translate(tx, -hoch * .74); c.rotate(neigung * 1.6);
+      const blatt = (w, winkel) => {
+        c.save(); c.rotate(winkel); c.beginPath(); c.moveTo(0, 0);
+        c.bezierCurveTo(-w, -k * .1, -w * .95, -k * .7, 0, -k);
+        c.bezierCurveTo(w * .95, -k * .7, w, -k * .1, 0, 0); c.fill(); c.restore();
+      };
+      c.fillStyle = farbe; blatt(k * .42, -.36); blatt(k * .42, .36);
+      c.fillStyle = '#00000024'; blatt(k * .42, -.36); blatt(k * .42, .36);
+      c.fillStyle = farbe; blatt(k * .4, 0);
+      c.fillStyle = '#ffffff38'; blatt(k * .16, -.06);
+      c.restore();
+    }
+
+    function palme(c, x, y, h, dir, t) {
+      const wind = Math.sin(t * 1.1 + x) * .035;
+      const punkt = u => [dir * h * .34 * u * u + wind * h * u, -h * .74 * u];
+      c.save(); c.translate(x, y); c.lineCap = 'butt';
+      for (let i = 0; i < 16; i++) {
+        const [ax, ay] = punkt(i / 16), [bx, by] = punkt((i + 1.15) / 16);
+        c.strokeStyle = i % 2 ? '#8a5a2f' : '#a8733f'; c.lineWidth = h * (.085 - i * .0026);
+        c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
+      }
+      const [kx, ky] = punkt(1); c.translate(kx, ky);
+      c.lineCap = 'round';
+      [-2.95, -.2, -2.45, -.7, -2.0, -1.15, -1.57].forEach((a, n) => {
+        const L = h * (.46 - (n > 3 ? .06 : 0)), w = a + wind * 2.4;
+        const ex = Math.cos(w) * L, ey = Math.sin(w) * L, fall = h * .2;
+        const rippe = u => [ex * u, ey * u + fall * u * u];
+        c.strokeStyle = n % 2 ? '#2f9e55' : '#23804a'; c.lineWidth = Math.max(1, h * .02);
+        c.beginPath();
+        for (let i = 1; i <= 13; i++) {
+          const u = i / 13, [px, py] = rippe(u), [qx, qy] = rippe(u - .05);
+          const wi = Math.atan2(py - qy, px - qx), len = h * .13 * Math.sin(Math.PI * (.18 + u * .74));
+          for (const d of [-1, 1]) { c.moveTo(px, py); c.lineTo(px + Math.cos(wi + d * .95) * len, py + Math.sin(wi + d * .95) * len + len * .25); }
+        }
+        c.stroke();
+        c.strokeStyle = '#1d6b3d'; c.beginPath(); c.moveTo(0, 0);
+        for (let i = 1; i <= 8; i++) c.lineTo(...rippe(i / 8));
+        c.stroke();
+      });
+      c.fillStyle = '#6b4020';
+      oval(c, -h * .03, h * .03, h * .036, h * .036); oval(c, h * .035, h * .035, h * .036, h * .036);
+      c.restore();
+    }
+
+    function sonne(c, x, y, r, t) {
+      const g = c.createRadialGradient(x, y, r * .5, x, y, r * 2.6);
+      g.addColorStop(0, '#ffd76acc'); g.addColorStop(1, '#ffb03a00');
+      c.fillStyle = g; oval(c, x, y, r * 2.6, r * 2.6);
+      c.save(); c.translate(x, y); c.rotate(t * .12);
+      c.fillStyle = '#ffd23f';
+      for (let i = 0; i < 14; i++) {
+        c.rotate(TAU / 14); c.beginPath();
+        c.moveTo(-r * .11, -r * 1.16); c.lineTo(0, -r * (i % 2 ? 1.5 : 1.75)); c.lineTo(r * .11, -r * 1.16); c.fill();
+      }
+      c.restore();
+      const d = c.createLinearGradient(0, y - r, 0, y + r);
+      d.addColorStop(0, '#fff3a6'); d.addColorStop(1, '#ffab2e');
+      c.fillStyle = d; oval(c, x, y, r, r);
+    }
+
+    const AHORN = [[0, -1], [.17, -.62], [.42, -.74], [.35, -.4], [.84, -.52], [.72, -.25], [1, -.06], [.5, .2], [.56, .42], [.08, .34]];
+    function laub(c, x, y, g, rot, farbe, art) {
+      c.save(); c.translate(x, y); c.rotate(rot); c.scale(g, g);
+      c.fillStyle = farbe; c.beginPath();
+      if (art === 0) {
+        AHORN.forEach(p => c.lineTo(p[0], p[1]));
+        [...AHORN].reverse().forEach(p => c.lineTo(-p[0], p[1]));
+      } else {
+        c.moveTo(0, -1); c.bezierCurveTo(.75, -.5, .62, .35, 0, .6); c.bezierCurveTo(-.62, .35, -.75, -.5, 0, -1);
+      }
+      c.closePath(); c.fill();
+      c.strokeStyle = '#00000045'; c.lineWidth = .06;
+      c.beginPath(); c.moveTo(0, -.75); c.lineTo(0, .85);
+      c.moveTo(0, .1); c.lineTo(.42, -.25); c.moveTo(0, .1); c.lineTo(-.42, -.25); c.stroke();
+      c.restore();
+    }
+
+    function tanne(c, x, y, h) {
+      c.fillStyle = '#5b3d28'; c.fillRect(x - h * .04, y - h * .14, h * .08, h * .14);
+      for (let i = 0; i < 3; i++) {
+        const b = h * (.34 - i * .075), u = y - h * (.1 + i * .25), o = u - h * .4;
+        c.fillStyle = ['#1c4f4a', '#23605a', '#2b7269'][i];
+        c.beginPath(); c.moveTo(x, o); c.lineTo(x + b, u); c.quadraticCurveTo(x, u + h * .06, x - b, u); c.fill();
+        c.fillStyle = '#f4fbff';
+        c.beginPath(); c.moveTo(x, o); c.lineTo(x + b * .5, u - h * .2);
+        c.quadraticCurveTo(x + b * .22, u - h * .13, x + b * .08, u - h * .2);
+        c.quadraticCurveTo(x - b * .15, u - h * .1, x - b * .5, u - h * .2); c.fill();
+      }
+    }
+
+    function schneemann(c, x, y, h) {
+      c.fillStyle = '#dcecf7'; oval(c, x + h * .02, y - h * .2, h * .24, h * .22);
+      c.fillStyle = '#fff'; oval(c, x, y - h * .21, h * .23, h * .21); oval(c, x, y - h * .5, h * .165, h * .16); oval(c, x, y - h * .74, h * .125, h * .125);
+      c.fillStyle = '#1b2436';
+      c.fillRect(x - h * .16, y - h * .86, h * .32, h * .035); c.fillRect(x - h * .1, y - h * 1.02, h * .2, h * .17);
+      oval(c, x - h * .045, y - h * .77, h * .016, h * .016); oval(c, x + h * .045, y - h * .77, h * .016, h * .016);
+      oval(c, x, y - h * .54, h * .017, h * .017); oval(c, x, y - h * .46, h * .017, h * .017);
+      c.fillStyle = '#ff8a3d'; c.beginPath(); c.moveTo(x, y - h * .75); c.lineTo(x + h * .15, y - h * .72); c.lineTo(x, y - h * .705); c.fill();
+      c.fillStyle = '#d9483b'; c.fillRect(x - h * .13, y - h * .655, h * .26, h * .05); c.fillRect(x + h * .05, y - h * .64, h * .055, h * .16);
+    }
+
+    function kugel(c, x, y, r, farbe) {
+      c.fillStyle = '#d9a93a'; c.fillRect(x - r * .22, y - r * 1.3, r * .44, r * .4);
+      c.fillStyle = farbe; oval(c, x, y, r, r);
+      c.fillStyle = '#00000030'; oval(c, x + r * .25, y + r * .3, r * .6, r * .55);
+      c.fillStyle = farbe; oval(c, x + r * .05, y + r * .02, r * .68, r * .66);
+      c.fillStyle = '#ffffffa0'; oval(c, x - r * .35, y - r * .4, r * .24, r * .16, -.7);
+    }
+    function licht(c, x, y, r, farbe, t, i) {
+      const an = .45 + .55 * Math.pow(.5 + .5 * Math.sin(t * 2.2 + i * 1.9), 2);
+      c.save(); c.globalAlpha = an * .4; c.fillStyle = farbe; oval(c, x, y, r * 2.6, r * 2.6);
+      c.globalAlpha = .5 + an * .5; oval(c, x, y, r, r * 1.2);
+      c.fillStyle = '#ffffffcc'; oval(c, x - r * .2, y - r * .3, r * .35, r * .45); c.restore();
+    }
+    function stern(c, x, y, r, farbe) {
+      c.fillStyle = farbe; c.beginPath();
+      for (let i = 0; i < 10; i++) { const q = i % 2 ? r * .45 : r, w = i * Math.PI / 5 - Math.PI / 2; c.lineTo(x + Math.cos(w) * q, y + Math.sin(w) * q); }
+      c.closePath(); c.fill();
+    }
+    function schleife(c, x, y, g, farbe) {
+      c.fillStyle = farbe;
+      for (const d of [-1, 1]) {
+        c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + d * g * .5, y - g * .9, x + d * g * 1.3, y - g * .6, x + d * g, y); c.bezierCurveTo(x + d * g * 1.2, y + g * .4, x + d * g * .5, y + g * .4, x, y); c.fill();
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + d * g * .75, y + g * 1.15); c.lineTo(x + d * g * .3, y + g * 1.05); c.fill();
+      }
+      c.fillStyle = '#00000030'; oval(c, x, y, g * .3, g * .28); c.fillStyle = farbe; oval(c, x, y, g * .23, g * .22);
+    }
+    function geschenk(c, x, y, b, h, farbe, band) {
+      c.fillStyle = farbe; c.fillRect(x - b / 2, y - h, b, h);
+      c.fillStyle = '#00000022'; c.fillRect(x, y - h, b / 2, h); c.fillRect(x - b / 2, y - h, b, h * .1);
+      c.fillStyle = band; c.fillRect(x - b * .08, y - h, b * .16, h); c.fillRect(x - b / 2, y - h * .58, b, h * .14);
+      schleife(c, x, y - h, b * .2, band);
+    }
+    function christbaum(c, x, y, h, f, t) {
+      c.fillStyle = '#5b3d28'; c.fillRect(x - h * .045, y - h * .12, h * .09, h * .12);
+      for (let i = 0; i < 4; i++) {
+        const b = h * (.36 - i * .07), u = y - h * (.08 + i * .2), o = u - h * .32;
+        c.fillStyle = ['#17553a', '#1d6646', '#237552', '#2a855d'][i];
+        c.beginPath(); c.moveTo(x, o); c.lineTo(x + b, u); c.quadraticCurveTo(x, u + h * .07, x - b, u); c.fill();
+      }
+      for (let i = 0; i < 4; i++) {
+        const b = h * (.36 - i * .07), u = y - h * (.08 + i * .2), n = 5 - i;
+        for (let k = 0; k < n; k++) {
+          const q = n === 1 ? 0 : k / (n - 1) * 2 - 1, px = x + q * b * .74, py = u - h * .035 + (1 - q * q) * h * .025;
+          if ((k + i) % 2) licht(c, px, py, h * .016, f[(k + i * 2) % 5], t, k + i * 3); else kugel(c, px, py, h * .027, f[(k + i) % 2 ? 1 : (i % 2 ? 1 : 0)]);
+        }
+      }
+      c.save(); c.globalAlpha = .35; c.fillStyle = '#ffd166'; oval(c, x, y - h * 1.0, h * .11, h * .11); c.restore();
+      stern(c, x, y - h * 1.0, h * .075, '#ffd84d');
+    }
+
+    /* Gekringelte Luftschlange ab (x,y) in Richtung winkel */
+    function schlange(c, x, y, laenge, winkel, a, farbe, t, breite, einfach) {
+      const n = Math.max(12, Math.round(laenge / a * (einfach ? 4 : 7))), dx = Math.cos(winkel), dy = Math.sin(winkel);
+      const zug = (ox, oy) => {
+        c.beginPath();
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, w = u * laenge / a * 2.5, r = a * (.55 + .45 * u);
+          const l = u * laenge + Math.cos(w) * r, q = Math.sin(w) * r * .8 + Math.sin(t * 1.3 + u * 3 + x) * a * .5 * u;
+          c.lineTo(x + dx * l - dy * q + ox, y + dy * l + dx * q + laenge * .16 * u * u + oy);
+        }
+        c.stroke();
+      };
+      c.lineCap = c.lineJoin = 'round'; c.lineWidth = breite;
+      if (einfach) { c.strokeStyle = farbe; zug(0, 0); return; }
+      c.strokeStyle = '#00000050'; zug(breite * .35, breite * .5);
+      c.strokeStyle = farbe; zug(0, 0);
+      c.lineWidth = breite * .3; c.strokeStyle = '#ffffff70'; zug(-breite * .2, -breite * .2);
+    }
+
+    function schnipsel(c, x, y, g, rot, farbe, rund) {
+      c.fillStyle = farbe;
+      if (rund) return oval(c, x, y, g * .5, g * .5);
+      c.save(); c.translate(x, y); c.rotate(rot); c.fillRect(-g * .55, -g * .32, g * 1.1, g * .64); c.restore();
+    }
+
+    function halme(c, x0, x1, kante, s, zufall, hoehe, farbe) {
+      c.strokeStyle = farbe; c.lineWidth = 1.7 * s; c.lineCap = 'round'; c.beginPath();
+      for (let x = x0; x < x1; x += 3.2 * s) {
+        const y = kante(x), h = hoehe * s * (.5 + zufall() * .7);
+        c.moveTo(x, y + 2 * s); c.quadraticCurveTo(x, y - h * .5, x + (zufall() - .5) * 7 * s, y - h);
+      }
+      c.stroke();
+    }
+
+    /* Szene auf der Titelleiste. o: x, w = Leiste; y = Oberkante; r = Bogenhoehe */
+    function leiste(c, thema, o, s, t) {
+      const z = saat(7), f = BUNT[thema], { x, w, y, r } = o;
+      const kante = px => { const u = (px - x - w / 2) / (w / 2); return y + r * (1 - Math.sqrt(Math.max(0, 1 - u * u))); };
+      const seiten = fn => { fn(p => x + p * s, 1); fn(p => x + w - p * s, -1); };
+      /* Schicht (Schnee, Sand), die auf dem Bogen liegt */
+      const belag = (dicke, farbe, tropf) => {
+        c.fillStyle = farbe; c.beginPath();
+        const von = x + w * .012, bis = x + w * .988, n = 90;
+        const teil = px => { const u = (px - x - w / 2) / (w / 2); return Math.pow(Math.max(0, 1 - u * u), .4); };
+        for (let i = 0; i <= n; i++) { const px = von + (bis - von) * i / n, q = i / n * 21; c.lineTo(px, kante(px) - dicke * s * teil(px) * (.82 + .18 * Math.sin(q) + .1 * Math.sin(q * 2.3))); }
+        for (let i = n; i >= 0; i--) { const px = von + (bis - von) * i / n, q = i / n * 40; c.lineTo(px, kante(px) + tropf * s * teil(px) * (.55 + .45 * Math.sin(q) * Math.cos(q * .37))); }
+        c.closePath(); c.fill();
+      };
+      c.save();
+      if (thema === 'karneval') {
+        const rolle = sanft(t / 1.4);
+        seiten((p, d) => {
+          [[-8, -76, 128, .42, 7, 0], [-8, -52, 96, .3, 6, 1], [-6, -84, 176, .2, 7, 3], [-8, -28, 60, .5, 5, 4], [10, -86, 84, .95, 6, 2]].forEach(([ax, ay, l, wi, a, k]) =>
+            schlange(c, p(ax < 0 ? -x / s - 4 : ax), y + ay * s, l * s * rolle, d > 0 ? wi : Math.PI - wi, a * s, f[(k + (d > 0 ? 0 : 2)) % 6], t, 3.2 * s));
+        });
+        for (let i = 0; i < 70; i++) { const px = x + w * (.03 + z() * .94); schnipsel(c, px, kante(px) - z() * 5 * s, (4 + z() * 3) * s, z() * 3, f[i % 6], i % 3 === 0); }
+      } else if (thema === 'ostern') {
+        halme(c, x + 4 * s, x + w - 4 * s, kante, s, z, 9, '#3f9a58');
+        seiten((p, d) => {
+          [[62, 27, 2, .15], [15, 32, 1, -.2], [39, 41, 0, .06]].forEach(([px, h, m, rot], i) => {
+            const roll = 1 - sanft((t - i * .25) / 1.5);
+            ei(c, p(px - roll * 110), kante(p(px)) + 4 * s, h * s, [f[(i * 2 + (d > 0 ? 0 : 1)) % 6], f[(i * 2 + 3) % 6], '#fffdf2'], m, d * (rot - roll * 5));
+          });
+        });
+        halme(c, x + 4 * s, x + 92 * s, kante, s, z, 11, '#62bd72'); halme(c, x + w - 92 * s, x + w - 4 * s, kante, s, z, 11, '#62bd72');
+      } else if (thema === 'fruehling') {
+        halme(c, x + 4 * s, x + w - 4 * s, kante, s, z, 8, '#3f9a58');
+        seiten((p, d) => [[84, 34], [66, 48], [8, 66], [47, 60], [27, 78]].forEach(([px, h], i) =>
+          tulpe(c, p(px), kante(p(px)) + 3 * s, h * s, f[(i + (d > 0 ? 0 : 2)) % 5], Math.sin(t * 1.4 + px) * .07 + d * .03, sanft((t - i * .18) / 1.6))));
+        halme(c, x + 4 * s, x + 96 * s, kante, s, z, 9, '#5cb96d'); halme(c, x + w - 96 * s, x + w - 4 * s, kante, s, z, 9, '#5cb96d');
+      } else if (thema === 'sommer') {
+        c.save(); c.beginPath(); c.moveTo(x - w, y - 400 * s); c.lineTo(x - w, y + r);
+        for (let i = 0; i <= 60; i++) c.lineTo(x + w * i / 60, kante(x + w * i / 60));
+        c.lineTo(x + w * 2, y + r); c.lineTo(x + w * 2, y - 400 * s); c.clip();
+        sonne(c, x + w / 2, y - 16 * s + (1 - sanft(t / 2.2)) * 60 * s, 25 * s, t);
+        c.restore();
+        belag(6, '#f0cf8e', 3);
+        c.fillStyle = '#c99a55'; for (let i = 0; i < 60; i++) { const px = x + w * (.06 + z() * .88); oval(c, px, kante(px) - z() * 4 * s, .8 * s, .8 * s); }
+        palme(c, x + 28 * s, kante(x + 28 * s) + 2 * s, 88 * s, 1, t);
+        palme(c, x + w - 28 * s, kante(x + w - 28 * s) + 2 * s, 88 * s, -1, t);
+      } else if (thema === 'herbst') {
+        for (let i = 0; i < 26; i++) { const px = x + w * (.2 + z() * .6); laub(c, px, kante(px) - 3 * s, (6 + z() * 3) * s, z() * 6, f[i % 6], i % 2); }
+        seiten((p, d) => { for (let i = 0; i < 46; i++) {
+          const q = Math.pow(z(), 1.3) * 100, hoch = z() * Math.max(0, 30 - q * .26), raschel = Math.sin(t * 1.6 + i) * .05;
+          laub(c, p(q), kante(p(q)) - hoch * s, (8 + z() * 7) * s, z() * 6 + raschel, f[Math.floor(z() * 6)], z() < .6 ? 0 : 1);
+        } });
+      } else if (thema === 'weihnachten') {
+        /* Tannengirlande mit Lichterkette, Kugeln und Schleifen */
+        const n = Math.round(w / s / 2.2);
+        for (const [farbe, l] of [['#144a33', 15], ['#1f6b48', 12], ['#33895f', 8]]) {
+          c.strokeStyle = farbe; c.lineWidth = 1.7 * s; c.lineCap = 'round'; c.beginPath();
+          for (let i = 0; i <= n; i++) {
+            const px = x + w * (.02 + .96 * i / n), py = kante(px);
+            for (let k = 0; k < 3; k++) { const wi = z() * TAU, q = l * (.6 + z() * .5) * s; c.moveTo(px, py); c.lineTo(px + Math.cos(wi) * q, py + Math.sin(wi) * q * .72); }
+          }
+          c.stroke();
+        }
+        for (let i = 0; i < 17; i++) { const px = x + w * (.07 + .86 * i / 16); if (t > i * .09) licht(c, px, kante(px) + (i % 2 ? 5 : -4) * s, 2.7 * s, f[i % 5], t, i); }
+        seiten((p, d) => {
+          [[104, 6, 0], [72, 7, 1], [18, 6, 1]].forEach(([px, r, k]) => kugel(c, p(px), kante(p(px)) + 9 * s, r * s, f[k]));
+          schleife(c, p(44), kante(p(44)) - 2 * s, 14 * s, '#d8242f');
+        });
+        c.save(); c.globalAlpha = .3 + .12 * Math.sin(t * 1.6); c.fillStyle = '#ffd166'; oval(c, x + w / 2, y - 24 * s, 28 * s, 28 * s); c.restore();
+        stern(c, x + w / 2, y - 24 * s, 18 * s, '#ffd84d'); stern(c, x + w / 2, y - 24 * s, 9 * s, '#fff3c4');
+      } else if (thema === 'winter') {
+        seiten(p => [[50, 40], [26, 56]].forEach(([px, h]) => tanne(c, p(px), kante(p(px)) + 1 * s, h * s)));
+        const liegt = sanft(t / 5);
+        belag(17 * liegt, '#cfe4f3', 9 * liegt); belag(17 * liegt, '#ffffff', 6 * liegt);
+      }
+      c.restore();
+    }
+
+    /* Szene am unteren Rand (Breite w, Unterkante h) */
+    function boden(c, thema, w, h, s, t) {
+      const z = saat(23), f = BUNT[thema];
+      const huegel = (hoch, farbe, phase = 0, mulde = .45) => {
+        const k = px => { const u = Math.abs(px / w - .5) * 2; return h - s * hoch * (mulde + (1 - mulde) * u * u + .06 * Math.sin(px / s / 34 + phase)); };
+        c.fillStyle = farbe; c.beginPath(); c.moveTo(0, h + 2);
+        for (let i = 0; i <= 60; i++) c.lineTo(w * i / 60, k(w * i / 60));
+        c.lineTo(w, h + 2); c.fill(); return k;
+      };
+      const seiten = fn => { fn(p => p * s, 1); fn(p => w - p * s, -1); };
+      c.save();
+      if (thema === 'karneval') {
+        seiten((p, d) => [[-6, 20, 150, .75, 8, 1], [-8, 50, 120, .4, 7, 3], [-6, 8, 125, .28, 7, 5], [14, 6, 118, 1.15, 7, 0]].forEach(([ax, ay, l, wi, a, k]) =>
+          schlange(c, p(ax), h - ay * s, l * s, d > 0 ? -wi : Math.PI + wi, a * s, f[(k + (d > 0 ? 0 : 1)) % 6], t, 3.4 * s)));
+        for (let i = 0; i < 260; i++) { const q = z(), u = Math.abs(q - .5) * 2; schnipsel(c, q * w, h - z() * (6 + 26 * u * u) * s, (4.5 + z() * 3) * s, z() * 3, f[i % 6], i % 3 === 0); }
+      } else if (thema === 'ostern') {
+        huegel(44, '#2f7d4b', 1); const k = huegel(34, '#3f9a58');
+        halme(c, 0, w, k, s, z, 10, '#62bd72');
+        seiten((p, d) => [[100, 30, 2, .1], [16, 50, 0, -.1], [72, 40, 1, .16], [44, 56, 2, .05]].forEach(([px, e, m, rot], i) =>
+          ei(c, p(px), k(p(px)) + 10 * s, e * s, [f[(i + (d > 0 ? 0 : 3)) % 6], f[(i + 2) % 6], '#fffdf2'], m, d * rot)));
+        halme(c, 0, w, px => k(px) + 12 * s, s, z, 13, '#62bd72');
+      } else if (thema === 'fruehling') {
+        huegel(38, '#2f7d4b', 1); const k = huegel(28, '#3f9a58');
+        halme(c, 0, w, k, s, z, 10, '#5cb96d');
+        seiten((p, d) => [[132, 38], [112, 52], [12, 92], [94, 64], [52, 90], [74, 78], [32, 106]].forEach(([px, e], i) =>
+          tulpe(c, p(px), k(p(px)) + 8 * s, e * s, f[(i + (d > 0 ? 0 : 1)) % 5], Math.sin(t * 1.3 + px) * .06 + d * .03, 1)));
+        halme(c, 0, w, px => k(px) + 10 * s, s, z, 11, '#5cb96d');
+      } else if (thema === 'sommer') {
+        ['#1d7fa3', '#2b9dbd', '#4fbfd3'].forEach((farbe, n) => {
+          c.fillStyle = farbe; c.beginPath(); c.moveTo(0, h);
+          for (let i = 0; i <= 80; i++) c.lineTo(w * i / 80, h - (52 - n * 10) * s + Math.sin(i * .55 + n * 2 + t * (1 + n * .3)) * 2.2 * s);
+          c.lineTo(w, h); c.fill();
+        });
+        const schaum = huegel(33, '#e9fbff', Math.sin(t * .8) * .5, .6); void schaum;
+        const k = huegel(29, '#f0cf8e', Math.sin(t * .8) * .5, .6);
+        c.fillStyle = '#c99a55'; for (let i = 0; i < 90; i++) oval(c, z() * w, h - z() * 17 * s, .9 * s, .9 * s);
+        palme(c, 30 * s, k(30 * s) + 6 * s, 128 * s, 1, t); palme(c, w - 30 * s, k(w - 30 * s) + 6 * s, 128 * s, -1, t);
+        const bx = w * .5 + 58 * s, by = h - 17 * s, br = 10 * s;
+        ['#ff5d5d', '#ffffff', '#4fb3ff', '#ffffff', '#ffd23f', '#ffffff'].forEach((farbe, i) => {
+          c.fillStyle = farbe; c.beginPath(); c.moveTo(bx - br * .2, by - br * .3); c.arc(bx, by, br, i * TAU / 6 + .3, (i + 1) * TAU / 6 + .32); c.fill();
+        });
+      } else if (thema === 'herbst') {
+        for (let i = 0; i < 230; i++) {
+          const q = z(), u = Math.abs(q - .5) * 2, hoch = z() * (12 + 62 * u * u * u);
+          laub(c, q * w, h - hoch * s, (9 + z() * 9) * s, z() * 6 + Math.sin(t * 1.5 + i) * .04, f[Math.floor(z() * 6)], z() < .6 ? 0 : 1);
+        }
+      } else if (thema === 'weihnachten') {
+        huegel(42, '#c9b9c6', 2); const k = huegel(33, '#ffffff', 3);
+        christbaum(c, 46 * s, k(46 * s) + 7 * s, 116 * s, f, t); christbaum(c, w - 46 * s, k(w - 46 * s) + 7 * s, 116 * s, f, t + 1);
+        geschenk(c, 98 * s, h - 9 * s, 30 * s, 24 * s, '#d8242f', '#ffd84d'); geschenk(c, 124 * s, h - 6 * s, 20 * s, 17 * s, '#2f8f5b', '#fff3c4');
+        geschenk(c, w - 98 * s, h - 9 * s, 28 * s, 28 * s, '#f2c14e', '#d8242f'); geschenk(c, w - 124 * s, h - 6 * s, 22 * s, 15 * s, '#3b6fc4', '#ffffff');
+      } else if (thema === 'winter') {
+        const hinten = huegel(50, '#a9cbe3', 2);
+        seiten(p => [[84, 52], [16, 92], [52, 74]].forEach(([px, e]) => tanne(c, p(px), hinten(p(px)) + 10 * s, e * s)));
+        huegel(36, '#dcecf7', .6); huegel(27, '#ffffff', 3);
+        schneemann(c, w * .5 + 48 * s, h - 9 * s, 52 * s);
+      }
+      c.restore();
+    }
+
+    /* Verstreute Teilchen im Hintergrund des Export-Bildes */
+    function streuen(c, thema, w, h) {
+      const z = saat(99), f = BUNT[thema];
+      const menge = { karneval: 330, ostern: 90, fruehling: 70, sommer: 60, herbst: 60, winter: 330, weihnachten: 200 }[thema] || 0;
+      for (let i = 0; i < menge; i++) {
+        const x = z() * w, y = z() * h, g = z(), rot = z() * 6;
+        if (y > 1495 && y < 1665 && Math.abs(x - 540) < 400) continue; // Textzeilen frei halten
+        c.globalAlpha = .55 + z() * .45;
+        if (thema === 'karneval') schnipsel(c, x, y, 13 + g * 13, rot, f[i % 6], i % 3 === 0);
+        else if (thema === 'herbst') laub(c, x, y, 16 + g * 18, rot, f[i % 6], i % 2);
+        else if (thema === 'winter') { c.fillStyle = f[i % 3]; oval(c, x, y, 2 + g * 6, 2 + g * 6); }
+        else if (thema === 'weihnachten') { if (i % 5) { c.fillStyle = '#ffffff'; oval(c, x, y, 2 + g * 5, 2 + g * 5); } else stern(c, x, y, 7 + g * 9, '#ffd84d'); }
+        else if (thema === 'fruehling') { c.fillStyle = f[i % 5]; oval(c, x, y, 11, 6, rot); }
+        else { c.fillStyle = f[i % f.length]; c.globalAlpha *= .7; oval(c, x, y, 3 + g * 5, 3 + g * 5); }
+      }
+      if (thema === 'feuerwerk') {
+        [[150, 170, 120, 0], [935, 150, 110, 1], [560, 95, 70, 2], [110, 1730, 105, 1], [960, 1760, 125, 0], [540, 1840, 60, 2]].forEach(([x, y, r, k]) => {
+          c.strokeStyle = c.fillStyle = f[k]; c.lineCap = 'round';
+          for (let i = 0; i < 28; i++) {
+            const wi = i / 28 * TAU, q = i % 2 ? 1 : .68;
+            c.globalAlpha = .5; c.lineWidth = 3; c.beginPath(); c.moveTo(x + Math.cos(wi) * r * .25, y + Math.sin(wi) * r * .25); c.lineTo(x + Math.cos(wi) * r * q * .86, y + Math.sin(wi) * r * q * .86); c.stroke();
+            c.globalAlpha = .95; oval(c, x + Math.cos(wi) * r * q, y + Math.sin(wi) * r * q, 5, 5);
+          }
+        });
+      }
+      c.globalAlpha = 1;
+    }
+
+    /*************************************************************************
+     * BEWEGUNG IN DER APP
+     *************************************************************************/
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const luft = document.getElementById('luft'), lx = luft.getContext('2d');
+    const buehne = document.getElementById('buehne'), fuss = document.getElementById('boden');
+    const kopf = document.querySelector('header');
+    let thema = 'feuerwerk', themaStart = 0, teile = [], letztes = 0, letzteSzene = 0, naechstes = 0, wechsel = 0;
+    const wuerfel = liste => liste[Math.floor(Math.random() * liste.length)];
+    const modalOffen = () => !!document.querySelector('.modal-overlay:not(.is-hidden)');
+
+    function leinwand(cv, b, h) {
+      const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(b * dpr), H = Math.round(h * dpr);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const c = cv.getContext('2d');
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, b, h);
+      return c;
+    }
+    function szenenZeichnen(t) {
+      if (thema === 'feuerwerk') return;
+      const k = kopf.getBoundingClientRect(), oben = k.top + scrollY, b = document.documentElement.clientWidth;
+      if (k.bottom > 0) {
+        buehne.style.height = `${k.height + oben}px`;
+        leiste(leinwand(buehne, b, k.height + oben), thema, { x: k.left, w: k.width, y: oben, r: 36 }, Math.min(1.25, k.width / 355), t);
+      }
+      if (fuss.getBoundingClientRect().top < innerHeight) boden(leinwand(fuss, b, 150), thema, b, 150, Math.min(1.25, b / 375), t);
+    }
+
+    function teil(form, x, y, vx, vy, mehr = {}) {
+      teile.push({ form, x, y, vx, vy, farbe: wuerfel(BUNT[thema]), rot: Math.random() * 6, vr: (Math.random() - .5) * .2, g: 0, luft: 1, l: 1, dl: .01, gr: 6, alter: 0, ...mehr });
+    }
+    function rakete() {
+      const x = innerWidth * (.15 + Math.random() * .7), y = 34 + Math.random() * 90, farbe = wuerfel(BUNT[thema]);
+      for (let i = 0; i < 40; i++) {
+        const w = i / 40 * TAU, v = i % 2 ? 2.6 : 1.5;
+        teil('punkt', x, y, Math.cos(w) * v, Math.sin(w) * v, { farbe, g: .025, luft: .985, dl: .011, gr: 2.2 });
+      }
+    }
+    /* Schuss aus einer Ecke: Konfetti und Luftschlangen */
+    function kanone(links, unten, n, schlangen) {
+      const x = links ? 0 : innerWidth, y = unten ? innerHeight : 0, d = links ? 1 : -1;
+      const kraft = Math.min(1.3, innerHeight / 700);
+      for (let i = 0; i < n + schlangen; i++) {
+        const w = unten ? -(.75 + Math.random() * .7) : .15 + Math.random() * .8, v = (unten ? 9 + Math.random() * 13 : 4 + Math.random() * 8) * kraft;
+        const ist = i >= n;
+        teil(ist ? 'schlange' : 'konfetti', x, y, Math.cos(w) * v * d * .75, Math.sin(w) * v, { g: ist ? .11 : .14, luft: .975, dl: ist ? .0055 : .0065, gr: 6 + Math.random() * 5, rund: i % 3 === 0 });
+      }
+    }
+    function nachher(ms, fn) { const w = wechsel; setTimeout(() => { if (w === wechsel) fn(); }, ms); }
+    function rieseln(n, ueberall) {
+      const form = { winter: 'flocke', weihnachten: 'flocke', herbst: 'laub', fruehling: 'bluete', ostern: 'bluete' }[thema];
+      if (!form) return;
+      for (let i = 0; i < n; i++) teil(form, Math.random() * innerWidth, ueberall ? Math.random() * innerHeight * .5 - 60 : -12, (Math.random() - .5) * .7, form === 'flocke' ? .7 + Math.random() * .9 : 1 + Math.random() * .8,
+        { dl: .0028, gr: form === 'flocke' ? 1.5 + Math.random() * 2.4 : form === 'laub' ? 7 + Math.random() * 6 : 4.5, vr: (Math.random() - .5) * .06, wiege: Math.random() * 6, ...(thema === 'weihnachten' ? { farbe: i % 4 ? '#ffffff' : '#ffe08a' } : {}) });
+    }
+    function begruessung() {
+      if (thema === 'feuerwerk') salve(4);
+      else if (thema === 'karneval') {
+        [0, 700, 1500].forEach(ms => nachher(ms, () => { kanone(true, true, 38, 4); kanone(false, true, 38, 4); }));
+        nachher(350, () => { kanone(true, false, 16, 2); kanone(false, false, 16, 2); });
+      } else rieseln({ winter: 70, weihnachten: 40 }[thema] || 24, true);
+    }
+    function salve(n) { for (let i = 0; i < n; i++) nachher(i * 220, rakete); }
+    function teileZeichnen(dt) {
+      lx.lineCap = 'round';
+      teile = teile.filter(p => p.l > 0 && p.y < innerHeight + 60);
+      if (teile.length > 500) teile.splice(0, teile.length - 500);
+      for (const p of teile) {
+        p.alter += dt; p.vy += p.g * dt; p.vx *= Math.pow(p.luft, dt); p.vy *= Math.pow(p.luft, dt);
+        p.x += (p.vx + (p.wiege === undefined ? 0 : Math.sin(p.alter * .03 + p.wiege) * .6)) * dt; p.y += p.vy * dt;
+        p.rot += p.vr * dt; p.l -= p.dl * dt;
+        lx.globalAlpha = klemm(p.l * 2);
+        lx.fillStyle = p.farbe;
+        if (p.form === 'konfetti') {
+          lx.save(); lx.translate(p.x, p.y); lx.rotate(p.rot); lx.scale(1, p.rund ? 1 : Math.cos(p.alter * .12 + p.gr));
+          schnipsel(lx, 0, 0, p.gr, 0, p.farbe, p.rund); lx.restore();
+        } else if (p.form === 'schlange') {
+          schlange(lx, p.x, p.y, Math.min(95, 12 + p.alter * 2.2), Math.atan2(-p.vy, -p.vx * 1.5 - .01), 6, p.farbe, p.alter * .03, 2.8, true);
+        } else if (p.form === 'laub') laub(lx, p.x, p.y, p.gr, p.rot, p.farbe, p.gr > 10 ? 0 : 1);
+        else if (p.form === 'bluete') oval(lx, p.x, p.y, p.gr, p.gr * .55, p.rot);
+        else oval(lx, p.x, p.y, p.gr, p.gr);
+      }
+      lx.globalAlpha = 1;
+    }
+    function takt(jetzt) {
+      requestAnimationFrame(takt);
+      if (document.hidden) { letztes = jetzt; return; }
+      const dt = Math.min(3, (jetzt - letztes) / 16.7 || 1), t = (jetzt - themaStart) / 1000; letztes = jetzt;
+      const zu = modalOffen();
+      /* Bewegte Szenen mit halber Bildrate, ruhende nach dem Aufbau nur noch selten */
+      const bewegt = t < 6 || ['karneval', 'fruehling', 'sommer', 'herbst', 'weihnachten'].includes(thema);
+      if (!zu && jetzt - letzteSzene > (bewegt ? 32 : 700)) { szenenZeichnen(t); letzteSzene = jetzt; }
+      /* Nachschub nur, solange man oben ist und nichts eintippt */
+      if (!zu && scrollY < 260 && jetzt > naechstes && t > 3) {
+        if (thema === 'karneval') { kanone(true, false, 9, 1); kanone(false, false, 9, 1); naechstes = jetzt + 7000; }
+        else { rieseln(1, false); naechstes = jetzt + ({ winter: 170, weihnachten: 330 }[thema] || 650); }
+      }
+      if (teile.length || luft.dataset.voll) {
+        leinwand(luft, innerWidth, innerHeight);
+        teileZeichnen(dt);
+        luft.dataset.voll = teile.length ? '1' : '';
+      }
+    }
+    function setzeSaison(name) {
+      thema = name;
+      document.documentElement.dataset.theme = thema;
+      document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--nacht').trim();
+      wechsel++; teile = []; naechstes = 0; letzteSzene = 0; luft.dataset.voll = '1';
+      themaStart = performance.now();
+      if (ruhig) { szenenZeichnen(99); return; }
+      begruessung();
+    }
+    if (ruhig) ['resize', 'scroll'].forEach(e => addEventListener(e, () => szenenZeichnen(99), { passive: true }));
+    else requestAnimationFrame(takt);
+
+    /*************************************************************************
+     * HILFE (Kurz-Stepper) & FOKUS FUER ALLE DIALOGE
+     *************************************************************************/
+    const HILFE_KEY = STORAGE_KEY + '_hilfe';
+    const hilfeModal = document.getElementById('hilfeModal');
+    const schritte = [...hilfeModal.querySelectorAll('.schritt')];
+    const punkte = document.getElementById('hilfePunkte');
+    let schritt = 0;
+    schritte.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Schritt ${i + 1} von ${schritte.length}`);
+      b.addEventListener('click', () => zeigeSchritt(i));
+      punkte.appendChild(b);
+    });
+    function zeigeSchritt(n) {
+      schritt = n;
+      schritte.forEach((el, i) => el.classList.toggle('is-hidden', i !== n));
+      [...punkte.children].forEach((b, i) => i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+      document.getElementById('hilfeBack').style.visibility = n ? '' : 'hidden';
+      document.getElementById('hilfeNext').textContent = n === schritte.length - 1 ? 'Los geht’s' : 'Weiter';
+      document.getElementById('hilfeInhalt').scrollTop = 0;
+    }
+    function hilfeMerken() {
+      try { localStorage.setItem(HILFE_KEY, '1'); } catch (e) { /* dann eben beim naechsten Mal wieder */ }
+      document.getElementById('einladung').classList.add('is-hidden');
+    }
+    function hilfeAuf() { zeigeSchritt(0); hilfeModal.classList.remove('is-hidden'); hilfeMerken(); }
+    const hilfeSchliessen = () => hilfeModal.classList.add('is-hidden');
+    document.getElementById('hilfeBtn').addEventListener('click', hilfeAuf);
+    document.getElementById('einladungAuf').addEventListener('click', hilfeAuf);
+    document.getElementById('einladungZu').addEventListener('click', hilfeMerken);
+    document.getElementById('hilfeZu').addEventListener('click', hilfeSchliessen);
+    document.getElementById('hilfeBack').addEventListener('click', () => zeigeSchritt(Math.max(0, schritt - 1)));
+    document.getElementById('hilfeNext').addEventListener('click', () => schritt < schritte.length - 1 ? zeigeSchritt(schritt + 1) : hilfeSchliessen());
+    hilfeModal.addEventListener('click', e => { if (e.target === hilfeModal) hilfeSchliessen(); });
+    /* Einladung nur bei leerer Karte und solange sie niemand weggetippt hat */
+    function einladen() {
+      let gesehen = null;
+      try { gesehen = localStorage.getItem(HILFE_KEY); } catch (e) { /* kein Speicher */ }
+      document.getElementById('einladung').classList.toggle('is-hidden', !!gesehen || hatInhalt());
+    }
+
+    /* Dialog offen: Hintergrund sperren, Fokus hinein; danach zurueck zum Ausloeser */
+    let ausloeser = null, ausloeserFeld = -1;
+    const hintergrund = document.querySelector('main');
+    const dialoge = [...document.querySelectorAll('.modal-overlay')];
+    dialoge.forEach(d => { d.firstElementChild.tabIndex = -1; });
+    const dialogWaechter = new MutationObserver(() => {
+      const offen = dialoge.find(d => !d.classList.contains('is-hidden'));
+      if (offen && !hintergrund.inert) {
+        ausloeser = document.activeElement;
+        ausloeserFeld = [...document.getElementById('bingoGrid').children].indexOf(ausloeser);
+        hintergrund.inert = true;
+        offen.firstElementChild.focus({ preventScroll: true });
+      } else if (!offen && hintergrund.inert) {
+        hintergrund.inert = false;
+        const ziel = ausloeserFeld >= 0 ? document.getElementById('bingoGrid').children[ausloeserFeld] : ausloeser;
+        if (ziel && ziel !== document.body && ziel.isConnected) ziel.focus({ preventScroll: true });
+      }
+    });
+    dialoge.forEach(d => dialogWaechter.observe(d, { attributes: true, attributeFilter: ['class'] }));
+    addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (!editModal.classList.contains('is-hidden')) closeEditModal();
+      dialoge.forEach(d => d.classList.add('is-hidden'));
+    });
+
+    const heute = designFuer(new Date());
+    setzeSaison(heute);
+    loadLocal();
+    render();
+    saveLocal();
+    einladen();
+    entwurfOeffnen();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  </script>
+</body>
+</html>
