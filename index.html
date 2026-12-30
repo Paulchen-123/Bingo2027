@@ -7,7 +7,7 @@
 <title>Bingo 2027</title>
 <style>
 :root{--nacht:#0b132b;--creme:#fdf0cc;--a1:#fde68a;--a2:#f59e0b;--a3:#d97706;--glow:#1b2a55;--feld:#111d40;--tinte:#3b1d02;color-scheme:dark}
-/* Saison: nur Akzente wechseln, Nachtblau und Aufbau bleiben */
+/* Saison: Farben wechseln, Aufbau bleibt */
 [data-theme=karneval]{--a1:#fff0a8;--a2:#ff9ccb;--a3:#c07bff;--glow:#5a2482;--nacht:#1a0f33;--feld:#281a4c;--tinte:#2f0a3c}
 [data-theme=ostern]{--a1:#fdf7cf;--a2:#b8e6a6;--a3:#a994ea;--glow:#3a4f86;--nacht:#141b38;--feld:#1f2a55;--tinte:#1f2140}
 [data-theme=fruehling]{--a1:#ffe6ee;--a2:#ff9fba;--a3:#ea6b95;--glow:#2d6a63;--nacht:#0e2130;--feld:#15323f;--tinte:#40091f}
@@ -23,9 +23,8 @@ main{position:relative;z-index:1;max-width:480px;margin:0 auto;display:flex;flex
 #luft{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:40}
 #buehne{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2}
 #boden{position:absolute;left:0;bottom:0;width:100%;height:150px;pointer-events:none;z-index:0}
-[data-theme=feuerwerk] #buehne,[data-theme=feuerwerk] #boden{display:none}
-html:not([data-theme=feuerwerk]) header{margin-top:84px;background:color-mix(in srgb,var(--nacht) 55%,transparent)}
-html:not([data-theme=feuerwerk]) body{padding-bottom:158px}
+html header{margin-top:84px;background:color-mix(in srgb,var(--nacht) 55%,transparent)}
+body{padding-bottom:158px}
 header{position:relative}
 #hilfeBtn{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:2px solid var(--a3);background:var(--nacht);color:var(--a1);font-size:1.25rem;font-weight:700}
 #einladung{display:flex;align-items:center;border:1px solid var(--a2);border-radius:16px;background:color-mix(in srgb,var(--a2) 16%,var(--nacht))}
@@ -45,7 +44,7 @@ header{position:relative}
 .punkte button{width:30px;height:44px;border:0;background:transparent;display:grid;place-items:center}
 .punkte button::before{content:"";width:10px;height:10px;border-radius:50%;border:1px solid var(--a2)}
 .punkte button[aria-current]::before{background:var(--a2);transform:scale(1.25)}
-#speicherInfo{font-size:.72rem;text-align:center;opacity:.6;margin-top:-8px}
+#speicherInfo{font-size:.72rem;text-align:center;opacity:.6}
 #sicherInfo{font-size:.82rem;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--a2) 45%,transparent)}
 #sicherInfo.offen{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 18%,transparent);font-weight:700}
 #sicherMini{font-size:.68rem;text-align:center;opacity:.75;margin-top:-8px}
@@ -95,7 +94,6 @@ h2{font-size:1.05rem;font-weight:400;color:var(--a1)}
 input[type=text],input[type=date],select,textarea{width:100%;min-width:0;min-height:44px;font-size:16px;padding:9px 11px;border-radius:12px;border:1px solid color-mix(in srgb,var(--a2) 55%,transparent);background:var(--nacht);color:var(--creme)}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 textarea{resize:none}
-footer{text-align:center;font-size:.72rem;opacity:.6}
 .modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#050a18cc;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
 .modal{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;border:2px solid var(--a3);border-radius:20px;background:var(--feld)}
 .m-kopf,.m-fuss{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 12px}
@@ -145,15 +143,14 @@ label{font-size:.82rem}
     <h2>Sichern &amp; Laden</h2>
     <p id="sicherInfo" class="is-hidden"></p>
     <button id="exportPngBtn" type="button" class="btn gold">PNG mit Schlüssel sichern</button>
-    <label for="importPngInput" class="btn" tabindex="0">Karte aus PNG laden</label>
+    <label for="importPngInput" class="btn" role="button" tabindex="0">Karte aus PNG laden</label>
     <input id="importPngInput" type="file" accept="image/png" class="is-hidden">
-    <p class="klein">Das PNG enthält deinen Spielstand. Bewahre es <strong>als Datei</strong> auf (z. B. in „Dateien“). Messenger und Bildkompression löschen den Schlüssel.</p>
+    <p class="klein">Das PNG enthält deinen Spielstand. Bewahre es <strong>als Datei</strong> auf (z. B. in „Dateien“). Du kannst es auch verschicken, aber per Messenger kann der Schlüssel verloren gehen.</p>
     <button id="copyCodeBtn" type="button" class="btn">Backup-Code kopieren</button>
     <p class="klein">Für Messenger oder Notizen: Der Code ist reiner Text. Er enthält alle deine Ziele, lesbar für jeden, der ihn entschlüsselt.</p>
     <textarea id="codeInput" rows="2" aria-label="Backup-Code" placeholder="Backup-Code hier einfügen …" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
     <button id="applyCodeBtn" type="button" class="btn">Karte aus Code laden</button>
   </section>
-  <footer>Neujahrs-Bingo 2027 · komplett lokal, ohne Login</footer>
   <p id="speicherInfo" role="status"></p>
   <p id="sicherMini" class="is-hidden"></p>
 </main>
@@ -243,7 +240,9 @@ label{font-size:.82rem}
       'mehr', 'weniger', 'öfter', 'besser', 'irgendwann', 'vielleicht', 'versuchen', 'bisschen', 'mal'
     ];
     const ACTION_DONE_REGEX = /(bestehen|abschlie[ßs]en|besuchen|kaufen|lernen|kochen|bauen|laufen|wandern|lesen|malen|schreiben|sparen|schenken|erstellen|testen|machen|fahren)/i;
-    const DATE_REGEX = /(januar|februar|m[äa]rz|april|mai|juni|juli|august|september|oktober|november|dezember|q[1-4]|2027|\d{1,2}\.\d{1,2}\.)/i;
+    const DATE_WORD = /^(januar|februar|m(ä|ae)rz|april|mai|juni|juli|august|september|oktober|november|dezember|q[1-4]|2027|silvester|weihnachten|ostern|sommer|herbst|winter|frühling|frühjahr)$/;
+    const DATE_REGEX = /\d{1,2}\.\s?\d{1,2}\./;
+    const ZAHLWORT = /^(\d.*|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|jedes)$/;
 
     const STARTER_GOALS = [
       { text: '3 neue Wanderungen in den Bergen machen', metric: '3 Wanderungen', deadline: 'August 2027', a: true, r: true },
@@ -281,6 +280,7 @@ label{font-size:.82rem}
     let editingIndex = null;
     let toastTimer = null;
     let neuGestempelt = null;
+    let entfernt = null; // zuletzt entfernter Stempel
 
     /*************************************************************************
      * HELFER: TOAST & DATUM
@@ -369,17 +369,29 @@ label{font-size:.82rem}
     }
 
     function loadLocal() {
+      let raw = null;
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        applyLoadedState(parsed, false);
+        raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) applyLoadedState(JSON.parse(raw), false);
       } catch (e) {
         console.warn('Laden aus localStorage fehlgeschlagen:', e);
+        /* Unlesbaren Stand aufheben, bevor er ueberschrieben wird */
+        try { if (raw) localStorage.setItem(STORAGE_KEY + '_defekt', raw); } catch (_) { /* kein Speicher */ }
       }
     }
 
-    function applyLoadedState(parsed, announce = true) {
+    /* Jeder NFC-Scan oeffnet einen neuen Tab. Alte Tabs uebernehmen deshalb den neuesten Stand, statt ihn zu ueberschreiben. */
+    function abgleichen() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw || raw === JSON.stringify(state)) return;
+        state = normalisieren(JSON.parse(raw));
+        render();
+        sicherungsInfo();
+      } catch (e) { /* eigenen Stand behalten */ }
+    }
+
+    function normalisieren(parsed) {
       if (!parsed || !Array.isArray(parsed.tiles)) {
         throw new Error('Ungültiges Kartenformat.');
       }
@@ -396,11 +408,16 @@ label{font-size:.82rem}
           doneDate: String(src.doneDate || '')
         };
       });
-      state = { version: 1, gridSize, tiles };
+      return { version: 1, gridSize, tiles };
+    }
+
+    function applyLoadedState(parsed, announce = true) {
+      state = normalisieren(parsed);
       saveLocal();
       render();
-      if (announce) gesichert();
-      if (announce) showToast(`Bingo-Karte (${gridSize}×${gridSize}) erfolgreich geladen!`);
+      if (!announce) return;
+      gesichert();
+      showToast(`Bingo-Karte (${state.gridSize}×${state.gridSize}) erfolgreich geladen!`);
     }
 
     /*************************************************************************
@@ -413,7 +430,8 @@ label{font-size:.82rem}
       const deadline = (tile.deadline || '').trim();
 
       // S – Spezifisch
-      const foundVague = VAGUE_WORDS.filter(w => new RegExp(`\\b${w}\\b`, 'i').test(lower));
+      const woerter = lower.split(/[^a-zäöüß0-9]+/).filter(Boolean);
+      const foundVague = VAGUE_WORDS.filter(w => woerter.some((x, i) => x === w && !(w === 'mal' && ZAHLWORT.test(woerter[i - 1] || ''))));
       const sOk = text.length >= 12 && foundVague.length === 0;
       const sMsg = text.length < 12
         ? 'Mindestens 12 Zeichen für ein konkretes Ziel.'
@@ -436,7 +454,7 @@ label{font-size:.82rem}
       const rMsg = rOk ? 'Im Alltag 2027 machbar.' : 'Bitte „R – Realistisch“ bestätigen.';
 
       // T – Terminiert
-      const tOk = deadline.length > 0 || DATE_REGEX.test(text);
+      const tOk = deadline.length > 0 || DATE_REGEX.test(lower) || woerter.some(w => DATE_WORD.test(w));
       const tMsg = tOk
         ? `Terminiert (${deadline || 'im Text erkannt'}).`
         : 'Ziel-Monat / Zeitraum wählen oder im Text nennen.';
@@ -561,9 +579,18 @@ label{font-size:.82rem}
         return;
       }
       const prevBingos = analyzeBoard().completedLines.length;
+      const alt = tile.doneDate;
       tile.done = !tile.done;
-      tile.doneDate = tile.done ? formatShortDateDE() : '';
-      if (tile.done) neuGestempelt = idx;
+      if (tile.done) {
+        const zurueckgeholt = entfernt && entfernt.idx === idx && Date.now() - entfernt.zeit < 10000;
+        tile.doneDate = zurueckgeholt ? entfernt.datum : formatShortDateDE();
+        neuGestempelt = idx;
+        entfernt = null;
+      } else {
+        tile.doneDate = '';
+        entfernt = { idx, datum: alt, zeit: Date.now() };
+        showToast('Stempel entfernt. Versehen? Gleich nochmal antippen, dann kommt er mit Datum zurück.');
+      }
       saveLocal();
       render();
       const newBingos = analyzeBoard().completedLines.length;
@@ -725,6 +752,7 @@ label{font-size:.82rem}
       t.deadline = getSelectedDeadlineValue();
       t.a = goalAttractiveCheck.checked;
       t.r = goalRealisticCheck.checked;
+      if (!t.text) { t.done = false; t.doneDate = ''; }
       saveLocal();
       render();
       closeEditModal();
@@ -913,7 +941,7 @@ label{font-size:.82rem}
       }
       if (lines.length > maxLines) {
         lines.length = maxLines;
-        lines[maxLines - 1] = lines[maxLines - 1].slice(0, -2) + '…';
+        lines[maxLines - 1] = [...lines[maxLines - 1]].slice(0, -2).join('') + '…';
       }
       return lines;
     }
@@ -928,6 +956,7 @@ label{font-size:.82rem}
       ctx.closePath();
     }
 
+    let letzterDownload = '';
     function exportCardAsPng() {
       const size = state.gridSize;
       const { bingoTileSet, doneCount, total, completedLines } = analyzeBoard();
@@ -953,6 +982,7 @@ label{font-size:.82rem}
       bg.addColorStop(0, glow); bg.addColorStop(.6, nacht); bg.addColorStop(1, nacht);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 1080, 1920);
+      direkt = true;
       streuen(ctx, thema, 1080, 1920);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
@@ -990,7 +1020,7 @@ label{font-size:.82rem}
         ctx.textAlign = 'center';
         ctx.font = `bold ${schrift}px Georgia, serif`;
         const lines = wrapTextLines(ctx, tile.text.trim() || 'Freies Feld', cell - 28, tile.done ? 3 : 4);
-        const oben = tile.done ? y + 62 : y + cell / 2 - ((lines.length - 1) * schrift * 1.25) / 2 + 6;
+        const oben = tile.done ? y + (size === 3 ? 84 : 62) : y + cell / 2 - ((lines.length - 1) * schrift * 1.25) / 2 + 6;
         lines.forEach((ln, n) => text(ln, x + cell / 2, oben + n * schrift * 1.25, schrift, schriftfarbe, 'bold', cell - 20));
         if (tile.done) {
           ctx.save();
@@ -1006,11 +1036,12 @@ label{font-size:.82rem}
         if (tile.deadline && !tile.done) text(tile.deadline, x + cell / 2, y + cell - 14, 18, schriftfarbe, '', cell - 16);
       }
       boden(ctx, thema, 1080, 1920, 2.1, 99);
+      direkt = false;
       ctx.save();
       ctx.shadowColor = nacht; ctx.shadowBlur = 14;
       text(`Erledigt ${doneCount}/${total}  ·  Bingos ${completedLines.length}  ·  Stand ${formatShortDateDE()}`, 540, 1552, 36, a1);
-      text('Dieses Bild ist dein Schlüssel: als Datei aufbewahren,', 540, 1602, 25, '#fdf0cc', 'italic');
-      text('nicht per Messenger verschicken.', 540, 1636, 25, '#fdf0cc', 'italic');
+      ctx.globalAlpha = .75;
+      text('Enthält deinen Spielstand · als Datei aufbewahren', 540, 1598, 23, '#fdf0cc', 'italic');
       ctx.restore();
 
       canvas.toBlob(async blob => {
@@ -1030,7 +1061,9 @@ label{font-size:.82rem}
           document.body.appendChild(a);
           a.click();
           a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          /* Erst beim naechsten Export freigeben: Safari fragt vor dem Laden nach und braucht die Adresse dann noch */
+          if (letzterDownload) URL.revokeObjectURL(letzterDownload);
+          letzterDownload = url;
           gesichert();
           showToast('Download gestartet. Prüfe „Dateien › Downloads“.');
         } catch (err) {
@@ -1040,7 +1073,12 @@ label{font-size:.82rem}
       }, 'image/png');
     }
 
-    document.getElementById('exportPngBtn').addEventListener('click', exportCardAsPng);
+    document.getElementById('exportPngBtn').addEventListener('click', () => {
+      try { exportCardAsPng(); } catch (err) {
+        console.error(err);
+        showToast('Das Bild konnte nicht erstellt werden. Nimm solange den Backup-Code.');
+      } finally { direkt = false; }
+    });
 
     document.getElementById('importPngInput').addEventListener('change', async e => {
       const file = e.target.files && e.target.files[0];
@@ -1091,7 +1129,8 @@ label{font-size:.82rem}
         return;
       }
       try {
-        const jsonStr = decodeBase64Utf8(raw.replace(/\s+/g, ''));
+        const code = raw.replace(/[\s\u200b-\u200f\u2060\ufeff"'„“”»«]+/g, '');
+        const jsonStr = decodeBase64Utf8(code.slice(Math.max(0, code.indexOf('eyJ'))));
         ladenMitRueckfrage(JSON.parse(jsonStr));
       } catch (err) {
         console.error(err);
@@ -1099,9 +1138,6 @@ label{font-size:.82rem}
       }
     });
 
-    /*************************************************************************
-     * START
-     *************************************************************************/
     /*************************************************************************
      * SAISON-SZENEN
      * leiste() und boden() zeichnen in der App UND im Export-Bild,
@@ -1132,72 +1168,526 @@ label{font-size:.82rem}
     const sanft = v => 1 - Math.pow(1 - klemm(v), 3);
     const saat = n => () => (n = (n * 16807) % 2147483647) / 2147483647;
 
-    function oval(c, x, y, rx, ry, rot = 0) { c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, TAU); c.fill(); }
+    /* ---- Farbe und Licht (Licht kommt immer von links oben) ---- */
+    const misch = (a, b, v) => {
+      const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b);
+      return '#' + A.map((n, i) => Math.round(n + (B[i] - n) * v).toString(16).padStart(2, '0')).join('');
+    };
+    const heller = (f, v) => misch(f, '#ffffff', v), tiefer = (f, v) => misch(f, '#12061f', v);
+    const mitA = (f, a) => f + Math.round(klemm(a) * 255).toString(16).padStart(2, '0');
+    const stufen = (g, f) => { f.forEach((v, i) => g.addColorStop(i / (f.length - 1), v)); return g; };
+    const lin = (c, x0, y0, x1, y1, ...f) => stufen(c.createLinearGradient(x0, y0, x1, y1), f);
+    const rund = (c, x, y, r, ...f) => stufen(c.createRadialGradient(x, y, 0, x, y, r), f);
+    const plastik = (c, x, y, r, f) => stufen(c.createRadialGradient(x - r * .4, y - r * .45, r * .05, x, y, r * 1.15), [heller(f, .55), f, tiefer(f, .42)]);
 
-    function ei(c, x, y, h, farben, muster, rot) {
-      const w = h * .76;
-      c.save();
-      c.translate(x, y - h / 2); c.rotate(rot); c.translate(0, h / 2);
-      c.beginPath();
-      c.moveTo(0, -h);
-      c.bezierCurveTo(w * .34, -h, w * .5, -h * .58, w * .5, -h * .38);
-      c.bezierCurveTo(w * .5, -h * .12, w * .28, 0, 0, 0);
-      c.bezierCurveTo(-w * .28, 0, -w * .5, -h * .12, -w * .5, -h * .38);
-      c.bezierCurveTo(-w * .5, -h * .58, -w * .34, -h, 0, -h);
-      c.fillStyle = farben[0]; c.fill();
-      c.save(); c.clip();
-      c.fillStyle = c.strokeStyle = farben[1];
-      if (muster === 0) {
-        for (let r = 0; r < 5; r++) for (let k = -2; k <= 2; k++) oval(c, (k + (r % 2) / 2) * w * .27, -h * (.12 + r * .2), h * .05, h * .05);
-      } else if (muster === 1) {
-        c.lineWidth = h * .07; c.lineJoin = 'round';
-        for (const [p, f] of [[.62, farben[1]], [.4, farben[2]], [.2, farben[1]]]) {
-          c.strokeStyle = f; c.beginPath();
-          for (let k = -5; k <= 5; k++) c.lineTo(k * w * .12, -h * p + (k % 2 ? h * .05 : -h * .05));
-          c.stroke();
-        }
-      } else {
-        c.fillRect(-w, -h * .72, w * 2, h * .13); c.fillRect(-w, -h * .3, w * 2, h * .13);
-        c.fillStyle = farben[2]; c.fillRect(-w, -h * .53, w * 2, h * .16);
-      }
-      c.fillStyle = '#0000001f'; oval(c, w * .34, -h * .2, w * .3, h * .5, .3);
-      c.fillStyle = '#ffffff80'; oval(c, -w * .2, -h * .7, w * .08, h * .13, .4);
-      c.restore(); c.restore();
+    function oval(c, x, y, rx, ry, rot = 0) { c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, TAU); c.fill(); }
+    function schein(c, x, y, r, farbe, a) { c.fillStyle = rund(c, x, y, r, mitA(farbe, a), mitA(farbe, a * .32), mitA(farbe, 0)); oval(c, x, y, r, r); }
+    function glanz(c, x, y, r, farbe = '#ffffff') {
+      c.fillStyle = farbe; c.beginPath(); c.moveTo(x, y - r);
+      for (const [a, b] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) c.quadraticCurveTo(x, y, x + a * r, y + b * r);
+      c.fill();
     }
 
-    function tulpe(c, x, y, h, farbe, neigung, wuchs) {
-      if (wuchs <= .02) return;
-      const hoch = h * wuchs, tx = neigung * h, k = h * .36 * Math.min(1, .3 + wuchs * .7);
-      c.save(); c.translate(x, y); c.lineCap = 'round';
-      c.fillStyle = '#2f8f4e';
-      for (const d of [-1, 1]) {
-        c.beginPath(); c.moveTo(0, 0);
-        c.quadraticCurveTo(d * h * .24, -hoch * .2, d * h * .2 + tx * .4, -hoch * (d < 0 ? .62 : .5));
-        c.quadraticCurveTo(d * h * .04, -hoch * .28, 0, 0); c.fill();
-        c.fillStyle = '#43ad62';
+    /* ---- Zwischenspeicher: ruhende Teile nur einmal zeichnen. Der Export zeichnet direkt in voller Schaerfe. ---- */
+    let direkt = false;
+    const lager = new Map();
+    function fest(c, name, fn) {
+      if (direkt) { c.save(); fn(c); c.restore(); return; }
+      const W = c.canvas.width, H = c.canvas.height, key = `${name}|${W}|${H}`;
+      let b = lager.get(key);
+      if (!b) {
+        if (lager.size > 60) lager.clear();
+        b = document.createElement('canvas'); b.width = W; b.height = H;
+        const q = b.getContext('2d'); q.setTransform(c.getTransform()); fn(q); lager.set(key, b);
       }
-      c.strokeStyle = '#3f9f58'; c.lineWidth = Math.max(1.5, h * .05);
-      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(0, -hoch * .55, tx, -hoch * .78); c.stroke();
-      c.translate(tx, -hoch * .74); c.rotate(neigung * 1.6);
-      const blatt = (w, winkel) => {
-        c.save(); c.rotate(winkel); c.beginPath(); c.moveTo(0, 0);
-        c.bezierCurveTo(-w, -k * .1, -w * .95, -k * .7, 0, -k);
-        c.bezierCurveTo(w * .95, -k * .7, w, -k * .1, 0, 0); c.fill(); c.restore();
-      };
-      c.fillStyle = farbe; blatt(k * .42, -.36); blatt(k * .42, .36);
-      c.fillStyle = '#00000024'; blatt(k * .42, -.36); blatt(k * .42, .36);
-      c.fillStyle = farbe; blatt(k * .4, 0);
-      c.fillStyle = '#ffffff38'; blatt(k * .16, -.06);
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(b, 0, 0); c.restore();
+    }
+    /* Kleines Motiv in Einheitsgroesse (Radius 1) an (x,y) mit Groesse g */
+    function marke(c, name, x, y, g, rot, fn) {
+      c.save(); c.translate(x, y); if (rot) c.rotate(rot);
+      if (direkt) { c.scale(g, g); fn(c); } else {
+        let b = lager.get(name);
+        if (!b) {
+          b = document.createElement('canvas'); b.width = b.height = 144;
+          const q = b.getContext('2d'); q.translate(72, 72); q.scale(55, 55); fn(q); lager.set(name, b);
+        }
+        c.drawImage(b, -1.309 * g, -1.309 * g, 2.618 * g, 2.618 * g);
+      }
       c.restore();
     }
 
+    /* ---- Feuerwerk ---- */
+    /* u = 0..1 Lebenslauf: aufgehen, fallen, verloeschen */
+    function feuer(c, x, y, r, farben, u, art, nr) {
+      if (u <= 0 || u >= 1) return;
+      const z = saat(nr * 97 + 5), weide = art === 'weide', n = weide ? 54 : art === 'ring' ? 34 : 76, strahlen = [];
+      for (let i = 0; i < n; i++) {
+        const a = i / n * TAU + z() * .12, q = z() * 2 - 1;
+        const k = art === 'ring' ? .96 + z() * .05 : Math.sqrt(1 - q * q * .92) * (.86 + z() * .16);
+        strahlen.push([Math.cos(a) * k * r, Math.sin(a) * k * r]);
+      }
+      const fall = weide ? .62 : .22, e = v => 1 - Math.pow(1 - v, 3.2);
+      const v0 = Math.max(0, u - (weide ? .62 : art === 'ring' ? .16 : .4)), aus = u < .55 ? 1 : 1 - (u - .55) / .45, m = 8;
+      c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+      schein(c, x, y, r * 1.2, farben[1], .5 * aus * (1.1 - u));
+      for (let j = 0; j < m; j++) {
+        const va = v0 + (u - v0) * j / m, vb = v0 + (u - v0) * (j + 1) / m, ea = e(va), eb = e(vb), fa = r * fall * va * va, fb = r * fall * vb * vb;
+        c.globalAlpha = aus * (.06 + .8 * Math.pow((j + 1) / m, 1.6));
+        c.strokeStyle = misch(farben[1], farben[0], j / (m - 1)); c.lineWidth = r * (.012 + .018 * j / m);
+        c.beginPath();
+        for (const [px, py] of strahlen) { c.moveTo(x + px * ea, y + py * ea + fa); c.lineTo(x + px * eb, y + py * eb + fb); }
+        c.stroke();
+      }
+      const E = e(u), F = r * fall * u * u;
+      c.fillStyle = farben[0]; c.globalAlpha = aus * .3; c.beginPath();
+      for (const [px, py] of strahlen) { const X = x + px * E, Y = y + py * E + F; c.moveTo(X + r * .04, Y); c.arc(X, Y, r * .04, 0, TAU); }
+      c.fill();
+      c.fillStyle = heller(farben[0], .38); c.globalAlpha = aus; c.beginPath();
+      strahlen.forEach(([px, py], i) => { if (u > .6 && (i + Math.floor(u * 40)) % 3 === 0) return; const X = x + px * E, Y = y + py * E + F, q = r * (i % 4 ? .015 : .024); c.moveTo(X + q, Y); c.arc(X, Y, q, 0, TAU); });
+      c.fill(); c.restore();
+    }
+    const FEUERFARBEN = [['#ffc23d', '#ff6a00'], ['#ff4fa0', '#8a1fff'], ['#3fbcff', '#2347ff'], ['#6df26a', '#0f9d6b'], ['#ffd97a', '#f09010'], ['#ff6a4a', '#e01245']];
+
+    function sektglas(c, x, y, h, rot, t) {
+      c.save(); c.translate(x, y); c.rotate(rot);
+      const kelch = q => { c.beginPath(); c.moveTo(-h * .1 * q, -h); c.bezierCurveTo(-h * .15 * q, -h * .72, -h * .1 * q, -h * .46, 0, -h * .42); c.bezierCurveTo(h * .1 * q, -h * .46, h * .15 * q, -h * .72, h * .1 * q, -h); c.closePath(); };
+      c.strokeStyle = '#dcefff'; c.lineWidth = h * .025; c.beginPath(); c.moveTo(0, -h * .42); c.lineTo(0, -h * .03); c.stroke();
+      c.fillStyle = '#cfe6fbcc'; oval(c, 0, -h * .02, h * .13, h * .028);
+      c.fillStyle = '#ffffff2e'; kelch(1); c.fill();
+      c.save(); kelch(.84); c.clip();
+      c.fillStyle = lin(c, 0, -h * .86, 0, -h * .42, '#fff0a8', '#ffc63d', '#e8901a'); c.fillRect(-h, -h * .86, h * 2, h * .5);
+      c.fillStyle = '#fffbe6'; oval(c, 0, -h * .86, h * .13, h * .025);
+      c.fillStyle = '#ffffffcc';
+      for (let i = 0; i < 9; i++) { const v = (i * .37 + t * (.16 + i % 3 * .05)) % 1; oval(c, Math.sin(i * 2.4) * h * .055 * (.5 + v * .5), -h * (.47 + v * .37), h * .011, h * .011); }
+      c.restore();
+      c.strokeStyle = '#ffffff9c'; c.lineWidth = h * .014; kelch(1); c.stroke();
+      c.strokeStyle = '#ffffffb0'; c.lineWidth = h * .022; c.beginPath(); c.moveTo(-h * .085, -h * .92); c.quadraticCurveTo(-h * .11, -h * .72, -h * .075, -h * .58); c.stroke();
+      c.restore();
+    }
+    function kleeblatt(c, x, y, g, rot) {
+      c.save(); c.translate(x, y); c.rotate(rot); c.scale(g, g);
+      c.strokeStyle = '#2f8f45'; c.lineWidth = .16; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(.1, .8, .5, 1.35); c.stroke();
+      for (let i = 0; i < 4; i++) {
+        c.save(); c.rotate(i * TAU / 4 + TAU / 8);
+        c.fillStyle = lin(c, -.6, -1, .6, 0, '#a5ea7c', '#46b651', '#1f7f3b');
+        c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-.95, -.35, -.75, -1.25, 0, -.82); c.bezierCurveTo(.75, -1.25, .95, -.35, 0, 0); c.fill();
+        c.strokeStyle = '#d9ffc09a'; c.lineWidth = .06; c.beginPath(); c.moveTo(0, -.1); c.lineTo(0, -.7); c.stroke();
+        c.restore();
+      }
+      c.restore();
+    }
+    function schwein(c, x, y, h) {
+      c.save(); c.translate(x, y); c.scale(h, h);
+      const rosa = '#ff9fb4';
+      c.fillStyle = tiefer(rosa, .25); oval(c, -.2, -.05, .1, .07); oval(c, .2, -.05, .1, .07);
+      c.fillStyle = plastik(c, 0, -.3, .38, rosa); oval(c, 0, -.3, .37, .29);
+      for (const d of [-1, 1]) {
+        c.fillStyle = tiefer(rosa, .12); c.beginPath(); c.moveTo(d * .1, -.86); c.quadraticCurveTo(d * .3, -1.06, d * .4, -.98); c.quadraticCurveTo(d * .42, -.78, d * .28, -.68); c.fill();
+        c.fillStyle = '#ff7f9c'; c.beginPath(); c.moveTo(d * .18, -.86); c.quadraticCurveTo(d * .3, -.97, d * .36, -.93); c.quadraticCurveTo(d * .36, -.8, d * .28, -.74); c.fill();
+      }
+      c.fillStyle = plastik(c, 0, -.62, .33, rosa); oval(c, 0, -.62, .33, .29);
+      c.fillStyle = '#ff7f9c66'; oval(c, -.22, -.53, .07, .05); oval(c, .22, -.53, .07, .05);
+      c.fillStyle = plastik(c, 0, -.55, .15, '#ffb7c6'); oval(c, 0, -.55, .15, .11);
+      c.fillStyle = '#b9476a'; oval(c, -.05, -.55, .025, .038); oval(c, .05, -.55, .025, .038);
+      c.fillStyle = '#2b1524'; oval(c, -.13, -.71, .034, .044); oval(c, .13, -.71, .034, .044);
+      c.fillStyle = '#fff'; oval(c, -.142, -.725, .012, .015); oval(c, .118, -.725, .012, .015);
+      c.strokeStyle = '#b9476a'; c.lineWidth = .022; c.lineCap = 'round'; c.beginPath(); c.arc(0, -.47, .1, .5, Math.PI - .5); c.stroke();
+      c.restore();
+      kleeblatt(c, x + h * .3, y - h * .32, h * .17, .35);
+    }
+    /* Haeuserzeile mit erleuchteten Fenstern */
+    function stadt(c, w, h, s, nr, hoch, farbe, licht, kirche) {
+      const z = saat(nr);
+      let x = -6 * s;
+      while (x < w) {
+        const b = (15 + z() * 17) * s, H = hoch * s * (.55 + z() * .45), y = h - H, dach = z();
+        c.fillStyle = lin(c, 0, y - 10 * s, 0, h, heller(farbe, .1), farbe, tiefer(farbe, .35));
+        c.fillRect(x, y, b + .5, H + 2);
+        if (dach < .6) { c.beginPath(); c.moveTo(x - 1.5 * s, y); c.lineTo(x + b / 2, y - (6 + z() * 7) * s); c.lineTo(x + b + 1.5 * s, y); c.fill(); }
+        else c.fillRect(x + b * .6, y - 5 * s, 3 * s, 6 * s);
+        for (let fy = y + 4 * s; fy < h - 5 * s; fy += 6.4 * s) for (let fx = x + 3 * s; fx < x + b - 4 * s; fx += 5.6 * s) {
+          if (z() > licht) continue;
+          c.fillStyle = ['#ffd98a', '#ffc25c', '#fff0c4', '#ffb14a'][Math.floor(z() * 4)]; c.globalAlpha = .55 + z() * .45; c.fillRect(fx, fy, 2.4 * s, 3.2 * s); c.globalAlpha = 1;
+        }
+        x += b;
+      }
+      kirche.forEach(([u, H]) => {
+        const kx = w * u, ky = h - H * s, b = 9 * s;
+        c.fillStyle = lin(c, kx - b, 0, kx + b, 0, heller(farbe, .16), farbe, tiefer(farbe, .3)); c.fillRect(kx - b, ky, b * 2, H * s);
+        c.beginPath(); c.moveTo(kx - b * 1.15, ky + 1); c.quadraticCurveTo(kx - b * .3, ky - 10 * s, kx, ky - 36 * s); c.quadraticCurveTo(kx + b * .3, ky - 10 * s, kx + b * 1.15, ky + 1); c.fill();
+        c.strokeStyle = '#ffd98a'; c.lineWidth = 1 * s; c.beginPath(); c.moveTo(kx, ky - 41 * s); c.lineTo(kx, ky - 35 * s); c.moveTo(kx - 2 * s, ky - 39 * s); c.lineTo(kx + 2 * s, ky - 39 * s); c.stroke();
+        c.fillStyle = '#fff3cf'; oval(c, kx, ky + 9 * s, 4.2 * s, 4.2 * s);
+        c.strokeStyle = '#3a2a1a'; c.lineWidth = .8 * s; c.beginPath(); c.moveTo(kx, ky + 6 * s); c.lineTo(kx, ky + 9 * s); c.lineTo(kx - .7 * s, ky + 6.8 * s); c.stroke();
+        c.fillStyle = '#ffc25c'; c.fillRect(kx - 1.6 * s, ky + 20 * s, 3.2 * s, 7 * s);
+      });
+    }
+
+    /* ---- Ostern ---- */
+    function ei(c, x, y, h, f, muster, rot) {
+      const w = h * .76;
+      c.save(); c.translate(x, y - h / 2); c.rotate(rot); c.translate(0, h / 2);
+      c.beginPath(); c.moveTo(0, -h);
+      c.bezierCurveTo(w * .34, -h, w * .5, -h * .58, w * .5, -h * .38); c.bezierCurveTo(w * .5, -h * .12, w * .28, 0, 0, 0);
+      c.bezierCurveTo(-w * .28, 0, -w * .5, -h * .12, -w * .5, -h * .38); c.bezierCurveTo(-w * .5, -h * .58, -w * .34, -h, 0, -h);
+      c.fillStyle = f[0]; c.fill(); c.clip();
+      /* Baender folgen der Woelbung */
+      const band = (p, dick, farbe, zack = 0, n = 10) => {
+        c.fillStyle = farbe; c.beginPath();
+        const bogen = v => -h * p + h * .07 * (1 - v * v);
+        for (let i = 0; i <= n; i++) { const v = i / n * 2 - 1; c.lineTo(v * w * .52, bogen(v) - h * dick / 2 + (i % 2 ? zack : -zack) * h); }
+        for (let i = n; i >= 0; i--) { const v = i / n * 2 - 1; c.lineTo(v * w * .52, bogen(v) + h * dick / 2 + (i % 2 ? zack : -zack) * h); }
+        c.fill();
+      };
+      const reihe = (p, n, fn) => { for (let i = 0; i < n; i++) { const v = (i + .5) / n * 2 - 1; fn(v * w * .47, -h * p + h * .07 * (1 - v * v), Math.sqrt(1 - v * v * .7)); } };
+      if (muster === 0) [.84, .66, .48, .3, .13].forEach((p, r) => { c.fillStyle = r % 2 ? f[1] : f[2]; reihe(p, r % 2 ? 4 : 5, (px, py, k) => oval(c, px, py, h * .048 * k, h * .048)); });
+      else if (muster === 1) { band(.72, .05, f[2]); band(.56, .075, f[1], .045, 14); band(.38, .075, f[2], .045, 14); band(.2, .05, f[1]); }
+      else if (muster === 2) { band(.74, .09, f[1]); band(.5, .17, f[2]); band(.25, .09, f[1]); c.fillStyle = f[0]; reihe(.5, 5, (px, py, k) => oval(c, px, py, h * .042 * k, h * .042)); }
+      else { band(.8, .035, f[2]); band(.17, .035, f[2]); [.6, .36].forEach((p, r) => reihe(p, r ? 3 : 3, (px, py, k) => { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; c.fillStyle = r ? f[2] : f[1]; oval(c, px + Math.cos(a) * h * .05 * k, py + Math.sin(a) * h * .05, h * .034 * k, h * .034); } c.fillStyle = r ? f[1] : f[2]; oval(c, px, py, h * .026 * k, h * .026); })); }
+      c.fillStyle = stufen(c.createRadialGradient(-w * .2, -h * .68, h * .05, 0, -h * .42, h * .62), ['#ffffff66', '#ffffff00', '#2a0f4a22', '#2a0f4a88']); c.fillRect(-w, -h * 1.1, w * 2, h * 1.2);
+      c.fillStyle = '#ffffffb8'; oval(c, -w * .21, -h * .7, w * .065, h * .105, .42); c.fillStyle = '#ffffff80'; oval(c, -w * .29, -h * .53, w * .03, h * .035, .3);
+      c.restore();
+    }
+    function hase(c, x, y, h, t, fell = '#e9d3bd') {
+      const zuck = Math.pow(Math.max(0, Math.sin(t * 1.1)), 14) * .16;
+      c.save(); c.translate(x, y); c.scale(h, h);
+      for (const d of [-1, 1]) {
+        c.save(); c.translate(d * .085, -.55); c.rotate(d * (.14 + (d > 0 ? zuck : 0)));
+        c.fillStyle = lin(c, -.08, -.4, .08, 0, heller(fell, .35), fell, tiefer(fell, .18)); oval(c, 0, -.22, .072, .235);
+        c.fillStyle = lin(c, 0, -.4, 0, 0, '#ffc2cf', '#ee8fa6'); oval(c, 0, -.2, .036, .18); c.restore();
+      }
+      c.fillStyle = plastik(c, 0, -.17, .27, fell); oval(c, 0, -.17, .25, .19);
+      c.fillStyle = '#fff8f0'; oval(c, 0, -.13, .14, .13);
+      c.fillStyle = plastik(c, 0, -.44, .21, fell); oval(c, 0, -.44, .205, .175);
+      c.fillStyle = '#ff9fb055'; oval(c, -.13, -.4, .04, .028); oval(c, .13, -.4, .04, .028);
+      c.fillStyle = '#fffaf4'; oval(c, -.035, -.385, .052, .043); oval(c, .035, -.385, .052, .043);
+      c.fillStyle = '#fff'; c.fillRect(-.018, -.36, .036, .04);
+      c.fillStyle = '#ef7f98'; c.beginPath(); c.moveTo(-.028, -.43); c.quadraticCurveTo(0, -.445, .028, -.43); c.quadraticCurveTo(.012, -.4, 0, -.398); c.quadraticCurveTo(-.012, -.4, -.028, -.43); c.fill();
+      c.fillStyle = '#2b1a24'; oval(c, -.085, -.475, .024, .032); oval(c, .085, -.475, .024, .032);
+      c.fillStyle = '#fff'; oval(c, -.092, -.486, .009, .011); oval(c, .078, -.486, .009, .011);
+      c.strokeStyle = '#7a5a4a88'; c.lineWidth = .006; c.beginPath();
+      for (const d of [-1, 1]) for (const k of [-.02, .005, .03]) { c.moveTo(d * .08, -.385 + k * .4); c.lineTo(d * .22, -.39 + k * 1.4); } c.stroke();
+      c.fillStyle = heller(fell, .3); oval(c, -.1, -.2, .055, .04, -.4); oval(c, .1, -.2, .055, .04, .4);
+      c.restore();
+    }
+    function kueken(c, x, y, h, t) {
+      c.save(); c.translate(x, y); c.scale(h, h);
+      const kopf = Math.sin(t * 1.7) * .03;
+      c.save(); c.translate(0, -.5); c.rotate(kopf);
+      c.strokeStyle = '#f2b51d'; c.lineWidth = .035; c.lineCap = 'round'; c.beginPath(); for (const a of [-.4, 0, .4]) { c.moveTo(0, -.38); c.lineTo(a * .2, -.5); } c.stroke();
+      c.fillStyle = plastik(c, 0, -.05, .4, '#ffd84a'); oval(c, 0, -.05, .36, .35);
+      c.fillStyle = '#ff9a7044'; oval(c, -.22, .02, .07, .05); oval(c, .22, .02, .07, .05);
+      c.fillStyle = '#ff8d2e'; c.beginPath(); c.moveTo(-.09, -.02); c.quadraticCurveTo(0, -.1, .09, -.02); c.quadraticCurveTo(0, .11, -.09, -.02); c.fill();
+      c.strokeStyle = '#c95f12'; c.lineWidth = .014; c.beginPath(); c.moveTo(-.085, -.018); c.quadraticCurveTo(0, .02, .085, -.018); c.stroke();
+      c.fillStyle = '#2b1a14'; oval(c, -.14, -.12, .042, .054); oval(c, .14, -.12, .042, .054);
+      c.fillStyle = '#fff'; oval(c, -.155, -.14, .016, .018); oval(c, .125, -.14, .016, .018);
+      c.restore();
+      c.beginPath(); c.moveTo(-.4, -.36); for (let i = 1; i <= 8; i++) c.lineTo(-.4 + i * .1, -.36 + (i % 2 ? -.1 : .02)); c.bezierCurveTo(.4, -.1, .22, 0, 0, 0); c.bezierCurveTo(-.22, 0, -.4, -.1, -.4, -.36);
+      c.fillStyle = lin(c, -.4, -.4, .4, 0, '#ffffff', '#f1ecff', '#a99bd0'); c.fill();
+      c.fillStyle = '#8ec9ffaa'; oval(c, -.18, -.18, .045, .045); oval(c, .05, -.12, .04, .04); oval(c, .2, -.24, .045, .045); oval(c, 0, -.27, .035, .035);
+      c.restore();
+    }
+
+    /* ---- Fruehling ---- */
+    function gras(c, x0, x1, kante, s, z, hoehe, tief, licht) {
+      [tief, misch(tief, licht, .5), licht].forEach((farbe, n) => {
+        c.fillStyle = farbe; c.beginPath();
+        for (let x = x0; x < x1; x += (2.2 + z() * 1.7) * s) {
+          const y = kante(x) + 2.5 * s, h = hoehe * s * (1.15 - n * .2) * (.45 + z() * .75), nei = (z() - .5) * h * .8, b = (.8 + z() * .6) * s;
+          c.moveTo(x - b, y); c.quadraticCurveTo(x - b * .3 + nei * .15, y - h * .6, x + nei, y - h); c.quadraticCurveTo(x + b + nei * .15, y - h * .55, x + b, y);
+        }
+        c.fill();
+      });
+    }
+    function tulpenkopf(c, f) {
+      const blatt = (w, rot, x, farbe) => {
+        c.save(); c.translate(x, .5); c.rotate(rot); c.beginPath(); c.moveTo(0, 0);
+        c.bezierCurveTo(-w * 1.5, -.05, -w * 1.25, -.85, 0, -1.2); c.bezierCurveTo(w * 1.25, -.85, w * 1.5, -.05, 0, 0); c.fillStyle = farbe; c.fill(); c.restore();
+      };
+      blatt(.34, -.06, -.02, tiefer(f, .38)); blatt(.34, .1, .02, tiefer(f, .3));
+      blatt(.4, -.3, 0, lin(c, -.4, -1.1, .3, 0, heller(f, .3), f, tiefer(f, .22)));
+      blatt(.4, .3, 0, lin(c, -.3, -1.1, .4, 0, f, tiefer(f, .1), tiefer(f, .34)));
+      blatt(.38, 0, 0, lin(c, -.3, -1.1, .2, 0, heller(f, .5), f, tiefer(f, .18)));
+      c.strokeStyle = '#ffffff50'; c.lineWidth = .028; c.lineCap = 'round'; c.beginPath();
+      for (const d of [-1, 0, 1]) { c.moveTo(d * .05, .3); c.quadraticCurveTo(d * .2, -.15, d * .07, -.5); } c.stroke();
+    }
+    function blatthalm(c, h, d, hoch, tx, farbe, licht) {
+      const sx = d * h * .24 + tx * .4;
+      c.fillStyle = farbe; c.beginPath(); c.moveTo(-h * .02 * d, 0); c.bezierCurveTo(d * h * .16, -hoch * .1, d * h * .17, -hoch * .4, sx, -hoch * (d < 0 ? .66 : .54)); c.bezierCurveTo(d * h * .02, -hoch * .42, -d * h * .03, -hoch * .15, -h * .02 * d, 0); c.fill();
+      c.strokeStyle = licht; c.lineWidth = h * .012; c.beginPath(); c.moveTo(0, -hoch * .03); c.bezierCurveTo(d * h * .08, -hoch * .15, d * h * .11, -hoch * .38, sx * .94, -hoch * (d < 0 ? .6 : .49)); c.stroke();
+    }
+    function blume(c, x, y, h, farbe, neigung, wuchs, art = 'tulpe') {
+      if (wuchs <= .02) return;
+      const hoch = h * wuchs, tx = neigung * h, g = h * (art === 'tulpe' ? .235 : .25) * Math.min(1, .3 + wuchs * .7);
+      c.save(); c.translate(x, y); c.lineCap = 'round';
+      blatthalm(c, h, -1, hoch, tx, '#2b8a50', '#7ed08a88'); 
+      c.strokeStyle = '#2f8a4c'; c.lineWidth = Math.max(1.4, h * .046); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(0, -hoch * .55, tx, -hoch * .78); c.stroke();
+      c.strokeStyle = '#8fdc8f'; c.lineWidth = Math.max(.5, h * .014); c.beginPath(); c.moveTo(-h * .01, 0); c.quadraticCurveTo(-h * .01, -hoch * .55, tx - h * .01, -hoch * .78); c.stroke();
+      blatthalm(c, h, 1, hoch, tx, '#3fa862', '#b4f0a888');
+      if (art === 'tulpe') marke(c, 'tulpe' + farbe, tx, -hoch * .76 - g * .45, g, neigung * 1.6, q => tulpenkopf(q, farbe));
+      else marke(c, 'narzisse', tx, -hoch * .82, g, neigung * 1.6, narzisse);
+      c.restore();
+    }
+    function narzisse(c) {
+      for (let i = 0; i < 6; i++) {
+        c.save(); c.rotate(i * TAU / 6 + .2); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-.55, -.3, -.42, -.9, 0, -1.08); c.bezierCurveTo(.42, -.9, .55, -.3, 0, 0);
+        c.fillStyle = lin(c, 0, -1, 0, 0, '#fffbd6', '#ffe45c', '#f2b81f'); c.fill(); c.strokeStyle = '#e0a51766'; c.lineWidth = .03; c.beginPath(); c.moveTo(0, -.25); c.lineTo(0, -.85); c.stroke(); c.restore();
+      }
+      c.fillStyle = '#d9720f'; for (let i = 0; i < 10; i++) oval(c, Math.cos(i / 10 * TAU) * .33, Math.sin(i / 10 * TAU) * .33, .13, .13);
+      c.fillStyle = rund(c, 0, 0, .42, '#a84708', '#e87c13', '#ffae2e'); oval(c, 0, 0, .37, .37);
+      c.fillStyle = '#ffe07a'; for (let i = 0; i < 3; i++) oval(c, Math.cos(i * 2.1) * .1, Math.sin(i * 2.1) * .1, .05, .05);
+    }
+    function margerite(c) {
+      for (let i = 0; i < 13; i++) { c.save(); c.rotate(i / 13 * TAU); c.fillStyle = lin(c, 0, -1, 0, 0, '#ffffff', '#ffffff', '#cfd6ec'); oval(c, 0, -.64, .19, .38); c.restore(); }
+      c.fillStyle = plastik(c, 0, 0, .33, '#ffc62e'); oval(c, 0, 0, .32, .32);
+      c.fillStyle = '#d98a0f99'; for (let i = 0; i < 9; i++) oval(c, Math.cos(i * 2.4) * .2 * Math.sqrt(i / 9), Math.sin(i * 2.4) * .2 * Math.sqrt(i / 9), .03, .03);
+    }
+    function schmetterling(c, x, y, g, farbe, t, rot = 0) {
+      const auf = .35 + .65 * Math.abs(Math.sin(t * 5 + x * .01));
+      c.save(); c.translate(x, y); c.rotate(rot); c.scale(g, g);
+      for (const d of [-1, 1]) {
+        c.save(); c.scale(d * auf, 1);
+        c.fillStyle = lin(c, 0, -.9, .9, .3, heller(farbe, .5), farbe, tiefer(farbe, .3));
+        c.beginPath(); c.moveTo(0, -.1); c.bezierCurveTo(.2, -1, 1.15, -1.1, 1.05, -.45); c.bezierCurveTo(1, -.05, .4, .05, 0, .02); c.fill();
+        c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(.5, 0, .95, .25, .72, .7); c.bezierCurveTo(.5, 1, .1, .6, 0, .15); c.fill();
+        c.fillStyle = '#ffffffb0'; oval(c, .74, -.55, .13, .16, .5); oval(c, .5, .42, .1, .12); c.fillStyle = tiefer(farbe, .5); oval(c, .74, -.55, .06, .07);
+        c.restore();
+      }
+      c.fillStyle = '#3a2430'; oval(c, 0, 0, .07, .42);
+      c.strokeStyle = '#3a2430'; c.lineWidth = .045; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -.38); c.quadraticCurveTo(-.08, -.65, -.28, -.75); c.moveTo(0, -.38); c.quadraticCurveTo(.08, -.65, .28, -.75); c.stroke();
+      c.restore();
+    }
+    function biene(c, x, y, g, t, dir = 1) {
+      c.save(); c.translate(x, y); c.scale(g * dir, g); c.rotate(-.12);
+      const fl = Math.sin(t * 38) * .22;
+      c.fillStyle = '#e4f4ffc4'; c.strokeStyle = '#8fb8d888'; c.lineWidth = .04;
+      for (const a of [-.35, .25]) { c.save(); c.translate(-.02, -.4); c.rotate(a + fl); c.beginPath(); c.ellipse(0, -.46, .24, .48, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); }
+      c.save(); c.beginPath(); c.ellipse(-.08, 0, .72, .47, 0, 0, TAU); c.fillStyle = plastik(c, -.08, 0, .7, '#ffc226'); c.fill(); c.clip();
+      c.fillStyle = '#3a2113'; for (const b of [-.62, -.26, .1]) { c.beginPath(); c.ellipse(b, 0, .1, .55, 0, 0, TAU); c.fill(); } c.restore();
+      c.fillStyle = plastik(c, .62, -.04, .32, '#4a2d1b'); oval(c, .62, -.04, .3, .3);
+      c.fillStyle = '#fff'; oval(c, .72, -.1, .085, .1); c.fillStyle = '#1d0f08'; oval(c, .745, -.09, .045, .06);
+      c.strokeStyle = '#3a2113'; c.lineWidth = .05; c.lineCap = 'round'; c.beginPath(); c.moveTo(.64, -.3); c.quadraticCurveTo(.68, -.55, .88, -.6); c.moveTo(.76, -.25); c.quadraticCurveTo(.86, -.42, 1.04, -.4); c.stroke();
+      c.restore();
+    }
+    function bluetenblatt(c, f) {
+      c.fillStyle = lin(c, 0, -1, 0, 1, heller(f, .6), f, tiefer(f, .15)); c.beginPath(); c.moveTo(0, 1); c.bezierCurveTo(-.9, .4, -.75, -.8, -.18, -.95); c.quadraticCurveTo(0, -.7, .18, -.95); c.bezierCurveTo(.75, -.8, .9, .4, 0, 1); c.fill();
+    }
+
+    /* ---- Herbst ---- */
+    const AHORN = [[0, -1], [.11, -.74], [.31, -.82], [.25, -.42], [.36, -.36], [.5, -.56], [.6, -.44], [.92, -.5], [.8, -.25], [.98, -.1], [.52, .2], [.56, .38], [.1, .3]];
+    function blattform(c, art) {
+      c.beginPath();
+      if (art === 0) {
+        const punkte = [...AHORN, ...[...AHORN].reverse().map(([a, b]) => [-a, b])];
+        punkte.forEach(([a, b], i) => { if (!i) return c.moveTo(a, b); const [q, r] = punkte[i - 1]; c.quadraticCurveTo((a + q) / 2 * .93, (b + r) / 2 * .95, a, b); });
+      } else if (art === 1) {
+        const rand = v => (.1 + .42 * Math.pow(Math.sin(Math.PI * (.08 + v * .86)), .8)) * (1 + .3 * Math.sin(v * 21 - .6));
+        for (let i = 0; i <= 40; i++) c.lineTo(rand(i / 40), -1 + i / 40 * 1.55);
+        for (let i = 40; i >= 0; i--) c.lineTo(-rand(i / 40), -1 + i / 40 * 1.55);
+      } else { c.moveTo(0, -1); c.bezierCurveTo(.72, -.55, .66, .3, 0, .56); c.bezierCurveTo(-.66, .3, -.72, -.55, 0, -1); }
+      c.closePath();
+    }
+    function laubbild(c, farbe, art) {
+      c.save(); c.shadowColor = '#00000070'; c.shadowBlur = 5; c.shadowOffsetY = 2; c.fillStyle = tiefer(farbe, .3); blattform(c, art); c.fill(); c.restore();
+      c.save(); blattform(c, art); c.fillStyle = lin(c, -.6, -.9, .6, .5, heller(misch(farbe, '#ffd45c', .35), .15), farbe, tiefer(farbe, .28)); c.fill(); c.clip();
+      c.fillStyle = '#2b000024'; c.fillRect(0, -1.2, 1.2, 2); c.restore();
+      c.strokeStyle = mitA(heller(misch(farbe, '#ffd45c', .5), .3), .75); c.lineCap = 'round'; c.lineWidth = .045; c.beginPath(); c.moveTo(0, -.82); c.lineTo(0, .5); c.stroke();
+      c.lineWidth = .028; c.beginPath();
+      if (art === 0) for (const d of [-1, 1]) { c.moveTo(0, .24); c.lineTo(d * .78, -.12); c.moveTo(0, .1); c.lineTo(d * .5, -.42); c.moveTo(0, -.3); c.lineTo(d * .2, -.6); c.moveTo(d * .4, .06); c.lineTo(d * .7, -.36); }
+      else for (const v of [-.55, -.25, .05, .3]) for (const d of [-1, 1]) { c.moveTo(0, v + .1); c.quadraticCurveTo(d * .18, v, d * .34, v - .14); }
+      c.stroke();
+      c.strokeStyle = tiefer(farbe, .45); c.lineWidth = .06; c.beginPath(); c.moveTo(0, .4); c.quadraticCurveTo(.02, .75, .14, 1); c.stroke();
+    }
+    function laub(c, x, y, g, rot, farbe, art) { marke(c, `laub${farbe}${art}`, x, y, g, rot, q => laubbild(q, farbe, art)); }
+    function kuerbis(c, x, y, h) {
+      c.save(); c.translate(x, y); c.scale(h, h);
+      c.fillStyle = '#00000040'; oval(c, .02, 0, .58, .07);
+      for (const i of [-2, 2, -1, 1, 0]) {
+        const px = i * .19, rx = .27 - Math.abs(i) * .025, ry = .385 - Math.abs(i) * .025;
+        c.fillStyle = stufen(c.createRadialGradient(px - .09, -.55, .02, px, -.38, .46), ['#ffd27a', '#ff9a2e', '#e2661a', '#97340e']); oval(c, px, -.38, rx, ry);
+      }
+      c.strokeStyle = '#8a2f0c55'; c.lineWidth = .02; for (const i of [-.28, -.1, .1, .28]) { c.beginPath(); c.moveTo(i * .5, -.74); c.quadraticCurveTo(i * 1.6, -.38, i * .7, -.02); c.stroke(); }
+      c.fillStyle = lin(c, -.1, 0, .12, 0, '#8fb04a', '#5d7d2c', '#35501a'); c.beginPath(); c.moveTo(-.09, -.72); c.quadraticCurveTo(-.03, -.86, -.1, -.99); c.lineTo(.05, -1.03); c.quadraticCurveTo(.05, -.86, .11, -.72); c.quadraticCurveTo(0, -.67, -.09, -.72); c.fill();
+      c.strokeStyle = '#6f8f35'; c.lineWidth = .028; c.lineCap = 'round'; c.beginPath(); c.moveTo(.08, -.76); c.bezierCurveTo(.3, -.98, .42, -.8, .34, -.74); c.bezierCurveTo(.26, -.7, .3, -.86, .46, -.8); c.stroke();
+      c.fillStyle = '#ffffff4a'; oval(c, -.17, -.58, .05, .11, .35);
+      c.restore();
+    }
+    function pilz(c, x, y, h, rot = 0) {
+      c.save(); c.translate(x, y); c.rotate(rot); c.scale(h, h);
+      c.fillStyle = lin(c, -.14, 0, .16, 0, '#fffaf0', '#f3e4cc', '#b99a78'); c.beginPath(); c.moveTo(-.15, 0); c.quadraticCurveTo(-.08, -.3, -.1, -.6); c.lineTo(.1, -.6); c.quadraticCurveTo(.09, -.3, .16, 0); c.quadraticCurveTo(0, .05, -.15, 0); c.fill();
+      c.fillStyle = '#efe0c8'; c.beginPath(); c.moveTo(-.15, -.42); c.quadraticCurveTo(0, -.3, .15, -.42); c.lineTo(.1, -.5); c.lineTo(-.1, -.5); c.fill();
+      c.fillStyle = '#d8b996'; oval(c, 0, -.57, .36, .07);
+      c.beginPath(); c.moveTo(-.44, -.56); c.bezierCurveTo(-.4, -1.12, .4, -1.12, .44, -.56); c.quadraticCurveTo(0, -.44, -.44, -.56);
+      c.fillStyle = stufen(c.createRadialGradient(-.15, -.88, .02, 0, -.65, .5), ['#ff9a7a', '#e8372a', '#9c1420']); c.fill();
+      c.fillStyle = '#fff8ee'; oval(c, -.2, -.74, .065, .05, -.5); oval(c, .05, -.88, .07, .05); oval(c, .23, -.7, .055, .05, .5); oval(c, .02, -.66, .05, .038); oval(c, -.33, -.61, .04, .03); oval(c, .35, -.6, .035, .025);
+      c.restore();
+    }
+    function eichel(c, x, y, g, rot) {
+      c.save(); c.translate(x, y); c.rotate(rot); c.scale(g, g);
+      c.fillStyle = plastik(c, 0, .25, .6, '#c98235'); c.beginPath(); c.moveTo(-.48, -.1); c.bezierCurveTo(-.5, .6, -.12, .85, 0, 1.02); c.bezierCurveTo(.12, .85, .5, .6, .48, -.1); c.fill();
+      c.fillStyle = plastik(c, 0, -.25, .6, '#7a4d26'); c.beginPath(); c.moveTo(-.6, -.05); c.bezierCurveTo(-.6, -.75, .6, -.75, .6, -.05); c.quadraticCurveTo(0, .12, -.6, -.05); c.fill();
+      c.strokeStyle = '#4a2a12'; c.lineWidth = .12; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -.55); c.lineTo(.08, -.85); c.stroke(); c.restore();
+    }
+    function igel(c, x, y, h, dir) {
+      const z = saat(41);
+      c.save(); c.translate(x, y); c.scale(h * dir, h);
+      c.fillStyle = '#00000045'; oval(c, .05, 0, .85, .08);
+      c.fillStyle = '#6d4a33'; for (const a of [-.4, -.1, .32, .55]) oval(c, a, -.03, .09, .06);
+      c.fillStyle = lin(c, -.7, -.9, .5, 0, '#8a6244', '#5e3f2b', '#36221a'); c.beginPath(); c.moveTo(-.78, -.06); c.bezierCurveTo(-.85, -.75, -.2, -.98, .2, -.78); c.bezierCurveTo(.5, -.62, .55, -.3, .5, -.05); c.closePath(); c.fill();
+      c.lineCap = 'round';
+      for (const [farbe, n, d] of [['#2e1c12', 120, .04], ['#7d583b', 110, .026], ['#c99f72', 80, .017]]) {
+        c.strokeStyle = farbe; c.lineWidth = d; c.beginPath();
+        for (let i = 0; i < n; i++) { const a = Math.PI * (1.02 + z() * .82), q = .25 + z() * .75, px = -.12 + Math.cos(a) * .6 * q, py = -.12 + Math.sin(a) * .7 * q; c.moveTo(px, py); c.lineTo(px + Math.cos(a - .28) * .2, py + Math.sin(a - .28) * .2); }
+        c.stroke();
+      }
+      c.fillStyle = stufen(c.createRadialGradient(.5, -.4, .02, .52, -.26, .42), ['#ffe9cf', '#eac49b', '#b98a62']); c.beginPath(); c.moveTo(.3, -.55); c.bezierCurveTo(.55, -.62, .75, -.38, 1, -.27); c.bezierCurveTo(1.04, -.2, .98, -.16, .9, -.15); c.bezierCurveTo(.7, -.02, .45, .0, .3, -.05); c.quadraticCurveTo(.2, -.3, .3, -.55); c.fill();
+      c.fillStyle = '#c99570'; oval(c, .36, -.5, .1, .11); c.fillStyle = '#e9b795'; oval(c, .37, -.49, .055, .065);
+      c.fillStyle = '#21130d'; oval(c, 1, -.25, .062, .055); oval(c, .66, -.35, .045, .055); c.fillStyle = '#fff'; oval(c, .645, -.37, .015, .017); oval(c, .985, -.268, .016, .012);
+      c.strokeStyle = '#7a4a33'; c.lineWidth = .02; c.beginPath(); c.arc(.8, -.22, .1, .5, 1.9); c.stroke();
+      c.fillStyle = '#ff8f7055'; oval(c, .62, -.22, .06, .04);
+      c.restore();
+    }
+
+    /* ---- Winter und Weihnachten ---- */
+    /* Etage i der Tanne: halbe Breite, Unterkante, Spitze */
+    const etage = (y, h, i, n) => { const v = i / (n - 1); return { b: h * (.35 - .255 * v), u: y - h * (.1 + .64 * v), o: y - h * (.42 + .58 * v), k: 9 - i }; };
+    function tanne(c, x, y, h, nr, schnee = 1, gruen = ['#4f9f8c', '#1f6158', '#0c3337']) {
+      const z = saat(nr * 31 + 7), n = 6;
+      c.fillStyle = lin(c, x - h * .04, 0, x + h * .04, 0, '#8a5f40', '#4b2f20'); c.fillRect(x - h * .035, y - h * .14, h * .07, h * .14);
+      for (let i = 0; i < n; i++) {
+        const { b, u, o, k } = etage(y, h, i, n), pfad = () => {
+          c.beginPath(); c.moveTo(x, o); c.quadraticCurveTo(x + b * .34, u - (u - o) * .3, x + b, u);
+          for (let j = 1; j <= k; j++) { const p = 1 - 2 * j / k, m = 1 - 2 * (j - .5) / k; c.quadraticCurveTo(x + b * m, u + h * (.028 + .035 * (1 - m * m)), x + b * p, u + h * .022 * (1 - p * p) - (j < k ? h * .006 : 0)); }
+          c.quadraticCurveTo(x - b * .34, u - (u - o) * .3, x, o);
+        };
+        pfad(); c.fillStyle = lin(c, x - b, o, x + b * .8, u + h * .04, gruen[0], gruen[1], gruen[2]); c.fill();
+        /* Schatten der Etage darueber */
+        pfad(); c.fillStyle = lin(c, 0, o, 0, u, '#02161c00', '#02161c99', '#02161c30', '#02161c00'); c.fill();
+        c.strokeStyle = mitA(heller(gruen[0], .25), .4); c.lineWidth = h * .006; c.lineCap = 'round'; c.beginPath();
+        for (let j = 0; j < k * 2; j++) { const p = z() * 1.7 - .95; c.moveTo(x + b * p * .75, u - h * .045); c.lineTo(x + b * p * .86, u + h * .012); } c.stroke();
+        if (schnee) for (let j = 0; j < k; j++) {
+          const p = 1 - 2 * (j + .5) / k, px = x + b * p * .93, py = u + h * .016 * (1 - p * p) - h * .012, g = b / k * (1 + z() * .35) * schnee;
+          if (z() < .1) continue;
+          c.fillStyle = '#9fc4e0'; oval(c, px, py + h * .008, g, h * .021); c.fillStyle = lin(c, px - g, py - h * .02, px + g, py + h * .02, '#ffffff', '#ffffff', '#d5e8f6'); oval(c, px, py, g * .96, h * .02);
+        }
+      }
+      if (schnee) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x, y - h * 1.01); c.quadraticCurveTo(x + h * .02, y - h * .93, x + h * .036, y - h * .885); c.quadraticCurveTo(x, y - h * .865, x - h * .036, y - h * .885); c.quadraticCurveTo(x - h * .02, y - h * .93, x, y - h * 1.01); c.fill(); }
+    }
+    function schneemann(c, x, y, h) {
+      const ball = (py, r) => { c.fillStyle = stufen(c.createRadialGradient(-r * .4, py - r * .45, r * .05, 0, py, r * 1.12), ['#ffffff', '#f4faff', '#c9e0f2', '#86acd0']); oval(c, 0, py, r, r * .96); };
+      c.save(); c.translate(x, y); c.scale(h, h);
+      c.fillStyle = '#5b86ad55'; oval(c, .08, 0, .34, .05);
+      c.strokeStyle = '#6b4630'; c.lineWidth = .025; c.lineCap = 'round'; c.beginPath(); c.moveTo(-.13, -.52); c.quadraticCurveTo(-.28, -.56, -.38, -.7); c.moveTo(-.32, -.62); c.lineTo(-.42, -.6); c.moveTo(.13, -.52); c.quadraticCurveTo(.28, -.52, .4, -.62); c.moveTo(.33, -.57); c.lineTo(.42, -.52); c.stroke();
+      ball(-.21, .235); ball(-.51, .175); ball(-.75, .135);
+      c.fillStyle = '#26222e'; for (const p of [-.57, -.5, -.43]) oval(c, 0, p, .018, .018);
+      oval(c, -.048, -.785, .018, .021); oval(c, .048, -.785, .018, .021); for (let i = 0; i < 5; i++) oval(c, (i - 2) * .026, -.685 - Math.abs(i - 2) * .009, .0085, .0085);
+      c.fillStyle = '#ff9b9b66'; oval(c, -.085, -.725, .024, .017); oval(c, .085, -.725, .024, .017);
+      c.fillStyle = lin(c, 0, -.76, .02, -.71, '#ffb05c', '#e8641a'); c.beginPath(); c.moveTo(-.005, -.76); c.quadraticCurveTo(.1, -.745, .17, -.715); c.quadraticCurveTo(.08, -.71, -.005, -.72); c.fill();
+      c.fillStyle = lin(c, -.14, 0, .14, 0, '#ff6a55', '#d8322b', '#8f1522'); c.beginPath(); c.moveTo(-.135, -.66); c.quadraticCurveTo(0, -.59, .135, -.66); c.lineTo(.145, -.605); c.quadraticCurveTo(0, -.53, -.145, -.605); c.fill();
+      c.beginPath(); c.moveTo(.05, -.6); c.lineTo(.12, -.61); c.lineTo(.15, -.4); c.lineTo(.07, -.39); c.fill(); c.fillStyle = '#ffe4b0'; c.beginPath(); c.moveTo(.064, -.48); c.lineTo(.137, -.49); c.lineTo(.141, -.46); c.lineTo(.067, -.45); c.fill();
+      c.save(); c.translate(0, -.855); c.rotate(-.1); c.fillStyle = lin(c, -.12, 0, .12, 0, '#59506e', '#2d2740', '#171224'); oval(c, 0, 0, .175, .03); c.beginPath(); c.moveTo(-.105, 0); c.lineTo(-.115, -.19); c.quadraticCurveTo(0, -.215, .115, -.19); c.lineTo(.105, 0); c.fill(); c.fillStyle = '#d8322b'; c.beginPath(); c.moveTo(-.107, -.015); c.lineTo(-.109, -.06); c.lineTo(.109, -.06); c.lineTo(.107, -.015); c.fill(); c.restore();
+      c.restore();
+    }
+    function huette(c, x, y, b, kranz) {
+      c.save(); c.translate(x, y); c.scale(b, b);
+      c.fillStyle = lin(c, .17, 0, .3, 0, '#a5644a', '#6b3a30'); c.fillRect(.19, -.86, .11, .3); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(.245, -.865, .075, .03, 0, 0, TAU); c.fill();
+      c.fillStyle = lin(c, -.4, 0, .4, 0, '#a86b41', '#7c4a2c', '#4d2b1c'); c.beginPath(); c.moveTo(-.38, 0); c.lineTo(-.38, -.36); c.lineTo(0, -.74); c.lineTo(.38, -.36); c.lineTo(.38, 0); c.fill();
+      c.strokeStyle = '#2f180f66'; c.lineWidth = .011; c.beginPath(); for (let i = 1; i < 9; i++) { const q = -i * .072, br = q > -.36 ? .38 : .38 * (1 + (q + .36) / .38); c.moveTo(-br, q); c.lineTo(br, q); } c.stroke();
+      c.fillStyle = '#4a2417'; c.fillRect(-.085, -.3, .17, .3); c.fillStyle = lin(c, -.07, -.28, .07, 0, '#c4553a', '#7f2a20'); c.fillRect(-.07, -.285, .14, .285); c.fillStyle = '#ffd98a'; oval(c, .045, -.14, .011, .011);
+      for (const fx of [-.255, .255]) { c.fillStyle = '#4a2417'; c.fillRect(fx - .087, -.297, .174, .174); c.fillStyle = rund(c, fx, -.21, .12, '#fff6cf', '#ffd270', '#ff9d33'); c.fillRect(fx - .07, -.28, .14, .14); c.strokeStyle = '#4a2417'; c.lineWidth = .014; c.beginPath(); c.moveTo(fx, -.28); c.lineTo(fx, -.14); c.moveTo(fx - .07, -.21); c.lineTo(fx + .07, -.21); c.stroke(); c.fillStyle = '#fff'; oval(c, fx, -.122, .095, .017); }
+      c.fillStyle = '#ffd270'; oval(c, 0, -.5, .055, .055); c.strokeStyle = '#4a2417'; c.lineWidth = .014; c.beginPath(); c.moveTo(-.055, -.5); c.lineTo(.055, -.5); c.moveTo(0, -.555); c.lineTo(0, -.445); c.stroke();
+      if (kranz) { c.strokeStyle = '#2b7a4c'; c.lineWidth = .026; c.beginPath(); c.arc(0, -.205, .036, 0, TAU); c.stroke(); c.fillStyle = '#e5383b'; oval(c, 0, -.166, .014, .014); }
+      /* Schneedach */
+      const dach = d => { c.beginPath(); c.moveTo(0, -.86 - d); c.quadraticCurveTo(.02, -.86 - d, .05, -.82 - d); c.lineTo(.485, -.37); c.quadraticCurveTo(.52, -.31, .46, -.29); c.quadraticCurveTo(.425, -.285, .4, -.33); c.quadraticCurveTo(.33, -.35, .3, -.42); c.quadraticCurveTo(.2, -.47, .17, -.55); c.quadraticCurveTo(.07, -.61, 0, -.7); c.quadraticCurveTo(-.07, -.61, -.17, -.55); c.quadraticCurveTo(-.2, -.47, -.3, -.42); c.quadraticCurveTo(-.33, -.35, -.4, -.33); c.quadraticCurveTo(-.425, -.285, -.46, -.29); c.quadraticCurveTo(-.52, -.31, -.485, -.37); c.lineTo(-.05, -.82 - d); c.quadraticCurveTo(-.02, -.86 - d, 0, -.86 - d); };
+      c.save(); c.translate(0, .02); c.fillStyle = '#7fa6c8'; dach(-.01); c.fill(); c.restore(); c.fillStyle = lin(c, -.4, -.8, .5, -.3, '#ffffff', '#ffffff', '#c2dbee'); dach(0); c.fill();
+      c.restore();
+    }
+    function rauch(c, x, y, g, t) {
+      for (let i = 0; i < 6; i++) { const v = (i / 6 + t * .07) % 1; c.fillStyle = mitA('#dfeaf5', .34 * Math.sin(Math.PI * v)); oval(c, x + Math.sin(v * 4 + 1) * g * .5 * v + v * g * .7, y - v * g * 2.2, g * (.14 + v * .36), g * (.12 + v * .3)); }
+    }
+    function mond(c, x, y, r) {
+      schein(c, x, y, r * 4.2, '#fff2cc', .34); c.fillStyle = stufen(c.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r), ['#fffdf0', '#fff3cf', '#e9d6a4']); oval(c, x, y, r, r);
+      c.fillStyle = '#d6bf8a55'; oval(c, x - r * .3, y - r * .1, r * .2, r * .17); oval(c, x + r * .28, y + r * .32, r * .24, r * .2); oval(c, x + r * .22, y - r * .42, r * .13, r * .11);
+    }
+    function rotkehlchen(c, x, y, h, dir) {
+      c.save(); c.translate(x, y); c.scale(h * dir, h);
+      c.strokeStyle = '#5a3a28'; c.lineWidth = .045; c.lineCap = 'round'; c.beginPath(); c.moveTo(-.05, -.2); c.lineTo(-.07, 0); c.moveTo(.1, -.2); c.lineTo(.1, 0); c.stroke();
+      c.fillStyle = '#5f4636'; c.beginPath(); c.moveTo(-.35, -.42); c.lineTo(-.85, -.3); c.lineTo(-.8, -.18); c.lineTo(-.3, -.22); c.fill();
+      c.fillStyle = plastik(c, 0, -.48, .48, '#9a765a'); oval(c, 0, -.48, .46, .37, -.35); c.fillStyle = '#fff4e6'; oval(c, .08, -.28, .27, .14, -.2);
+      c.fillStyle = stufen(c.createRadialGradient(.16, -.66, .03, .22, -.55, .36), ['#ffb066', '#f0682a', '#c0401a']); oval(c, .23, -.56, .25, .3, -.3);
+      c.fillStyle = '#8a674d'; c.beginPath(); c.ellipse(.2, -.82, .27, .22, 0, Math.PI * .95, Math.PI * 2.02); c.fill();
+      c.fillStyle = lin(c, -.4, -.7, .1, -.3, '#7d5c46', '#4f382b'); oval(c, -.14, -.48, .3, .17, .5);
+      c.fillStyle = '#4a3a2a'; c.beginPath(); c.moveTo(.42, -.79); c.lineTo(.62, -.72); c.lineTo(.42, -.68); c.fill(); c.fillStyle = '#1b100c'; oval(c, .31, -.78, .042, .046); c.fillStyle = '#fff'; oval(c, .3, -.795, .014, .014);
+      c.restore();
+    }
+    function kristall(c) {
+      c.strokeStyle = '#ffffff'; c.lineWidth = .1; c.lineCap = 'round'; c.beginPath();
+      for (let i = 0; i < 6; i++) { const a = i * TAU / 6, X = Math.cos(a), Y = Math.sin(a); c.moveTo(0, 0); c.lineTo(X, Y); for (const q of [.45, .7]) for (const d of [-1, 1]) { c.moveTo(X * q, Y * q); c.lineTo(X * q + Math.cos(a + d * .9) * .28, Y * q + Math.sin(a + d * .9) * .28); } } c.stroke();
+    }
+    function zapfen(c, x, y, l, b) { c.fillStyle = lin(c, x, y, x, y + l, '#ffffff', '#cfe9fbe0', '#9fd2f290'); c.beginPath(); c.moveTo(x - b, y); c.quadraticCurveTo(x - b * .3, y + l * .5, x, y + l); c.quadraticCurveTo(x + b * .4, y + l * .45, x + b, y); c.fill(); c.strokeStyle = '#ffffffc0'; c.lineWidth = b * .22; c.beginPath(); c.moveTo(x - b * .35, y); c.quadraticCurveTo(x - b * .15, y + l * .4, x - b * .02, y + l * .75); c.stroke(); }
+
+    function kugel(c, x, y, r, farbe) {
+      c.fillStyle = lin(c, x - r * .25, 0, x + r * .25, 0, '#ffe9a8', '#c48f22'); c.fillRect(x - r * .22, y - r * 1.28, r * .44, r * .36); c.strokeStyle = '#e8c566'; c.lineWidth = r * .1; c.beginPath(); c.arc(x, y - r * 1.4, r * .16, 0, TAU); c.stroke();
+      c.fillStyle = stufen(c.createRadialGradient(x - r * .35, y - r * .4, r * .05, x, y, r * 1.05), [heller(farbe, .75), farbe, tiefer(farbe, .25), tiefer(farbe, .6)]); oval(c, x, y, r, r);
+      c.fillStyle = mitA(heller(farbe, .6), .35); c.beginPath(); c.arc(x, y, r * .86, .3, 1.7); c.arc(x, y - r * .12, r * .8, 1.7, .3, true); c.fill();
+      c.fillStyle = '#ffffffd8'; oval(c, x - r * .38, y - r * .42, r * .2, r * .13, -.7); c.fillStyle = '#ffffff70'; oval(c, x - r * .1, y - r * .62, r * .07, r * .05, -.3);
+    }
+    function licht(c, x, y, r, farbe, t, i) {
+      const an = .4 + .6 * Math.pow(.5 + .5 * Math.sin(t * 2 + i * 1.9), 2);
+      c.save(); c.globalAlpha = an; marke(c, 'schein' + farbe, x, y, r * 4.4, 0, q => schein(q, 0, 0, 1, farbe, .85));
+      c.globalAlpha = 1; marke(c, 'birne' + farbe, x, y, r * 1.15, 0, q => { q.fillStyle = plastik(q, 0, 0, .8, farbe); oval(q, 0, 0, .78, .98); q.fillStyle = '#ffffffd0'; oval(q, -.25, -.35, .2, .28); });
+      c.globalAlpha = an * .55; c.fillStyle = '#fff'; oval(c, x, y, r * .5, r * .6); c.restore();
+    }
+    function stern(c, x, y, r, farbe = '#ffcf3f') {
+      const p = i => { const q = i % 2 ? r * .44 : r, w = i * Math.PI / 5 - Math.PI / 2; return [x + Math.cos(w) * q, y + Math.sin(w) * q]; };
+      for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? heller(farbe, .55) : misch(farbe, '#d9861a', .35); c.beginPath(); c.moveTo(x, y); c.lineTo(...p(i)); c.lineTo(...p((i + 1) % 10)); c.closePath(); c.fill(); }
+      c.strokeStyle = '#fff6cf'; c.lineWidth = r * .05; c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i < 10; i++) c.lineTo(...p(i)); c.closePath(); c.stroke();
+    }
+    function schleife(c, x, y, g, farbe) {
+      c.save(); c.translate(x, y); c.scale(g, g);
+      for (const d of [-1, 1]) {
+        c.fillStyle = lin(c, 0, 0, d * .7, 1.2, tiefer(farbe, .3), farbe, tiefer(farbe, .2)); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(d * .3, .5, d * .8, 1.15); c.lineTo(d * .52, 1.08); c.lineTo(d * .32, 1.3); c.quadraticCurveTo(d * .08, .6, 0, 0); c.fill();
+        c.fillStyle = lin(c, 0, -.7, 0, .5, heller(farbe, .3), farbe, tiefer(farbe, .4)); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(d * .4, -.95, d * 1.35, -.85, d * 1.15, -.05); c.bezierCurveTo(d * 1.1, .5, d * .45, .42, 0, 0); c.fill();
+        c.fillStyle = tiefer(farbe, .5); c.beginPath(); c.moveTo(d * .2, -.05); c.bezierCurveTo(d * .5, -.5, d * .95, -.45, d * .88, -.05); c.bezierCurveTo(d * .8, .22, d * .45, .15, d * .2, -.05); c.fill();
+      }
+      c.fillStyle = plastik(c, 0, 0, .3, farbe); oval(c, 0, 0, .27, .25); c.restore();
+    }
+    function geschenk(c, x, y, b, h, farbe, band) {
+      c.fillStyle = '#5a7fa255'; oval(c, x + b * .1, y, b * .62, h * .08);
+      c.fillStyle = lin(c, x - b / 2, 0, x + b / 2, 0, heller(farbe, .22), farbe, tiefer(farbe, .35)); c.fillRect(x - b / 2, y - h, b, h);
+      c.fillStyle = lin(c, x - b * .1, 0, x + b * .1, 0, heller(band, .4), band, tiefer(band, .25)); c.fillRect(x - b * .085, y - h, b * .17, h);
+      c.fillStyle = '#00000038'; c.fillRect(x - b / 2, y - h * .78, b, h * .07);
+      c.fillStyle = lin(c, x - b / 2, 0, x + b / 2, 0, heller(farbe, .4), heller(farbe, .08), tiefer(farbe, .25)); c.fillRect(x - b * .54, y - h, b * 1.08, h * .23);
+      c.fillStyle = heller(band, .15); c.fillRect(x - b * .085, y - h, b * .17, h * .23);
+      schleife(c, x, y - h * 1.02, b * .24, band);
+    }
+    function kerze(c, x, y, h, t, i) {
+      const fl = 1 + Math.sin(t * 9 + i * 3) * .07 + Math.sin(t * 14 + i) * .05;
+      c.fillStyle = lin(c, x - h * .13, 0, x + h * .13, 0, '#ff8a78', '#d8322b', '#8f1522'); c.fillRect(x - h * .13, y - h * .68, h * .26, h * .68); c.fillStyle = '#ffb3a4'; oval(c, x, y - h * .68, h * .13, h * .035);
+      schein(c, x, y - h * .85, h * .75, '#ffc04a', .5); c.fillStyle = lin(c, 0, y - h * 1.05, 0, y - h * .68, '#ffd34d', '#ff8a1f'); c.beginPath(); c.moveTo(x, y - h * (.7 + .36 * fl)); c.quadraticCurveTo(x + h * .11, y - h * .76, x, y - h * .69); c.quadraticCurveTo(x - h * .11, y - h * .76, x, y - h * (.7 + .36 * fl)); c.fill(); c.fillStyle = '#fffbe0'; oval(c, x, y - h * .76, h * .03, h * .06);
+    }
+    /* fn(teil): 'fest' = Baum und Kugeln, sonst Lichter */
+    function christbaum(c, x, y, h, f, t, nur) {
+      const n = 6;
+      if (nur === 'fest') tanne(c, x, y, h, 5, .55, ['#4fae74', '#1d6b45', '#0a3427']);
+      for (let i = 0; i < n; i++) {
+        const { b, u, k } = etage(y, h, i, n), m = k - 3;
+        for (let j = 0; j < m; j++) {
+          const q = m === 1 ? 0 : j / (m - 1) * 2 - 1, px = x + q * b * .74, py = u - h * .035 + (1 - q * q) * h * .032;
+          if ((j + i) % 2) { if (nur !== 'fest') licht(c, px, py, h * .0135, f[(j + i * 2) % 5], t, j + i * 3); } else if (nur === 'fest') kugel(c, px, py + h * .012, h * .024, ['#e5383b', '#ffc94d', '#d94f8a'][(j + i) % 3]);
+        }
+      }
+      if (nur === 'fest') { schein(c, x, y - h * 1.02, h * .24, '#ffe08a', .75); stern(c, x, y - h * 1.02, h * .075); }
+    }
+
+    /* ---- Sommer und Karneval ---- */
     function palme(c, x, y, h, dir, t) {
       const wind = Math.sin(t * 1.1 + x) * .035;
       const punkt = u => [dir * h * .34 * u * u + wind * h * u, -h * .74 * u];
       c.save(); c.translate(x, y); c.lineCap = 'butt';
       for (let i = 0; i < 16; i++) {
         const [ax, ay] = punkt(i / 16), [bx, by] = punkt((i + 1.15) / 16);
-        c.strokeStyle = i % 2 ? '#8a5a2f' : '#a8733f'; c.lineWidth = h * (.085 - i * .0026);
+        const br = h * (.085 - i * .0026);
+        c.strokeStyle = lin(c, ax - br / 2, 0, ax + br / 2, 0, i % 2 ? '#d09a5c' : '#e0ae70', i % 2 ? '#94602f' : '#a8733f', '#5a3619'); c.lineWidth = br;
         c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
       }
       const [kx, ky] = punkt(1); c.translate(kx, ky);
@@ -1206,7 +1696,7 @@ label{font-size:.82rem}
         const L = h * (.46 - (n > 3 ? .06 : 0)), w = a + wind * 2.4;
         const ex = Math.cos(w) * L, ey = Math.sin(w) * L, fall = h * .2;
         const rippe = u => [ex * u, ey * u + fall * u * u];
-        c.strokeStyle = n % 2 ? '#2f9e55' : '#23804a'; c.lineWidth = Math.max(1, h * .02);
+        c.strokeStyle = lin(c, 0, -h * .3, 0, h * .2, n % 2 ? '#8fe07a' : '#5cc06a', n % 2 ? '#2f9e55' : '#1f7a48', '#124f3a'); c.lineWidth = Math.max(1, h * .02);
         c.beginPath();
         for (let i = 1; i <= 13; i++) {
           const u = i / 13, [px, py] = rippe(u), [qx, qy] = rippe(u - .05);
@@ -1218,8 +1708,7 @@ label{font-size:.82rem}
         for (let i = 1; i <= 8; i++) c.lineTo(...rippe(i / 8));
         c.stroke();
       });
-      c.fillStyle = '#6b4020';
-      oval(c, -h * .03, h * .03, h * .036, h * .036); oval(c, h * .035, h * .035, h * .036, h * .036);
+      for (const [a, b] of [[-.03, .03], [.035, .035]]) { c.fillStyle = plastik(c, a * h, b * h, h * .036, '#7d4c26'); oval(c, a * h, b * h, h * .036, h * .036); }
       c.restore();
     }
 
@@ -1237,97 +1726,6 @@ label{font-size:.82rem}
       const d = c.createLinearGradient(0, y - r, 0, y + r);
       d.addColorStop(0, '#fff3a6'); d.addColorStop(1, '#ffab2e');
       c.fillStyle = d; oval(c, x, y, r, r);
-    }
-
-    const AHORN = [[0, -1], [.17, -.62], [.42, -.74], [.35, -.4], [.84, -.52], [.72, -.25], [1, -.06], [.5, .2], [.56, .42], [.08, .34]];
-    function laub(c, x, y, g, rot, farbe, art) {
-      c.save(); c.translate(x, y); c.rotate(rot); c.scale(g, g);
-      c.fillStyle = farbe; c.beginPath();
-      if (art === 0) {
-        AHORN.forEach(p => c.lineTo(p[0], p[1]));
-        [...AHORN].reverse().forEach(p => c.lineTo(-p[0], p[1]));
-      } else {
-        c.moveTo(0, -1); c.bezierCurveTo(.75, -.5, .62, .35, 0, .6); c.bezierCurveTo(-.62, .35, -.75, -.5, 0, -1);
-      }
-      c.closePath(); c.fill();
-      c.strokeStyle = '#00000045'; c.lineWidth = .06;
-      c.beginPath(); c.moveTo(0, -.75); c.lineTo(0, .85);
-      c.moveTo(0, .1); c.lineTo(.42, -.25); c.moveTo(0, .1); c.lineTo(-.42, -.25); c.stroke();
-      c.restore();
-    }
-
-    function tanne(c, x, y, h) {
-      c.fillStyle = '#5b3d28'; c.fillRect(x - h * .04, y - h * .14, h * .08, h * .14);
-      for (let i = 0; i < 3; i++) {
-        const b = h * (.34 - i * .075), u = y - h * (.1 + i * .25), o = u - h * .4;
-        c.fillStyle = ['#1c4f4a', '#23605a', '#2b7269'][i];
-        c.beginPath(); c.moveTo(x, o); c.lineTo(x + b, u); c.quadraticCurveTo(x, u + h * .06, x - b, u); c.fill();
-        c.fillStyle = '#f4fbff';
-        c.beginPath(); c.moveTo(x, o); c.lineTo(x + b * .5, u - h * .2);
-        c.quadraticCurveTo(x + b * .22, u - h * .13, x + b * .08, u - h * .2);
-        c.quadraticCurveTo(x - b * .15, u - h * .1, x - b * .5, u - h * .2); c.fill();
-      }
-    }
-
-    function schneemann(c, x, y, h) {
-      c.fillStyle = '#dcecf7'; oval(c, x + h * .02, y - h * .2, h * .24, h * .22);
-      c.fillStyle = '#fff'; oval(c, x, y - h * .21, h * .23, h * .21); oval(c, x, y - h * .5, h * .165, h * .16); oval(c, x, y - h * .74, h * .125, h * .125);
-      c.fillStyle = '#1b2436';
-      c.fillRect(x - h * .16, y - h * .86, h * .32, h * .035); c.fillRect(x - h * .1, y - h * 1.02, h * .2, h * .17);
-      oval(c, x - h * .045, y - h * .77, h * .016, h * .016); oval(c, x + h * .045, y - h * .77, h * .016, h * .016);
-      oval(c, x, y - h * .54, h * .017, h * .017); oval(c, x, y - h * .46, h * .017, h * .017);
-      c.fillStyle = '#ff8a3d'; c.beginPath(); c.moveTo(x, y - h * .75); c.lineTo(x + h * .15, y - h * .72); c.lineTo(x, y - h * .705); c.fill();
-      c.fillStyle = '#d9483b'; c.fillRect(x - h * .13, y - h * .655, h * .26, h * .05); c.fillRect(x + h * .05, y - h * .64, h * .055, h * .16);
-    }
-
-    function kugel(c, x, y, r, farbe) {
-      c.fillStyle = '#d9a93a'; c.fillRect(x - r * .22, y - r * 1.3, r * .44, r * .4);
-      c.fillStyle = farbe; oval(c, x, y, r, r);
-      c.fillStyle = '#00000030'; oval(c, x + r * .25, y + r * .3, r * .6, r * .55);
-      c.fillStyle = farbe; oval(c, x + r * .05, y + r * .02, r * .68, r * .66);
-      c.fillStyle = '#ffffffa0'; oval(c, x - r * .35, y - r * .4, r * .24, r * .16, -.7);
-    }
-    function licht(c, x, y, r, farbe, t, i) {
-      const an = .45 + .55 * Math.pow(.5 + .5 * Math.sin(t * 2.2 + i * 1.9), 2);
-      c.save(); c.globalAlpha = an * .4; c.fillStyle = farbe; oval(c, x, y, r * 2.6, r * 2.6);
-      c.globalAlpha = .5 + an * .5; oval(c, x, y, r, r * 1.2);
-      c.fillStyle = '#ffffffcc'; oval(c, x - r * .2, y - r * .3, r * .35, r * .45); c.restore();
-    }
-    function stern(c, x, y, r, farbe) {
-      c.fillStyle = farbe; c.beginPath();
-      for (let i = 0; i < 10; i++) { const q = i % 2 ? r * .45 : r, w = i * Math.PI / 5 - Math.PI / 2; c.lineTo(x + Math.cos(w) * q, y + Math.sin(w) * q); }
-      c.closePath(); c.fill();
-    }
-    function schleife(c, x, y, g, farbe) {
-      c.fillStyle = farbe;
-      for (const d of [-1, 1]) {
-        c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + d * g * .5, y - g * .9, x + d * g * 1.3, y - g * .6, x + d * g, y); c.bezierCurveTo(x + d * g * 1.2, y + g * .4, x + d * g * .5, y + g * .4, x, y); c.fill();
-        c.beginPath(); c.moveTo(x, y); c.lineTo(x + d * g * .75, y + g * 1.15); c.lineTo(x + d * g * .3, y + g * 1.05); c.fill();
-      }
-      c.fillStyle = '#00000030'; oval(c, x, y, g * .3, g * .28); c.fillStyle = farbe; oval(c, x, y, g * .23, g * .22);
-    }
-    function geschenk(c, x, y, b, h, farbe, band) {
-      c.fillStyle = farbe; c.fillRect(x - b / 2, y - h, b, h);
-      c.fillStyle = '#00000022'; c.fillRect(x, y - h, b / 2, h); c.fillRect(x - b / 2, y - h, b, h * .1);
-      c.fillStyle = band; c.fillRect(x - b * .08, y - h, b * .16, h); c.fillRect(x - b / 2, y - h * .58, b, h * .14);
-      schleife(c, x, y - h, b * .2, band);
-    }
-    function christbaum(c, x, y, h, f, t) {
-      c.fillStyle = '#5b3d28'; c.fillRect(x - h * .045, y - h * .12, h * .09, h * .12);
-      for (let i = 0; i < 4; i++) {
-        const b = h * (.36 - i * .07), u = y - h * (.08 + i * .2), o = u - h * .32;
-        c.fillStyle = ['#17553a', '#1d6646', '#237552', '#2a855d'][i];
-        c.beginPath(); c.moveTo(x, o); c.lineTo(x + b, u); c.quadraticCurveTo(x, u + h * .07, x - b, u); c.fill();
-      }
-      for (let i = 0; i < 4; i++) {
-        const b = h * (.36 - i * .07), u = y - h * (.08 + i * .2), n = 5 - i;
-        for (let k = 0; k < n; k++) {
-          const q = n === 1 ? 0 : k / (n - 1) * 2 - 1, px = x + q * b * .74, py = u - h * .035 + (1 - q * q) * h * .025;
-          if ((k + i) % 2) licht(c, px, py, h * .016, f[(k + i * 2) % 5], t, k + i * 3); else kugel(c, px, py, h * .027, f[(k + i) % 2 ? 1 : (i % 2 ? 1 : 0)]);
-        }
-      }
-      c.save(); c.globalAlpha = .35; c.fillStyle = '#ffd166'; oval(c, x, y - h * 1.0, h * .11, h * .11); c.restore();
-      stern(c, x, y - h * 1.0, h * .075, '#ffd84d');
     }
 
     /* Gekringelte Luftschlange ab (x,y) in Richtung winkel */
@@ -1355,149 +1753,252 @@ label{font-size:.82rem}
       c.save(); c.translate(x, y); c.rotate(rot); c.fillRect(-g * .55, -g * .32, g * 1.1, g * .64); c.restore();
     }
 
-    function halme(c, x0, x1, kante, s, zufall, hoehe, farbe) {
-      c.strokeStyle = farbe; c.lineWidth = 1.7 * s; c.lineCap = 'round'; c.beginPath();
-      for (let x = x0; x < x1; x += 3.2 * s) {
-        const y = kante(x), h = hoehe * s * (.5 + zufall() * .7);
-        c.moveTo(x, y + 2 * s); c.quadraticCurveTo(x, y - h * .5, x + (zufall() - .5) * 7 * s, y - h);
-      }
-      c.stroke();
+
+    /* Feuerwerke mit Pausen: jedes brennt 2,8 s und kommt alle "takt" Sekunden wieder */
+    function zuendung(c, liste, s, t, takt) {
+      liste.forEach(([x, y, r, farbe, art, start, ruhe], i) => {
+        const q = t === 99 ? ruhe : t < start ? 0 : ((t - start) % takt) / 2.8;
+        feuer(c, x, y, r * s, FEUERFARBEN[farbe], q, art, i + 3);
+      });
     }
 
     /* Szene auf der Titelleiste. o: x, w = Leiste; y = Oberkante; r = Bogenhoehe */
     function leiste(c, thema, o, s, t) {
-      const z = saat(7), f = BUNT[thema], { x, w, y, r } = o;
-      const kante = px => { const u = (px - x - w / 2) / (w / 2); return y + r * (1 - Math.sqrt(Math.max(0, 1 - u * u))); };
+      const f = BUNT[thema], { x, w, y, r } = o, m = x + w / 2;
+      const kante = px => { const u = (px - m) / (w / 2); return y + r * (1 - Math.sqrt(Math.max(0, 1 - u * u))); };
       const seiten = fn => { fn(p => x + p * s, 1); fn(p => x + w - p * s, -1); };
+      const teilhoehe = px => { const u = (px - m) / (w / 2); return Math.pow(Math.max(0, 1 - u * u), .4); };
       /* Schicht (Schnee, Sand), die auf dem Bogen liegt */
-      const belag = (dicke, farbe, tropf) => {
-        c.fillStyle = farbe; c.beginPath();
-        const von = x + w * .012, bis = x + w * .988, n = 90;
-        const teil = px => { const u = (px - x - w / 2) / (w / 2); return Math.pow(Math.max(0, 1 - u * u), .4); };
-        for (let i = 0; i <= n; i++) { const px = von + (bis - von) * i / n, q = i / n * 21; c.lineTo(px, kante(px) - dicke * s * teil(px) * (.82 + .18 * Math.sin(q) + .1 * Math.sin(q * 2.3))); }
-        for (let i = n; i >= 0; i--) { const px = von + (bis - von) * i / n, q = i / n * 40; c.lineTo(px, kante(px) + tropf * s * teil(px) * (.55 + .45 * Math.sin(q) * Math.cos(q * .37))); }
-        c.closePath(); c.fill();
+      const belag = (q, dicke, fuellung, tropf) => {
+        const von = x + w * .012, bis = x + w * .988, n = 140;
+        q.fillStyle = fuellung; q.beginPath();
+        for (let i = 0; i <= n; i++) { const px = von + (bis - von) * i / n, a = i / n * 19; q.lineTo(px, kante(px) - dicke * s * teilhoehe(px) * (.84 + .13 * Math.sin(a) + .07 * Math.sin(a * 2.1 + 1))); }
+        for (let i = n; i >= 0; i--) { const px = von + (bis - von) * i / n, a = i / n * 34; q.lineTo(px, kante(px) + tropf * s * teilhoehe(px) * (.55 + .45 * Math.sin(a) * Math.cos(a * .37))); }
+        q.closePath(); q.fill();
       };
       c.save();
-      if (thema === 'karneval') {
-        const rolle = sanft(t / 1.4);
+      if (thema === 'feuerwerk') {
+        zuendung(c, [[x + 62 * s, y - 40 * s, 46, 1, '', .3, .5], [x + w - 66 * s, y - 46 * s, 50, 2, '', 1.5, .54], [m + 4 * s, y - 52 * s, 40, 4, 'weide', 2.8, .6], [x + w * .33, y - 62 * s, 24, 3, 'ring', 4.6, .42], [x + w * .69, y - 66 * s, 22, 5, '', 5.6, .45]], s, t === 99 ? t : t - 3.4, 9);
+        fest(c, 'fw-oben', q => {
+          const z = saat(12);
+          for (let i = 0; i < 90; i++) { const px = x + w * (.03 + z() * .94), g = (.7 + z() * 1.3) * s; q.fillStyle = ['#ffe9a8', '#ffc53d', '#ff9f2e', '#fff8dc'][i % 4]; q.globalAlpha = .5 + z() * .5; oval(q, px, kante(px) - z() * z() * 9 * s, g, g); }
+          q.globalAlpha = 1; schwein(q, x + w - 42 * s, kante(x + w - 42 * s) + 4 * s, 42 * s);
+        });
+        const klirr = t === 99 ? 0 : Math.max(0, Math.sin(t * 1.3)) * .05;
+        sektglas(c, x + 33 * s, kante(x + 33 * s) + 3 * s, 50 * s, .13 + klirr, t); sektglas(c, x + 57 * s, kante(x + 57 * s) + 3 * s, 50 * s, -.17 - klirr, t + 3);
+        glanz(c, x + 44 * s, kante(x + 44 * s) - 52 * s, (4 + 3 * Math.sin(t * 2.6) ** 2) * s, '#fff6cf');
+      } else if (thema === 'karneval') {
+        const z = saat(7), rolle = sanft(t / 1.4);
         seiten((p, d) => {
           [[-8, -76, 128, .42, 7, 0], [-8, -52, 96, .3, 6, 1], [-6, -84, 176, .2, 7, 3], [-8, -28, 60, .5, 5, 4], [10, -86, 84, .95, 6, 2]].forEach(([ax, ay, l, wi, a, k]) =>
             schlange(c, p(ax < 0 ? -x / s - 4 : ax), y + ay * s, l * s * rolle, d > 0 ? wi : Math.PI - wi, a * s, f[(k + (d > 0 ? 0 : 2)) % 6], t, 3.2 * s));
         });
-        for (let i = 0; i < 70; i++) { const px = x + w * (.03 + z() * .94); schnipsel(c, px, kante(px) - z() * 5 * s, (4 + z() * 3) * s, z() * 3, f[i % 6], i % 3 === 0); }
+        for (let i = 0; i < 90; i++) { const px = x + w * (.03 + z() * .94); schnipsel(c, px, kante(px) - z() * 6 * s, (4 + z() * 3) * s, z() * 3, f[i % 6], i % 3 === 0); }
       } else if (thema === 'ostern') {
-        halme(c, x + 4 * s, x + w - 4 * s, kante, s, z, 9, '#3f9a58');
-        seiten((p, d) => {
-          [[62, 27, 2, .15], [15, 32, 1, -.2], [39, 41, 0, .06]].forEach(([px, h, m, rot], i) => {
-            const roll = 1 - sanft((t - i * .25) / 1.5);
-            ei(c, p(px - roll * 110), kante(p(px)) + 4 * s, h * s, [f[(i * 2 + (d > 0 ? 0 : 1)) % 6], f[(i * 2 + 3) % 6], '#fffdf2'], m, d * (rot - roll * 5));
-          });
+        fest(c, 'os-1', q => gras(q, x + 5 * s, x + w - 5 * s, kante, s, saat(9), 11, '#1f6b3f', '#63c274'));
+        hase(c, x + 66 * s, kante(x + 66 * s) + 9 * s + (1 - sanft((t - .9) / .9)) * 50 * s, 80 * s, t);
+        kueken(c, x + w - 72 * s, kante(x + w - 72 * s) + 5 * s, 39 * s * sanft((t - .6) / .8), t);
+        seiten((p, d) => (d > 0 ? [[100, 27, 2, .12], [16, 34, 1, -.2], [39, 43, 0, .02]] : [[104, 25, 1, .15], [14, 34, 3, -.18], [40, 44, 2, .04]]).forEach(([px, h, mu, rot], i) => {
+          const roll = 1 - sanft((t - i * .25) / 1.5), k = i * 2 + (d > 0 ? 0 : 1);
+          ei(c, p(px - roll * 130), kante(p(px)) + 5 * s, h * s, [f[k % 6], f[(k + 3) % 6], i % 2 ? '#fffdf2' : f[(k + 1) % 6]], mu, d * (rot - roll * 5));
+        }));
+        fest(c, 'os-2', q => {
+          const z = saat(31); gras(q, x + 5 * s, x + 122 * s, kante, s, z, 12, '#2c8048', '#8fe08a'); gras(q, x + w - 122 * s, x + w - 5 * s, kante, s, z, 12, '#2c8048', '#8fe08a');
+          [[.41, 4.4], [.47, 3.6], [.56, 4.6], [.62, 3.5], [.345, 3.4]].forEach(([u, g], i) => { const px = x + w * u; q.strokeStyle = '#3f9a58'; q.lineWidth = 1.2 * s; q.beginPath(); q.moveTo(px, kante(px)); q.lineTo(px, kante(px) - (8 + i % 2 * 4) * s); q.stroke(); marke(q, 'margerite', px, kante(px) - (9 + i % 2 * 4) * s, g * s, i, margerite); });
         });
-        halme(c, x + 4 * s, x + 92 * s, kante, s, z, 11, '#62bd72'); halme(c, x + w - 92 * s, x + w - 4 * s, kante, s, z, 11, '#62bd72');
+        schmetterling(c, m + Math.sin(t * .5) * 34 * s, y - 42 * s + Math.sin(t * 1.3) * 9 * s, 10 * s, '#c3a5ff', t, Math.cos(t * .5) * .4);
       } else if (thema === 'fruehling') {
-        halme(c, x + 4 * s, x + w - 4 * s, kante, s, z, 8, '#3f9a58');
-        seiten((p, d) => [[84, 34], [66, 48], [8, 66], [47, 60], [27, 78]].forEach(([px, h], i) =>
-          tulpe(c, p(px), kante(p(px)) + 3 * s, h * s, f[(i + (d > 0 ? 0 : 2)) % 5], Math.sin(t * 1.4 + px) * .07 + d * .03, sanft((t - i * .18) / 1.6))));
-        halme(c, x + 4 * s, x + 96 * s, kante, s, z, 9, '#5cb96d'); halme(c, x + w - 96 * s, x + w - 4 * s, kante, s, z, 9, '#5cb96d');
+        fest(c, 'fr-1', q => gras(q, x + 5 * s, x + w - 5 * s, kante, s, saat(9), 11, '#1f6b3f', '#63c274'));
+        seiten((p, d) => [[106, 33, 1, 't'], [88, 45, 0, 'n'], [8, 60, 3, 't'], [70, 60, 2, 't'], [27, 80, 4, 't'], [49, 68, 1, 'n']].forEach(([px, h, k, art], i) =>
+          blume(c, p(px), kante(p(px)) + 4 * s, h * s, f[(k + (d > 0 ? 0 : 2)) % 5], Math.sin(t * 1.4 + px) * .06 + d * .03, sanft((t - i * .16) / 1.6), art === 't' ? 'tulpe' : 'narzisse')));
+        fest(c, 'fr-2', q => {
+          const z = saat(31); gras(q, x + 5 * s, x + 122 * s, kante, s, z, 11, '#2c8048', '#8fe08a'); gras(q, x + w - 122 * s, x + w - 5 * s, kante, s, z, 11, '#2c8048', '#8fe08a');
+          [[.38, 3.6], [.43, 4.8], [.5, 3.8], [.58, 4.8], [.64, 3.6]].forEach(([u, g], i) => { const px = x + w * u, H = (8 + (i * 7) % 5) * s; q.strokeStyle = '#3f9a58'; q.lineWidth = 1.2 * s; q.beginPath(); q.moveTo(px, kante(px)); q.lineTo(px, kante(px) - H); q.stroke(); marke(q, 'margerite', px, kante(px) - H, g * s, i, margerite); });
+        });
+        const a = t * .55; biene(c, m + Math.cos(a) * 46 * s, y - 50 * s + Math.sin(a * 2) * 14 * s, 9 * s, t, Math.sin(a) > 0 ? -1 : 1);
+        schmetterling(c, m - 30 * s + Math.sin(t * .4 + 2) * 30 * s, y - 32 * s + Math.sin(t * 1.1) * 8 * s, 10 * s, '#ff9ed0', t, .3);
       } else if (thema === 'sommer') {
         c.save(); c.beginPath(); c.moveTo(x - w, y - 400 * s); c.lineTo(x - w, y + r);
         for (let i = 0; i <= 60; i++) c.lineTo(x + w * i / 60, kante(x + w * i / 60));
         c.lineTo(x + w * 2, y + r); c.lineTo(x + w * 2, y - 400 * s); c.clip();
-        sonne(c, x + w / 2, y - 16 * s + (1 - sanft(t / 2.2)) * 60 * s, 25 * s, t);
-        c.restore();
-        belag(6, '#f0cf8e', 3);
-        c.fillStyle = '#c99a55'; for (let i = 0; i < 60; i++) { const px = x + w * (.06 + z() * .88); oval(c, px, kante(px) - z() * 4 * s, .8 * s, .8 * s); }
-        palme(c, x + 28 * s, kante(x + 28 * s) + 2 * s, 88 * s, 1, t);
-        palme(c, x + w - 28 * s, kante(x + w - 28 * s) + 2 * s, 88 * s, -1, t);
-      } else if (thema === 'herbst') {
-        for (let i = 0; i < 26; i++) { const px = x + w * (.2 + z() * .6); laub(c, px, kante(px) - 3 * s, (6 + z() * 3) * s, z() * 6, f[i % 6], i % 2); }
-        seiten((p, d) => { for (let i = 0; i < 46; i++) {
-          const q = Math.pow(z(), 1.3) * 100, hoch = z() * Math.max(0, 30 - q * .26), raschel = Math.sin(t * 1.6 + i) * .05;
-          laub(c, p(q), kante(p(q)) - hoch * s, (8 + z() * 7) * s, z() * 6 + raschel, f[Math.floor(z() * 6)], z() < .6 ? 0 : 1);
-        } });
-      } else if (thema === 'weihnachten') {
-        /* Tannengirlande mit Lichterkette, Kugeln und Schleifen */
-        const n = Math.round(w / s / 2.2);
-        for (const [farbe, l] of [['#144a33', 15], ['#1f6b48', 12], ['#33895f', 8]]) {
-          c.strokeStyle = farbe; c.lineWidth = 1.7 * s; c.lineCap = 'round'; c.beginPath();
-          for (let i = 0; i <= n; i++) {
-            const px = x + w * (.02 + .96 * i / n), py = kante(px);
-            for (let k = 0; k < 3; k++) { const wi = z() * TAU, q = l * (.6 + z() * .5) * s; c.moveTo(px, py); c.lineTo(px + Math.cos(wi) * q, py + Math.sin(wi) * q * .72); }
-          }
-          c.stroke();
-        }
-        for (let i = 0; i < 17; i++) { const px = x + w * (.07 + .86 * i / 16); if (t > i * .09) licht(c, px, kante(px) + (i % 2 ? 5 : -4) * s, 2.7 * s, f[i % 5], t, i); }
-        seiten((p, d) => {
-          [[104, 6, 0], [72, 7, 1], [18, 6, 1]].forEach(([px, r, k]) => kugel(c, p(px), kante(p(px)) + 9 * s, r * s, f[k]));
-          schleife(c, p(44), kante(p(44)) - 2 * s, 14 * s, '#d8242f');
+        sonne(c, m, y - 16 * s + (1 - sanft(t / 2.2)) * 60 * s, 25 * s, t); c.restore();
+        fest(c, 'so-1', q => {
+          const z = saat(7); belag(q, 7, lin(q, 0, y - 8 * s, 0, y + r, '#ffe7b0', '#f0cb85', '#cf9c52'), 3);
+          for (let i = 0; i < 80; i++) { const px = x + w * (.06 + z() * .88); q.fillStyle = i % 3 ? '#b98644' : '#fff6da'; oval(q, px, kante(px) - z() * 4 * s, .8 * s, .8 * s); }
+          seestern(q, x + w * .36, kante(x + w * .36) - 3 * s, 8 * s, .4);
         });
-        c.save(); c.globalAlpha = .3 + .12 * Math.sin(t * 1.6); c.fillStyle = '#ffd166'; oval(c, x + w / 2, y - 24 * s, 28 * s, 28 * s); c.restore();
-        stern(c, x + w / 2, y - 24 * s, 18 * s, '#ffd84d'); stern(c, x + w / 2, y - 24 * s, 9 * s, '#fff3c4');
+        palme(c, x + 28 * s, kante(x + 28 * s) + 2 * s, 88 * s, 1, t); palme(c, x + w - 28 * s, kante(x + w - 28 * s) + 2 * s, 88 * s, -1, t);
+      } else if (thema === 'herbst') {
+        fest(c, 'he-1', q => {
+          const z = saat(7);
+          for (let i = 0; i < 60; i++) { const px = x + w * (.2 + z() * .6); laub(q, px, kante(px) - 2 * s, (6 + z() * 3) * s, z() * 6, f[i % 6], i % 3); }
+          seiten((p, d) => { for (let i = 0; i < 46; i++) { const u = Math.pow(z(), 1.2) * 118, hoch = z() * Math.max(0, 24 - u * .2); laub(q, p(u), kante(p(u)) - hoch * s, (8 + z() * 6) * s, z() * 6, f[Math.floor(z() * 6)], Math.floor(z() * 3)); } });
+          pilz(q, x + 92 * s, kante(x + 92 * s) - 2 * s, 34 * s, .1); pilz(q, x + 78 * s, kante(x + 78 * s), 23 * s, -.16);
+          kuerbis(q, x + 44 * s, kante(x + 44 * s) - 1 * s, 45 * s); kuerbis(q, x + w - 74 * s, kante(x + w - 74 * s) - 1 * s, 29 * s); kuerbis(q, x + w - 40 * s, kante(x + w - 40 * s) + 1 * s, 44 * s);
+          eichel(q, m - 16 * s, y - 7 * s, 6 * s, 1.1); eichel(q, m - 4 * s, y - 6 * s, 5.4 * s, -.7);
+          seiten((p, d) => { for (let i = 0; i < 15; i++) { const u = i * 8.4; laub(q, p(u), kante(p(u)) - z() * 5 * s, (7 + z() * 5) * s, z() * 6, f[Math.floor(z() * 6)], Math.floor(z() * 3)); } });
+        });
+        seiten((p, d) => [[8, 26, 0], [112, 8, 1], [122, 4, 3]].forEach(([px, hoch, k], i) => laub(c, p(px), kante(p(px)) - hoch * s, 11 * s, d * (.5 + i) + Math.sin(t * 1.7 + i * 2) * .22, f[k], i % 3)));
+      } else if (thema === 'weihnachten') {
+        fest(c, 'we-1', q => {
+          const z = saat(7), n = Math.round(w / s / 1.6);
+          for (const [farbe, l] of [['#0c3425', 17], ['#176142', 14.5], ['#2f8a5c', 11.5], ['#6fbf83', 7]]) {
+            q.strokeStyle = farbe; q.lineWidth = 1.5 * s; q.lineCap = 'round'; q.beginPath();
+            for (let i = 0; i <= n; i++) { const px = x + w * (.018 + .964 * i / n), py = kante(px), st = Math.atan2(kante(px + 1) - kante(px - 1), 2); for (const d of [-1, 1]) { const wi = st + d * (.45 + z() * .9), a = l * (.6 + z() * .5) * s; q.moveTo(px, py); q.lineTo(px + Math.cos(wi) * a, py + Math.sin(wi) * a * .85); } }
+            q.stroke();
+          }
+          for (let i = 0; i < 46; i++) { const px = x + w * (.05 + z() * .9), g = (2 + z() * 3.2) * s; q.fillStyle = '#ffffffd8'; oval(q, px, kante(px) - (6 + z() * 5) * s, g, g * .5); }
+          seiten((p, d) => {
+            [[112, 7, 0], [78, 8, 1], [16, 7.5, 0]].forEach(([px, a, k]) => kugel(q, p(px), kante(p(px)) + 11 * s, a * s, ['#e5383b', '#ffc94d'][k]));
+            schleife(q, p(47), kante(p(47)) - 3 * s, 15 * s, '#e02f3a');
+          });
+          schein(q, m, y - 30 * s, 62 * s, '#ffd979', .55);
+        });
+        seiten((p, d) => { kerze(c, p(98), kante(p(98)) - 8 * s, 26 * s, t, d); });
+        for (let i = 0; i < 19; i++) { const px = x + w * (.05 + .9 * i / 18); if (t > i * .09) licht(c, px, kante(px) + (i % 2 ? 6 : -5) * s, 2.6 * s, f[i % 5], t, i); }
+        c.save(); c.globalAlpha = .55 + .45 * Math.sin(t * 1.6) ** 2; glanz(c, m, y - 30 * s, 44 * s, rund(c, m, y - 30 * s, 44 * s, '#fff6d8', '#ffe9a8aa', '#ffe9a800')); c.restore();
+        stern(c, m, y - 30 * s, 20 * s);
       } else if (thema === 'winter') {
-        seiten(p => [[50, 40], [26, 56]].forEach(([px, h]) => tanne(c, p(px), kante(p(px)) + 1 * s, h * s)));
-        const liegt = sanft(t / 5);
-        belag(17 * liegt, '#cfe4f3', 9 * liegt); belag(17 * liegt, '#ffffff', 6 * liegt);
+        fest(c, 'wi-1', q => {
+          mond(q, x + w * .665, y - 58 * s, 13 * s);
+          seiten((p, d) => (d > 0 ? [[72, 38, 1], [16, 50, 2], [44, 70, 3]] : [[84, 34, 4], [18, 56, 6], [52, 62, 5]]).forEach(([px, h, nr]) => tanne(q, p(px), kante(p(px)) + 2 * s, h * s, nr)));
+        });
+        const liegt = sanft(t / 5), schnee = q => {
+          belag(q, 15 * liegt, '#86b3d6', 11 * liegt); belag(q, 16 * liegt, '#c4dff2', 8.5 * liegt);
+          belag(q, 18 * liegt, lin(q, 0, y - 18 * s, 0, y + r + 6 * s, '#ffffff', '#ffffff', '#dcecf8'), 5 * liegt);
+          const z = saat(17);
+          for (let i = 0; i < 26; i++) { const u = .06 + .88 * (i + z() * .7) / 26, px = x + w * u, mitte = Math.abs(u - .5) < .27; zapfen(q, px, kante(px) + 4 * s * liegt, (mitte ? 3 + z() * 6 : 5 + z() * 11) * s * liegt, (1.1 + z() * .8) * s); }
+          belag(q, 0, '#ffffff', 4.6 * liegt);
+          for (let i = 0; i < 16; i++) { const px = x + w * (.08 + z() * .84); glanz(q, px, kante(px) - (3 + z() * 9) * s * liegt, (1.2 + z() * 1.8) * s, '#9fd0f2'); }
+        };
+        if (t > 5) { fest(c, 'wi-2', schnee); } else schnee(c);
+        if (t > 2.4) rotkehlchen(c, x + w * .37, kante(x + w * .37) - 14 * s * liegt - Math.max(0, Math.sin(t * 2.1)) ** 8 * 4 * s, 21 * s * sanft((t - 2.4) / .5), 1);
       }
       c.restore();
+    }
+    function seestern(c, x, y, r, rot) {
+      c.save(); c.translate(x, y); c.rotate(rot); c.scale(r, r);
+      c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i < 10; i++) { const q = i % 2 ? .42 : 1, a = i * Math.PI / 5; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.closePath();
+      c.fillStyle = plastik(c, 0, 0, 1, '#ff7d54'); c.strokeStyle = '#ff7d54'; c.lineWidth = .3; c.stroke(); c.fill();
+      c.fillStyle = '#ffd9b8'; for (let i = 0; i < 5; i++) for (const q of [.25, .5, .75]) oval(c, Math.cos(i * TAU / 5) * q, Math.sin(i * TAU / 5) * q, .07, .07); c.restore();
+    }
+    function segelboot(c, x, y, h, t) {
+      c.save(); c.translate(x, y + Math.sin(t * 1.2) * h * .03); c.rotate(Math.sin(t * .9) * .04); c.scale(h, h);
+      c.fillStyle = '#6b3f22'; c.fillRect(-.015, -1, .03, .85);
+      c.fillStyle = lin(c, 0, -.9, .5, -.2, '#ffffff', '#ffe9d2'); c.beginPath(); c.moveTo(.04, -.97); c.quadraticCurveTo(.5, -.55, .46, -.24); c.lineTo(.04, -.24); c.fill();
+      c.fillStyle = lin(c, -.4, -.8, 0, -.2, '#ff9a6b', '#f0553d'); c.beginPath(); c.moveTo(-.04, -.88); c.quadraticCurveTo(-.36, -.5, -.36, -.24); c.lineTo(-.04, -.24); c.fill();
+      c.fillStyle = lin(c, 0, -.18, 0, .04, '#ffffff', '#c9d6e4'); c.beginPath(); c.moveTo(-.46, -.17); c.lineTo(.56, -.17); c.quadraticCurveTo(.42, .05, .3, .05); c.lineTo(-.3, .05); c.quadraticCurveTo(-.42, 0, -.46, -.17); c.fill();
+      c.fillStyle = '#e8483a'; c.fillRect(-.44, -.13, .97, .035); c.restore();
     }
 
     /* Szene am unteren Rand (Breite w, Unterkante h) */
     function boden(c, thema, w, h, s, t) {
-      const z = saat(23), f = BUNT[thema];
-      const huegel = (hoch, farbe, phase = 0, mulde = .45) => {
-        const k = px => { const u = Math.abs(px / w - .5) * 2; return h - s * hoch * (mulde + (1 - mulde) * u * u + .06 * Math.sin(px / s / 34 + phase)); };
-        c.fillStyle = farbe; c.beginPath(); c.moveTo(0, h + 2);
-        for (let i = 0; i <= 60; i++) c.lineTo(w * i / 60, k(w * i / 60));
-        c.lineTo(w, h + 2); c.fill(); return k;
+      const f = BUNT[thema];
+      const linie = (hoch, phase = 0, mulde = .45) => px => { const u = Math.abs(px / w - .5) * 2; return h - s * hoch * (mulde + (1 - mulde) * u * u + .06 * Math.sin(px / s / 34 + phase)); };
+      const huegel = (q, hoch, farben, phase, mulde) => {
+        const k = linie(hoch, phase, mulde);
+        q.fillStyle = Array.isArray(farben) ? lin(q, 0, h - hoch * s, 0, h, ...farben) : farben; q.beginPath(); q.moveTo(0, h + 2);
+        for (let i = 0; i <= 60; i++) q.lineTo(w * i / 60, k(w * i / 60));
+        q.lineTo(w, h + 2); q.fill(); return k;
       };
       const seiten = fn => { fn(p => p * s, 1); fn(p => w - p * s, -1); };
       c.save();
-      if (thema === 'karneval') {
+      if (thema === 'feuerwerk') {
+        fest(c, 'fw-0', q => { q.fillStyle = lin(q, 0, h - 105 * s, 0, h, '#ff9a4a00', '#c8508430', '#ff9f4a66'); q.fillRect(0, h - 105 * s, w, 105 * s); });
+        zuendung(c, [[58 * s, h - 104 * s, 40, 0, '', .8, .55], [w - 60 * s, h - 108 * s, 42, 5, 'weide', 2.6, .52], [w * .5 - 20 * s, h - 84 * s, 27, 2, 'ring', 4.4, .4], [w * .5 + 62 * s, h - 76 * s, 24, 3, '', 5.8, .5]], s, t, 9);
+        fest(c, 'fw-1', q => { stadt(q, w, h, s, 77, 52, '#33285f', .3, [[.31, 46], [.72, 52]]); stadt(q, w, h, s, 19, 32, '#161233', .42, []); });
+      } else if (thema === 'karneval') {
+        const z = saat(23);
         seiten((p, d) => [[-6, 20, 150, .75, 8, 1], [-8, 50, 120, .4, 7, 3], [-6, 8, 125, .28, 7, 5], [14, 6, 118, 1.15, 7, 0]].forEach(([ax, ay, l, wi, a, k]) =>
           schlange(c, p(ax), h - ay * s, l * s, d > 0 ? -wi : Math.PI + wi, a * s, f[(k + (d > 0 ? 0 : 1)) % 6], t, 3.4 * s)));
-        for (let i = 0; i < 260; i++) { const q = z(), u = Math.abs(q - .5) * 2; schnipsel(c, q * w, h - z() * (6 + 26 * u * u) * s, (4.5 + z() * 3) * s, z() * 3, f[i % 6], i % 3 === 0); }
+        fest(c, 'ka-1', q => { for (let i = 0; i < 380; i++) { const a = z(), u = Math.abs(a - .5) * 2, tief = z(); schnipsel(q, a * w, h - tief * (7 + 28 * u * u) * s, (4.5 + z() * 3) * s, z() * 3, tiefer(f[i % 6], (1 - i / 380) * .35), i % 3 === 0); } });
       } else if (thema === 'ostern') {
-        huegel(44, '#2f7d4b', 1); const k = huegel(34, '#3f9a58');
-        halme(c, 0, w, k, s, z, 10, '#62bd72');
-        seiten((p, d) => [[100, 30, 2, .1], [16, 50, 0, -.1], [72, 40, 1, .16], [44, 56, 2, .05]].forEach(([px, e, m, rot], i) =>
-          ei(c, p(px), k(p(px)) + 10 * s, e * s, [f[(i + (d > 0 ? 0 : 3)) % 6], f[(i + 2) % 6], '#fffdf2'], m, d * rot)));
-        halme(c, 0, w, px => k(px) + 12 * s, s, z, 13, '#62bd72');
+        const k = linie(34, 0);
+        fest(c, 'ob-1', q => { huegel(q, 52, ['#2f8a58', '#1b5a3c'], 1); huegel(q, 34, ['#4fae63', '#2a7a46'], 0); gras(q, 0, w, k, s, saat(9), 12, '#2f8a4c', '#86d98a'); });
+        hase(c, 122 * s, k(122 * s) + 12 * s, 74 * s, t + 1.4, '#d9bda2'); hase(c, w - 108 * s, k(w - 108 * s) + 12 * s, 88 * s, t, '#f1e2d2');
+        fest(c, 'ob-2', q => {
+          const z = saat(31);
+          seiten((p, d) => (d > 0 ? [[84, 40, 3, .14], [14, 52, 1, -.12], [50, 62, 2, .03], [156, 26, 0, .2]] : [[62, 44, 0, .1], [14, 54, 2, -.1], [36, 60, 3, .04], [150, 25, 1, .16]]).forEach(([px, e, mu, rot], i) => {
+            const n = i + (d > 0 ? 0 : 3); ei(q, p(px), k(p(px)) + 13 * s, e * s, [f[n % 6], f[(n + 2) % 6], i % 2 ? '#fffdf2' : f[(n + 4) % 6]], mu, d * rot);
+          }));
+          gras(q, 0, w, px => k(px) + 13 * s, s, z, 15, '#2c8048', '#8fe08a');
+          for (let i = 0; i < 11; i++) { const px = w * (.03 + .94 * (i + z() * .6) / 11), py = k(px) + (5 + z() * 6) * s; marke(q, 'margerite', px, py, (3.4 + z() * 2) * s, i, margerite); }
+        });
       } else if (thema === 'fruehling') {
-        huegel(38, '#2f7d4b', 1); const k = huegel(28, '#3f9a58');
-        halme(c, 0, w, k, s, z, 10, '#5cb96d');
-        seiten((p, d) => [[132, 38], [112, 52], [12, 92], [94, 64], [52, 90], [74, 78], [32, 106]].forEach(([px, e], i) =>
-          tulpe(c, p(px), k(p(px)) + 8 * s, e * s, f[(i + (d > 0 ? 0 : 1)) % 5], Math.sin(t * 1.3 + px) * .06 + d * .03, 1)));
-        halme(c, 0, w, px => k(px) + 10 * s, s, z, 11, '#5cb96d');
+        const k = linie(30, 0);
+        fest(c, 'fb-1', q => { huegel(q, 48, ['#2f8a58', '#1b5a3c'], 1); huegel(q, 30, ['#4fae63', '#2a7a46'], 0); gras(q, 0, w, k, s, saat(9), 12, '#2f8a4c', '#86d98a'); });
+        seiten((p, d) => [[150, 36, 2, 'n'], [130, 48, 0, 't'], [10, 88, 3, 't'], [108, 62, 1, 'n'], [62, 92, 2, 't'], [86, 76, 4, 't'], [36, 108, 0, 't']].forEach(([px, e, n, art]) =>
+          blume(c, p(px), k(p(px)) + 9 * s, e * s, f[(n + (d > 0 ? 0 : 1)) % 5], Math.sin(t * 1.3 + px) * .05 + d * .03, 1, art === 't' ? 'tulpe' : 'narzisse')));
+        fest(c, 'fb-2', q => {
+          const z = saat(31); gras(q, 0, w, px => k(px) + 12 * s, s, z, 14, '#2c8048', '#8fe08a');
+          for (let i = 0; i < 13; i++) { const px = w * (.02 + .96 * (i + z() * .6) / 13), py = k(px) + (4 + z() * 6) * s; marke(q, 'margerite', px, py, (3.4 + z() * 2.4) * s, i, margerite); }
+        });
+        const a = t * .5; biene(c, w / 2 + Math.cos(a) * 42 * s, h - 52 * s + Math.sin(a * 2) * 10 * s, 10 * s, t, Math.sin(a) > 0 ? -1 : 1);
+        schmetterling(c, w / 2 - 50 * s + Math.sin(t * .4) * 18 * s, h - 78 * s + Math.sin(t * 1.2) * 7 * s, 12 * s, '#8fb8ff', t, .25); schmetterling(c, w / 2 + 58 * s + Math.sin(t * .45 + 1) * 16 * s, h - 66 * s + Math.sin(t) * 7 * s, 9 * s, '#ffd84d', t + 1, -.3);
       } else if (thema === 'sommer') {
-        ['#1d7fa3', '#2b9dbd', '#4fbfd3'].forEach((farbe, n) => {
-          c.fillStyle = farbe; c.beginPath(); c.moveTo(0, h);
+        [['#2a93b8', '#176a92'], ['#3cb0cb', '#2387a8'], ['#7fdde2', '#3fb3c6']].forEach((farben, n) => {
+          if (n === 1) segelboot(c, w * .42, h - 47 * s, 44 * s, t);
+          c.fillStyle = lin(c, 0, h - (54 - n * 10) * s, 0, h - 20 * s, ...farben); c.beginPath(); c.moveTo(0, h);
           for (let i = 0; i <= 80; i++) c.lineTo(w * i / 80, h - (52 - n * 10) * s + Math.sin(i * .55 + n * 2 + t * (1 + n * .3)) * 2.2 * s);
           c.lineTo(w, h); c.fill();
         });
-        const schaum = huegel(33, '#e9fbff', Math.sin(t * .8) * .5, .6); void schaum;
-        const k = huegel(29, '#f0cf8e', Math.sin(t * .8) * .5, .6);
-        c.fillStyle = '#c99a55'; for (let i = 0; i < 90; i++) oval(c, z() * w, h - z() * 17 * s, .9 * s, .9 * s);
-        palme(c, 30 * s, k(30 * s) + 6 * s, 128 * s, 1, t); palme(c, w - 30 * s, k(w - 30 * s) + 6 * s, 128 * s, -1, t);
-        const bx = w * .5 + 58 * s, by = h - 17 * s, br = 10 * s;
-        ['#ff5d5d', '#ffffff', '#4fb3ff', '#ffffff', '#ffd23f', '#ffffff'].forEach((farbe, i) => {
-          c.fillStyle = farbe; c.beginPath(); c.moveTo(bx - br * .2, by - br * .3); c.arc(bx, by, br, i * TAU / 6 + .3, (i + 1) * TAU / 6 + .32); c.fill();
+        const z = saat(23); for (let i = 0; i < 26; i++) { const px = z() * w, py = h - (34 + z() * 14) * s, an = .5 + .5 * Math.sin(t * 2 + i * 1.7); c.fillStyle = mitA('#ffffff', .15 + .5 * an); c.fillRect(px, py, (4 + z() * 7) * s, .9 * s); }
+        const ph = Math.sin(t * .8) * .5; huegel(c, 33, '#f4fdff', ph, .6); huegel(c, 30.5, '#b98a4c', ph, .6); huegel(c, 29, ['#ffe9b8', '#eec27a'], ph, .6);
+        fest(c, 'sb-1', q => {
+          for (let i = 0; i < 110; i++) { q.fillStyle = i % 3 ? '#b98644' : '#fff8e2'; oval(q, z() * w, h - z() * 16 * s, .9 * s, .8 * s); }
+          seestern(q, w * .5 - 34 * s, h - 9 * s, 7 * s, .5);
+          const bx = w * .5 + 58 * s, by = h - 16 * s, br = 12 * s; q.fillStyle = '#8a5f2b55'; oval(q, bx + 4 * s, by + br * .95, br * 1.1, br * .22);
+          q.save(); q.beginPath(); q.arc(bx, by, br, 0, TAU); q.clip();
+          ['#ff5d5d', '#ffffff', '#3fa3f0', '#ffffff', '#ffc93b', '#ffffff'].forEach((farbe, i) => { q.fillStyle = farbe; q.beginPath(); q.moveTo(bx - br * .25, by - br * .35); q.arc(bx - br * .25, by - br * .35, br * 2, i * TAU / 6 + .3, (i + 1) * TAU / 6 + .32); q.fill(); });
+          q.fillStyle = stufen(q.createRadialGradient(bx - br * .4, by - br * .45, br * .1, bx, by, br), ['#ffffff88', '#ffffff00', '#1a2a5a77']); q.fillRect(bx - br, by - br, br * 2, br * 2); q.restore();
         });
+        const k = linie(29, 0, .6); palme(c, 30 * s, k(30 * s) + 6 * s, 128 * s, 1, t); palme(c, w - 30 * s, k(w - 30 * s) + 6 * s, 128 * s, -1, t);
       } else if (thema === 'herbst') {
-        for (let i = 0; i < 230; i++) {
-          const q = z(), u = Math.abs(q - .5) * 2, hoch = z() * (12 + 62 * u * u * u);
-          laub(c, q * w, h - hoch * s, (9 + z() * 9) * s, z() * 6 + Math.sin(t * 1.5 + i) * .04, f[Math.floor(z() * 6)], z() < .6 ? 0 : 1);
-        }
+        fest(c, 'hb-1', q => {
+          const z = saat(23), haufen = (n, lo, hi, gmin) => { for (let i = 0; i < n; i++) { const a = z(), u = Math.abs(a - .5) * 2, hoch = lo + z() * (hi - lo) * (.25 + .75 * u * u * u); laub(q, a * w, h - hoch * s, (gmin + z() * 8) * s, z() * 6, f[Math.floor(z() * 6)], Math.floor(z() * 3)); } };
+          haufen(190, 6, 62, 9);
+          kuerbis(q, 44 * s, h - 26 * s, 74 * s); kuerbis(q, 100 * s, h - 14 * s, 47 * s); kuerbis(q, w - 40 * s, h - 24 * s, 66 * s);
+          pilz(q, w - 92 * s, h - 13 * s, 56 * s, .06); pilz(q, w - 120 * s, h - 9 * s, 34 * s, -.14); pilz(q, 134 * s, h - 9 * s, 30 * s, .15);
+          haufen(70, 0, 16, 8);
+          igel(q, w * .5 - 2 * s, h - 7 * s, 44 * s, 1); laub(q, w * .5 - 12 * s, h - 44 * s, 10 * s, .5, f[0], 0); laub(q, w * .5 - 27 * s, h - 33 * s, 8 * s, -.7, f[3], 1);
+          for (let i = 0; i < 34; i++) laub(q, z() * w, h - z() * 5 * s, (8 + z() * 5) * s, z() * 6, f[Math.floor(z() * 6)], Math.floor(z() * 3));
+          eichel(q, w * .5 + 58 * s, h - 13 * s, 8 * s, 1.2); eichel(q, w * .5 + 72 * s, h - 9 * s, 7 * s, -.6);
+        });
+        [[.045, 60, 0, 0], [.95, 62, 3, 0], [.29, 15, 1, 1], [.72, 14, 2, 2]].forEach(([u, hoch, k, art], i) => laub(c, u * w, h - hoch * s, 13 * s, i * 1.6 + Math.sin(t * 1.5 + i * 2) * .2, f[k], art));
       } else if (thema === 'weihnachten') {
-        huegel(42, '#c9b9c6', 2); const k = huegel(33, '#ffffff', 3);
-        christbaum(c, 46 * s, k(46 * s) + 7 * s, 116 * s, f, t); christbaum(c, w - 46 * s, k(w - 46 * s) + 7 * s, 116 * s, f, t + 1);
-        geschenk(c, 98 * s, h - 9 * s, 30 * s, 24 * s, '#d8242f', '#ffd84d'); geschenk(c, 124 * s, h - 6 * s, 20 * s, 17 * s, '#2f8f5b', '#fff3c4');
-        geschenk(c, w - 98 * s, h - 9 * s, 28 * s, 28 * s, '#f2c14e', '#d8242f'); geschenk(c, w - 124 * s, h - 6 * s, 22 * s, 15 * s, '#3b6fc4', '#ffffff');
+        const k = linie(33, 3);
+        fest(c, 'wb-1', q => {
+          const z = saat(5);
+          for (let i = 0; i < 15; i++) { const px = w * (i + .5) / 15; tanne(q, px, h - 20 * s, (26 + z() * 20) * s, i + 40, 1, ['#3a3f5e', '#2a2b48', '#1c1a34']); }
+          huegel(q, 44, ['#c6b6d6', '#9a88b4'], 2); schein(q, w * .5, h - 32 * s, 74 * s, '#ffbf5c', .42); huette(q, w * .5, h - 17 * s, 62 * s, true);
+          huegel(q, 33, ['#ffffff', '#f2f4ff', '#c3cbe8'], 3); q.save(); q.globalCompositeOperation = 'source-atop'; schein(q, w * .5, h - 14 * s, 44 * s, '#ffc870', .5); q.restore();
+          christbaum(q, 48 * s, k(48 * s) + 8 * s, 114 * s, f, t, 'fest'); christbaum(q, w - 48 * s, k(w - 48 * s) + 8 * s, 114 * s, f, t, 'fest');
+          geschenk(q, 100 * s, h - 9 * s, 31 * s, 25 * s, '#dd2f3b', '#ffd45a'); geschenk(q, 127 * s, h - 6 * s, 21 * s, 17 * s, '#2f9a63', '#fff3c4'); geschenk(q, 24 * s, h - 6 * s, 25 * s, 18 * s, '#4a78d0', '#ffffff');
+          geschenk(q, w - 100 * s, h - 9 * s, 28 * s, 29 * s, '#f5c04a', '#d8242f'); geschenk(q, w - 126 * s, h - 6 * s, 22 * s, 15 * s, '#4a78d0', '#ffffff'); geschenk(q, w - 23 * s, h - 6 * s, 24 * s, 20 * s, '#dd2f3b', '#fff3c4');
+        });
+        rauch(c, w * .5 + 15 * s, h - 72 * s, 15 * s, t);
+        christbaum(c, 48 * s, k(48 * s) + 8 * s, 114 * s, f, t); christbaum(c, w - 48 * s, k(w - 48 * s) + 8 * s, 114 * s, f, t + 1);
       } else if (thema === 'winter') {
-        const hinten = huegel(50, '#a9cbe3', 2);
-        seiten(p => [[84, 52], [16, 92], [52, 74]].forEach(([px, e]) => tanne(c, p(px), hinten(p(px)) + 10 * s, e * s)));
-        huegel(36, '#dcecf7', .6); huegel(27, '#ffffff', 3);
-        schneemann(c, w * .5 + 48 * s, h - 9 * s, 52 * s);
+        fest(c, 'wb-2', q => {
+          const z = saat(5);
+          /* Berge */
+          [[-.05, .3, 74], [.17, .62, 96], [.48, .86, 82], [.8, 1.12, 58]].forEach(([a, b, H], i) => {
+            const m = (a + b) / 2 * w + (i % 2 ? 9 : -7) * s, sp = h - H * s, u = h - 20 * s;
+            q.fillStyle = lin(q, 0, sp, 0, u, '#5d86b4', '#33598a', '#24446f'); q.beginPath(); q.moveTo(a * w, u); q.lineTo(m, sp); q.lineTo(b * w, u); q.fill();
+            q.fillStyle = '#12294a55'; q.beginPath(); q.moveTo(m, sp); q.lineTo(b * w, u); q.lineTo(m + 9 * s, u); q.lineTo(m - 4 * s, sp + 34 * s); q.lineTo(m + 5 * s, sp + 18 * s); q.fill();
+            q.fillStyle = '#eaf5ff'; q.beginPath(); q.moveTo(m, sp); const br = (b * w - a * w) / 2 * (26 / (H - 20)); q.lineTo(m + br, sp + 26 * s); q.lineTo(m + br * .45, sp + 19 * s); q.lineTo(m + br * .1, sp + 30 * s); q.lineTo(m - br * .35, sp + 18 * s); q.lineTo(m - br, sp + 27 * s); q.fill();
+            q.fillStyle = '#a9c8e488'; q.beginPath(); q.moveTo(m, sp); q.lineTo(m + br, sp + 26 * s); q.lineTo(m + br * .45, sp + 19 * s); q.lineTo(m + br * .1, sp + 30 * s); q.fill();
+          });
+          for (let i = 0; i < 17; i++) { const px = w * (i + .5) / 17; tanne(q, px, h - 24 * s, (22 + z() * 17) * s, i + 40, 1, ['#5b86a6', '#31597c', '#1f3f61']); }
+          const hi = huegel(q, 50, ['#d3e6f5', '#9fc3e0'], 2);
+          schein(q, w * .5 - 34 * s, h - 34 * s, 66 * s, '#ffbf5c', .45); huette(q, w * .5 - 34 * s, h - 21 * s, 66 * s, false);
+          seiten((p, d) => (d > 0 ? [[98, 50, 11], [14, 86, 12], [54, 104, 13]] : [[100, 46, 14], [16, 100, 15], [58, 82, 16]]).forEach(([px, e, nr]) => { q.fillStyle = '#6f9cc255'; oval(q, p(px) + 6 * s, hi(p(px)) + 9 * s, e * .36 * s, 4 * s); tanne(q, p(px), hi(p(px)) + 10 * s, e * s, nr); }));
+          huegel(q, 34, ['#f4faff', '#cfe3f3', '#a9cbe6'], .6); const k = huegel(q, 25, ['#ffffff', '#f3f9ff', '#c5deF1'.toLowerCase()], 3);
+          q.save(); q.globalCompositeOperation = 'source-atop'; schein(q, w * .5 - 34 * s, h - 15 * s, 46 * s, '#ffc870', .5); q.restore();
+          schneemann(q, w * .5 + 46 * s, h - 8 * s, 62 * s);
+          for (let i = 0; i < 30; i++) { const px = z() * w; glanz(q, px, k(px) + z() * 9 * s, (1.3 + z() * 2) * s, i % 3 ? '#a4d0ee' : '#ffffff'); }
+        });
+        rauch(c, w * .5 - 17 * s, h - 80 * s, 16 * s, t);
       }
       c.restore();
     }
@@ -1505,27 +2006,22 @@ label{font-size:.82rem}
     /* Verstreute Teilchen im Hintergrund des Export-Bildes */
     function streuen(c, thema, w, h) {
       const z = saat(99), f = BUNT[thema];
-      const menge = { karneval: 330, ostern: 90, fruehling: 70, sommer: 60, herbst: 60, winter: 330, weihnachten: 200 }[thema] || 0;
+      const menge = { feuerwerk: 170, karneval: 330, ostern: 80, fruehling: 80, sommer: 60, herbst: 58, winter: 300, weihnachten: 230 }[thema] || 0;
       for (let i = 0; i < menge; i++) {
         const x = z() * w, y = z() * h, g = z(), rot = z() * 6;
-        if (y > 1495 && y < 1665 && Math.abs(x - 540) < 400) continue; // Textzeilen frei halten
+        if (y > 1495 && y < 1625 && Math.abs(x - 540) < 400) continue; // Textzeilen frei halten
+        if (thema === 'weihnachten' && y > 80 && y < 340 && Math.abs(x - 540) < 340) continue; // Stern und Kerzen frei halten
         c.globalAlpha = .55 + z() * .45;
         if (thema === 'karneval') schnipsel(c, x, y, 13 + g * 13, rot, f[i % 6], i % 3 === 0);
-        else if (thema === 'herbst') laub(c, x, y, 16 + g * 18, rot, f[i % 6], i % 2);
-        else if (thema === 'winter') { c.fillStyle = f[i % 3]; oval(c, x, y, 2 + g * 6, 2 + g * 6); }
-        else if (thema === 'weihnachten') { if (i % 5) { c.fillStyle = '#ffffff'; oval(c, x, y, 2 + g * 5, 2 + g * 5); } else stern(c, x, y, 7 + g * 9, '#ffd84d'); }
-        else if (thema === 'fruehling') { c.fillStyle = f[i % 5]; oval(c, x, y, 11, 6, rot); }
-        else { c.fillStyle = f[i % f.length]; c.globalAlpha *= .7; oval(c, x, y, 3 + g * 5, 3 + g * 5); }
-      }
-      if (thema === 'feuerwerk') {
-        [[150, 170, 120, 0], [935, 150, 110, 1], [560, 95, 70, 2], [110, 1730, 105, 1], [960, 1760, 125, 0], [540, 1840, 60, 2]].forEach(([x, y, r, k]) => {
-          c.strokeStyle = c.fillStyle = f[k]; c.lineCap = 'round';
-          for (let i = 0; i < 28; i++) {
-            const wi = i / 28 * TAU, q = i % 2 ? 1 : .68;
-            c.globalAlpha = .5; c.lineWidth = 3; c.beginPath(); c.moveTo(x + Math.cos(wi) * r * .25, y + Math.sin(wi) * r * .25); c.lineTo(x + Math.cos(wi) * r * q * .86, y + Math.sin(wi) * r * q * .86); c.stroke();
-            c.globalAlpha = .95; oval(c, x + Math.cos(wi) * r * q, y + Math.sin(wi) * r * q, 5, 5);
-          }
-        });
+        else if (thema === 'herbst') laub(c, x, y, 17 + g * 20, rot, f[i % 6], i % 3);
+        else if (thema === 'winter' || thema === 'weihnachten') {
+          if (i % 7 === 0) marke(c, 'kristall', x, y, 8 + g * 10, rot, kristall);
+          else if (thema === 'weihnachten' && i % 7 === 1) glanz(c, x, y, 9 + g * 13, '#ffe08a');
+          else { const r = 2 + g * g * 8; c.fillStyle = rund(c, x, y, r, '#ffffff', '#ffffffdd', '#ffffff00'); oval(c, x, y, r, r); }
+        }
+        else if (thema === 'fruehling' || thema === 'ostern') marke(c, 'bluete' + f[i % 5], x, y, 8 + g * 7, rot, q => bluetenblatt(q, f[i % 5]));
+        else if (thema === 'feuerwerk') { if (i % 9 === 0) glanz(c, x, y, 7 + g * 11, '#fff0c4'); else { c.fillStyle = i % 3 ? '#ffffff' : '#ffd98a'; c.globalAlpha *= .6; oval(c, x, y, 1 + g * 2, 1 + g * 2); } }
+        else { c.globalAlpha *= .8; if (i % 3) { c.fillStyle = f[i % 3]; oval(c, x, y, 2 + g * 4, 2 + g * 4); } else glanz(c, x, y, 8 + g * 10, '#fff3b0'); }
       }
       c.globalAlpha = 1;
     }
@@ -1549,7 +2045,6 @@ label{font-size:.82rem}
       return c;
     }
     function szenenZeichnen(t) {
-      if (thema === 'feuerwerk') return;
       const k = kopf.getBoundingClientRect(), oben = k.top + scrollY, b = document.documentElement.clientWidth;
       if (k.bottom > 0) {
         buehne.style.height = `${k.height + oben}px`;
@@ -1562,11 +2057,8 @@ label{font-size:.82rem}
       teile.push({ form, x, y, vx, vy, farbe: wuerfel(BUNT[thema]), rot: Math.random() * 6, vr: (Math.random() - .5) * .2, g: 0, luft: 1, l: 1, dl: .01, gr: 6, alter: 0, ...mehr });
     }
     function rakete() {
-      const x = innerWidth * (.15 + Math.random() * .7), y = 34 + Math.random() * 90, farbe = wuerfel(BUNT[thema]);
-      for (let i = 0; i < 40; i++) {
-        const w = i / 40 * TAU, v = i % 2 ? 2.6 : 1.5;
-        teil('punkt', x, y, Math.cos(w) * v, Math.sin(w) * v, { farbe, g: .025, luft: .985, dl: .011, gr: 2.2 });
-      }
+      teil('rakete', innerWidth * (.14 + Math.random() * .72), Math.min(innerHeight * .6, 330), (Math.random() - .5) * .7, -7.4 - Math.random() * 1.2,
+        { ziel: 34 + Math.random() * 52, farben: wuerfel(FEUERFARBEN), dl: .004, gr: 40 + Math.random() * 22, art: wuerfel(['', '', 'weide', 'ring']), nr: Math.floor(Math.random() * 900) });
     }
     /* Schuss aus einer Ecke: Konfetti und Luftschlangen */
     function kanone(links, unten, n, schlangen) {
@@ -1583,13 +2075,13 @@ label{font-size:.82rem}
       const form = { winter: 'flocke', weihnachten: 'flocke', herbst: 'laub', fruehling: 'bluete', ostern: 'bluete' }[thema];
       if (!form) return;
       for (let i = 0; i < n; i++) teil(form, Math.random() * innerWidth, ueberall ? Math.random() * innerHeight * .5 - 60 : -12, (Math.random() - .5) * .7, form === 'flocke' ? .7 + Math.random() * .9 : 1 + Math.random() * .8,
-        { dl: .0028, gr: form === 'flocke' ? 1.5 + Math.random() * 2.4 : form === 'laub' ? 7 + Math.random() * 6 : 4.5, vr: (Math.random() - .5) * .06, wiege: Math.random() * 6, ...(thema === 'weihnachten' ? { farbe: i % 4 ? '#ffffff' : '#ffe08a' } : {}) });
+        { dl: .0028, gr: form === 'flocke' ? 1.5 + Math.random() * 2.4 : form === 'laub' ? 8 + Math.random() * 7 : 4.5 + Math.random() * 2, vr: (Math.random() - .5) * .06, wiege: Math.random() * 6, ...(thema === 'weihnachten' ? { farbe: i % 4 ? '#ffffff' : '#ffe08a' } : {}) });
     }
     function begruessung() {
       if (thema === 'feuerwerk') salve(4);
       else if (thema === 'karneval') {
-        [0, 700, 1500].forEach(ms => nachher(ms, () => { kanone(true, true, 38, 4); kanone(false, true, 38, 4); }));
-        nachher(350, () => { kanone(true, false, 16, 2); kanone(false, false, 16, 2); });
+        [0, 700, 1500].forEach(ms => nachher(ms, () => { kanone(true, true, 62, 1); kanone(false, true, 62, 1); }));
+        nachher(350, () => { kanone(true, false, 28, 1); kanone(false, false, 28, 1); });
       } else rieseln({ winter: 70, weihnachten: 40 }[thema] || 24, true);
     }
     function salve(n) { for (let i = 0; i < n; i++) nachher(i * 220, rakete); }
@@ -1603,14 +2095,20 @@ label{font-size:.82rem}
         p.rot += p.vr * dt; p.l -= p.dl * dt;
         lx.globalAlpha = klemm(p.l * 2);
         lx.fillStyle = p.farbe;
-        if (p.form === 'konfetti') {
+        if (p.form === 'rakete') {
+          lx.save(); lx.globalCompositeOperation = 'lighter'; lx.strokeStyle = lin(lx, p.x, p.y, p.x - p.vx * 7, p.y + 46, '#fff6d8', '#ffb347aa', '#ff7a1a00'); lx.lineWidth = 2.6;
+          lx.beginPath(); lx.moveTo(p.x, p.y); lx.lineTo(p.x - p.vx * 7, p.y + 46); lx.stroke(); lx.restore();
+          if (p.y <= p.ziel) { p.form = 'bluehen'; p.vx = p.vy = 0; p.l = 1; p.dl = .0062; }
+        } else if (p.form === 'bluehen') { lx.globalAlpha = 1; feuer(lx, p.x, p.y, p.gr, p.farben, 1 - p.l, p.art, p.nr); }
+        else if (p.form === 'konfetti') {
           lx.save(); lx.translate(p.x, p.y); lx.rotate(p.rot); lx.scale(1, p.rund ? 1 : Math.cos(p.alter * .12 + p.gr));
           schnipsel(lx, 0, 0, p.gr, 0, p.farbe, p.rund); lx.restore();
         } else if (p.form === 'schlange') {
           schlange(lx, p.x, p.y, Math.min(95, 12 + p.alter * 2.2), Math.atan2(-p.vy, -p.vx * 1.5 - .01), 6, p.farbe, p.alter * .03, 2.8, true);
-        } else if (p.form === 'laub') laub(lx, p.x, p.y, p.gr, p.rot, p.farbe, p.gr > 10 ? 0 : 1);
-        else if (p.form === 'bluete') oval(lx, p.x, p.y, p.gr, p.gr * .55, p.rot);
-        else oval(lx, p.x, p.y, p.gr, p.gr);
+        } else if (p.form === 'laub') laub(lx, p.x, p.y, p.gr, p.rot, p.farbe, Math.floor(p.gr * 10) % 3);
+        else if (p.form === 'bluete') { lx.save(); lx.translate(p.x, p.y); lx.scale(1, .55 + .45 * Math.cos(p.alter * .05 + p.wiege)); marke(lx, 'bluete' + p.farbe, 0, 0, p.gr, p.rot, q => bluetenblatt(q, p.farbe)); lx.restore(); }
+        else if (p.form === 'flocke' && p.gr > 3) marke(lx, 'kristall', p.x, p.y, p.gr * 1.45, p.rot, kristall);
+        else marke(lx, 'flocke' + p.farbe, p.x, p.y, p.gr * 1.35, 0, q => { q.fillStyle = rund(q, 0, 0, 1, p.farbe, mitA(p.farbe, .85), mitA(p.farbe, 0)); oval(q, 0, 0, 1, 1); });
       }
       lx.globalAlpha = 1;
     }
@@ -1619,12 +2117,11 @@ label{font-size:.82rem}
       if (document.hidden) { letztes = jetzt; return; }
       const dt = Math.min(3, (jetzt - letztes) / 16.7 || 1), t = (jetzt - themaStart) / 1000; letztes = jetzt;
       const zu = modalOffen();
-      /* Bewegte Szenen mit halber Bildrate, ruhende nach dem Aufbau nur noch selten */
-      const bewegt = t < 6 || ['karneval', 'fruehling', 'sommer', 'herbst', 'weihnachten'].includes(thema);
-      if (!zu && jetzt - letzteSzene > (bewegt ? 32 : 700)) { szenenZeichnen(t); letzteSzene = jetzt; }
+      /* Szenen mit halber Bildrate zeichnen */
+      if (!zu && jetzt - letzteSzene > 32) { szenenZeichnen(t); letzteSzene = jetzt; }
       /* Nachschub nur, solange man oben ist und nichts eintippt */
       if (!zu && scrollY < 260 && jetzt > naechstes && t > 3) {
-        if (thema === 'karneval') { kanone(true, false, 9, 1); kanone(false, false, 9, 1); naechstes = jetzt + 7000; }
+        if (thema === 'karneval') { kanone(true, false, 16, 0); kanone(false, false, 16, 0); naechstes = jetzt + 7000; }
         else { rieseln(1, false); naechstes = jetzt + ({ winter: 170, weihnachten: 330 }[thema] || 650); }
       }
       if (teile.length || luft.dataset.voll) {
@@ -1638,7 +2135,7 @@ label{font-size:.82rem}
       document.documentElement.dataset.theme = thema;
       document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--nacht').trim();
       wechsel++; teile = []; naechstes = 0; letzteSzene = 0; luft.dataset.voll = '1';
-      themaStart = performance.now();
+      themaStart = performance.now(); lager.clear();
       if (ruhig) { szenenZeichnen(99); return; }
       begruessung();
     }
@@ -1715,6 +2212,15 @@ label{font-size:.82rem}
 
     const heute = designFuer(new Date());
     setzeSaison(heute);
+    addEventListener('storage', e => { if (e.key === STORAGE_KEY) abgleichen(); else if (e.key === SICHER_KEY) sicherungsInfo(); });
+    const zurueck = () => {
+      if (document.hidden) return;
+      abgleichen();
+      const jetzt = designFuer(new Date());
+      if (jetzt !== thema) setzeSaison(jetzt);
+    };
+    document.addEventListener('visibilitychange', zurueck);
+    addEventListener('pageshow', e => { if (e.persisted) zurueck(); });
     loadLocal();
     render();
     saveLocal();
